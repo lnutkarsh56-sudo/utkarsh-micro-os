@@ -30,7 +30,7 @@ impl SerialPort {
         unsafe {
             outb(self.base + 1, 0x00); // Disable UART interrupts
             outb(self.base + 3, 0x80); // Enable DLAB (set baud rate divisor)
-            outb(self.base + 0, 0x01); // Divisor lo byte (1 -> 115200 baud)
+            outb(self.base, 0x01); // Divisor lo byte (1 -> 115200 baud)
             outb(self.base + 1, 0x00); // Divisor hi byte
             outb(self.base + 3, 0x03); // 8 bits, no parity, one stop bit (8N1)
             outb(self.base + 2, 0xC7); // Enable FIFO, clear them, 14-byte threshold

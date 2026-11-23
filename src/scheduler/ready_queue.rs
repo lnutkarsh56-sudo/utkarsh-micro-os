@@ -140,9 +140,7 @@ impl<const CAPACITY: usize> ReadyQueue<CAPACITY> {
 
     /// Empties the ready queue completely.
     pub fn clear(&mut self) {
-        for slot in &mut self.slots {
-            *slot = None;
-        }
+        self.slots.fill(None);
         self.head = 0;
         self.tail = 0;
         self.len = 0;
@@ -158,5 +156,11 @@ impl<const CAPACITY: usize> ReadyQueue<CAPACITY> {
             }
         }
         count
+    }
+}
+
+impl<const CAPACITY: usize> Default for ReadyQueue<CAPACITY> {
+    fn default() -> Self {
+        Self::new()
     }
 }

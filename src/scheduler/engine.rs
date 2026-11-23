@@ -209,9 +209,7 @@ impl<const MAX_TASKS: usize> Scheduler<MAX_TASKS> {
     /// Resets the scheduler completely with a new [`SchedulingPolicy`].
     pub fn reset(&mut self, policy: SchedulingPolicy) -> Result<(), SchedulerError> {
         policy.validate()?;
-        for slot in &mut self.tasks {
-            *slot = None;
-        }
+        self.tasks.fill(None);
         self.ready_queue.clear();
         self.current = None;
         self.next_task_id = 1;
@@ -541,11 +539,9 @@ impl<const MAX_TASKS: usize> Scheduler<MAX_TASKS> {
         } else {
             0
         };
-        let avg_response_x10 = if responded_tasks > 0 {
-            (sum_response * 10) / responded_tasks
-        } else {
-            0
-        };
+        let avg_response_x10 = (sum_response * 10)
+            .checked_div(responded_tasks)
+            .unwrap_or(0);
 
         // Jain's Fairness Index = (sum(x_i))^2 / (n * sum(x_i^2)), scaled ×1000
         let jains_fairness_x1000 = if total_tasks > 0 && sum_cpu_sq > 0 {

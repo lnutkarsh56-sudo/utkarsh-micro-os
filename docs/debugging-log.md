@@ -68,3 +68,16 @@ Every entry below documents an **actual** compilation, host-test, or bare-metal 
   1. Checked `if rem[idx] == 0 { terminate; continue; }` at the top of the host test loop (`tests/dynamic_quantum_tests.rs`).
   2. Added a graceful style fallback loop `("seaborn-v0_8-whitegrid", "seaborn-whitegrid", "ggplot")` in `scripts/analyze_traces.py`.
 - **Test & Reproduce:** All 30 Rust host tests, 2 Python simulator tests, and all 4 Matplotlib PNG charts generated with exit code `0`.
+
+---
+
+## Issue #7 — Strict `clippy -D warnings` Audit & Framebuffer Font Glyph Defects
+
+- **Observe:**
+  1. Running `cargo clippy --tests` and `cargo clippy --target x86_64-unknown-none --features kernel --bin utkarsh-micro-os` surfaced 7 idiomatic Rust lint warnings (`identity_op`, `needless_range_loop`, `new_without_default`, `manual_slice_fill`, `manual_checked_ops`).
+  2. Inspecting the real QEMU Limine framebuffer capture (`screenshots/qemu_boot_framebuffer.png`) revealed that `@`, `#`, and the UTF-8 em-dash `—` rendered as `?` / `???` in our minimal ASCII 8×8 bitmap font.
+- **Modify:**
+  1. Fixed all 7 clippy lints cleanly (`self.base`, slice iterator in `idt.rs`, `Default` impls on `KernelAllocator` and `ReadyQueue`, `.fill(None)`, and `.checked_div(...).unwrap_or(0)`).
+  2. Added `@` and `#` bitmaps in `src/drivers/framebuffer.rs` and replaced UTF-8 em-dashes in `src/kernel/demo.rs` with plain ASCII `--`.
+  3. Added `TC4A_UNSYNC_RACE` in `src/kernel/demo.rs` to reproduce a visible lost-update race (`observed=3 / expected=6`, `lost=3`) immediately before `IrqSpinLock`-protected `TC4B` (`1200/1200`).
+- **Test & Reproduce:** Both host and bare-metal `cargo clippy ... -- -D warnings` passed with **0 warnings**, full clean rebuild + BIOS Run 1/Run 2 + UEFI OVMF passed (`exit 33`), and the recaptured `screenshots/qemu_boot_framebuffer.png` renders cleanly with zero missing glyphs.

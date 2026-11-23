@@ -299,6 +299,12 @@ impl KernelAllocator {
     }
 }
 
+impl Default for KernelAllocator {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 // SAFETY: `KernelAllocator` synchronizes access via `IrqSpinLock` and delegates
 // alignment/bounds validation to `BumpAllocator`.
 unsafe impl GlobalAlloc for KernelAllocator {

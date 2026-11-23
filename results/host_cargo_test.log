@@ -15,8 +15,8 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 5 tests
 test dynamic_quantum_expands_for_cpu_bound_streak_under_low_load ... ok
 test dynamic_quantum_fits_short_interactive_bursts ... ok
-test dynamic_quantum_tightens_under_high_load ... ok
 test dynamic_quantum_respects_clamping_bounds ... ok
+test dynamic_quantum_tightens_under_high_load ... ok
 test dynamic_rr_reduces_context_switches_on_low_load_cpu_workload_vs_static_rr ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -32,16 +32,16 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 4 tests
 test ready_queue_preserves_strict_fifo_order ... ok
-test ready_queue_remove_middle_preserves_order ... ok
 test ready_queue_rejects_full_and_duplicate_entries ... ok
+test ready_queue_remove_middle_preserves_order ... ok
 test ready_queue_handles_circular_wraparound_correctly ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 
 running 3 tests
-test static_round_robin_alternates_two_tasks_every_quantum ... ok
 test cooperative_yield_and_block_unblock_work_cleanly ... ok
+test static_round_robin_alternates_two_tasks_every_quantum ... ok
 test task_termination_records_completion_and_drains_ready_queue ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -49,26 +49,26 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 3 tests
 test spinlock_try_lock_and_drop_semantics ... ok
-test irq_spinlock_protects_shared_state_across_threads ... ok
 test spinlock_prevents_lost_updates_under_multithreaded_contention ... ok
+test irq_spinlock_protects_shared_state_across_threads ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 
 running 6 tests
-test task_rejects_empty_name ... ok
 test task_metrics_ewma_and_response_turnaround ... ok
 test task_creation_sets_initial_fields ... ok
-test invalid_task_state_transitions_are_rejected ... ok
 test initial_stack_context_aligns_to_sysv_abi ... ok
+test task_rejects_empty_name ... ok
 test valid_task_state_lifecycle_transitions ... ok
+test invalid_task_state_transitions_are_rejected ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 
 running 3 tests
-test pit_divisor_calculation_is_accurate ... ok
 test pit_divisor_rejects_invalid_frequencies ... ok
+test pit_divisor_calculation_is_accurate ... ok
 test tick_clock_advances_monotonically_and_converts_ms ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -108,20 +108,22 @@ python3 scripts/analyze_traces.py
 
 ---
 
-## Verified Real QEMU Execution Summary (50 Hz PIT, Run 1)
+## Verified Real QEMU Execution Summary (50 Hz PIT, Latest Clean-Build Run 1)
 
 | Test Case | Policy | Tasks Completed | Total Ticks | Switches | Q-Adj | Avg Resp (ticks) | Avg Wait (ticks) | Avg TAT (ticks) | Jain Fairness | Result |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | **TC1** Minimum 2-Task | Static RR (Q=4) | 2 / 2 | 26 | 8 | 0 | 2.0 | 12.5 | 25.5 | 1.000 | **PASS** |
-| **TC2A** Mixed 4-Task Baseline | Static RR (Q=4) | 4 / 4 | 74 | 27 | 0 | 5.0 | 50.0 | 68.5 | 0.960 | **PASS** |
-| **TC2B** Mixed 4-Task Specialization | Dynamic RR (2..10) | 4 / 4 | 72 | 31 | 9 | **4.0** (-20%) | **48.7** | **66.7** | 0.950 | **PASS** |
-| **TC3** Boundary Q=1 | Static RR (Q=1) | 2 / 2 | 86 | 88 | 0 | 0.5 | 27.5 | 70.5 | 0.878 | **PASS** |
-| **TC4** 6-Task Stress + `IrqSpinLock` | Dynamic RR (2..10) | 6 / 6 | 55 | 29 | 10 | 5.0 | 41.3 | 50.5 | 0.982 | **PASS** |
+| **TC2A** Mixed 4-Task Baseline | Static RR (Q=4) | 4 / 4 | 80 | 28 | 0 | 5.0 | 52.2 | 72.2 | 0.977 | **PASS** |
+| **TC2B** Mixed 4-Task Specialization | Dynamic RR (2..10) | 4 / 4 | 74 | 31 | 9 | **4.0** (-20%) | **50.5** | **69.0** | 0.965 | **PASS** |
+| **TC3** Boundary Q=1 | Static RR (Q=1) | 2 / 2 | 44 | 46 | 0 | 0.5 | 18.5 | 40.5 | 0.968 | **PASS** |
+| **TC4A** Unsynchronized Race Demo | Static RR (Q=2) | 2 / 2 | — | — | 0 | — | — | — | `observed=3/6` (`3` lost) | **PASS** |
+| **TC4B** 6-Task Stress + `IrqSpinLock` | Dynamic RR (2..10) | 6 / 6 | 61 | 32 | 11 | 5.0 | 46.3 | 56.5 | 0.982 | **PASS** |
 | **TC5** Invalid Ops & OOM | Kernel Checks | — | — | — | — | — | — | — | — | **PASS** |
 
-- **TC4 Shared Counter Integrity:** `1200 / 1200` increments preserved across 6 preemptively scheduled tasks (`0` lost updates).
+- **Synchronization Proof (Problem → Fix):** `TC4A` visibly loses `3 / 6` updates without a lock (`observed=3`), whereas `TC4B` preserves `1200 / 1200` increments under `IrqSpinLock` (`0` lost updates).
 - **Kernel Heap (`BumpAllocator`):** `512 KiB` arena in Limine usable RAM; peak usage `98,304 B` (`6 × 16 KiB` task stacks), `0` failed allocations during valid execution, clean `OutOfMemory` rejection in TC5.
-- **Host-Side Unit & Mechanism Tests:** `30 / 30` passed (`results/host_cargo_test.log`).
+- **Host-Side Unit & Mechanism Tests:** `30 / 30` passed (`results/host_cargo_test.log`), plus `0` warnings under `cargo clippy -- -D warnings` on both host and bare-metal targets.
+- **Real QEMU Boot Screenshot:** [`screenshots/qemu_boot_framebuffer.png`](screenshots/qemu_boot_framebuffer.png) (captured directly from Limine's `1024×768@32bpp` framebuffer via QEMU monitor `screendump`).
 
 ---
 

@@ -24,6 +24,10 @@ use crate::timer::pit::{compute_divisor, PitError};
 /// Shared counter protected by an interrupt-safe spinlock for TC4 concurrency testing.
 static SHARED_PROTECTED_COUNTER: IrqSpinLock<u64> = IrqSpinLock::new(0);
 
+/// Intentionally unsynchronized shared counter used in TC4A to demonstrate a
+/// real lost-update race when a non-atomic read-modify-write is interrupted.
+static UNSYNC_RACE_COUNTER: AtomicU64 = AtomicU64::new(0);
+
 /// Counts total task work units completed across the current test run.
 static WORK_UNITS_COMPLETED: AtomicU64 = AtomicU64::new(0);
 
@@ -65,7 +69,17 @@ fn balanced_task(burst_count: usize) {
     }
 }
 
-/// Synchronization stress worker (TC4): increments `SHARED_PROTECTED_COUNTER`
+/// Unsynchronized worker (TC4A): performs a non-atomic read -> yield/preempt ->
+/// write increment to visibly demonstrate lost updates without mutual exclusion.
+fn unsync_race_task(increments: usize) {
+    for _ in 0..increments {
+        let snapshot = UNSYNC_RACE_COUNTER.load(Ordering::Relaxed);
+        yield_now(); // Simulate preemption mid read-modify-write critical window
+        UNSYNC_RACE_COUNTER.store(snapshot + 1, Ordering::Relaxed);
+    }
+}
+
+/// Synchronization stress worker (TC4B): increments `SHARED_PROTECTED_COUNTER`
 /// `arg` times across real timer ticks while holding `IrqSpinLock`, proving zero
 /// lost updates under active hardware preemption.
 fn sync_stress_task(increments: usize) {
@@ -174,7 +188,7 @@ pub fn run_full_kernel_suite() -> bool {
     // -------------------------------------------------------------------------
     crate::kinfo!(
         "TEST",
-        "=== TC2A: 4 Mixed Tasks — Baseline Static Round Robin (Q=4) ==="
+        "=== TC2A: 4 Mixed Tasks -- Baseline Static Round Robin (Q=4) ==="
     );
     WORK_UNITS_COMPLETED.store(0, Ordering::SeqCst);
     reset_experiment(
@@ -204,7 +218,7 @@ pub fn run_full_kernel_suite() -> bool {
     // -------------------------------------------------------------------------
     crate::kinfo!(
         "TEST",
-        "=== TC2B: 4 Mixed Tasks — Dynamic Quantum RR (min=2, base=4, max=10) ==="
+        "=== TC2B: 4 Mixed Tasks -- Dynamic Quantum RR (min=2, base=4, max=10) ==="
     );
     let dyn_cfg = DynamicQuantumConfig {
         min_quantum: 2,
@@ -266,11 +280,47 @@ pub fn run_full_kernel_suite() -> bool {
     all_passed &= tc3_ok;
 
     // -------------------------------------------------------------------------
-    // TC4: Stress Case (6 Preempted Tasks + Shared IrqSpinLock + Heap Stress)
+    // TC4A: Shared-Resource Race Demonstration (Unsynchronized -> Lost Updates)
     // -------------------------------------------------------------------------
     crate::kinfo!(
         "TEST",
-        "=== TC4: Stress & Synchronization (6 Tasks x 200 Locked Increments) ==="
+        "=== TC4A: Unsynchronized Shared-Resource Race Demo (2 Tasks x 3 RMW) ==="
+    );
+    UNSYNC_RACE_COUNTER.store(0, Ordering::SeqCst);
+    reset_experiment(
+        "TC4A_UNSYNC_RACE",
+        SchedulingPolicy::StaticRoundRobin { quantum: 2 },
+    )
+    .expect("TC4A reset");
+    spawn_kernel_task("race_a", WorkloadHint::Interactive, unsync_race_task, 3)
+        .expect("spawn race_a");
+    spawn_kernel_task("race_b", WorkloadHint::Interactive, unsync_race_task, 3)
+        .expect("spawn race_b");
+    let _tc4a_summary = run_until_all_terminated();
+    let unsync_observed = UNSYNC_RACE_COUNTER.load(Ordering::SeqCst);
+    let unsync_expected = 6u64;
+    let race_demonstrated = unsync_observed < unsync_expected;
+    crate::kinfo!(
+        "SYNC",
+        "Unsynchronized race demo: observed={} expected={} lost_updates={} (problem visibly reproduced={})",
+        unsync_observed,
+        unsync_expected,
+        unsync_expected.saturating_sub(unsync_observed),
+        race_demonstrated
+    );
+    crate::ktrace!(
+        "RACE_DEMO|exp=TC4A_UNSYNC_RACE|observed={}|expected={}|lost={}",
+        unsync_observed,
+        unsync_expected,
+        unsync_expected.saturating_sub(unsync_observed)
+    );
+
+    // -------------------------------------------------------------------------
+    // TC4B: Stress Case (6 Preempted Tasks + Shared IrqSpinLock + Heap Stress)
+    // -------------------------------------------------------------------------
+    crate::kinfo!(
+        "TEST",
+        "=== TC4B: Stress & Synchronization (6 Tasks x 200 Locked Increments) ==="
     );
     *SHARED_PROTECTED_COUNTER.lock() = 0;
     SHARED_PROTECTED_COUNTER.reset_stats();
@@ -332,7 +382,8 @@ pub fn run_full_kernel_suite() -> bool {
         mem_stats_after_tasks.arena_resets
     );
 
-    let tc4_ok = tc4_summary.completed_tasks == task_count && observed_counter == expected_total;
+    let tc4_ok =
+        race_demonstrated && tc4_summary.completed_tasks == task_count && observed_counter == expected_total;
     crate::kinfo!("TEST", "TC4 RESULT: {}", if tc4_ok { "PASS" } else { "FAIL" });
     all_passed &= tc4_ok;
 

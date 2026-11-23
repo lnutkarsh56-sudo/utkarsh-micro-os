@@ -27,12 +27,12 @@ TRACE|PREEMPT|exp=TC1_MIN_2TASK|policy=STATIC_RR|tick=24|from=T2|to=T1|quantum=4
 TRACE|TERMINATE|exp=TC1_MIN_2TASK|policy=STATIC_RR|tick=25|task=T1|cpu_ticks=13
 TRACE|DISPATCH|exp=TC1_MIN_2TASK|policy=STATIC_RR|tick=25|task=T2|quantum=4|reason=STATIC_BASELINE|runnable=1
 TRACE|TERMINATE|exp=TC1_MIN_2TASK|policy=STATIC_RR|tick=26|task=T2|cpu_ticks=13
-[TICK=00030][INFO][SCHED ] [TC1_MIN_2TASK] policy=STATIC_RR ticks=26 switches=8 preempts=6 yields=0 q_adj=0 avg_wait=12.5 avg_tat=25.5 avg_resp=2.0 fairness=1.000
+[TICK=00031][INFO][SCHED ] [TC1_MIN_2TASK] policy=STATIC_RR ticks=26 switches=8 preempts=6 yields=0 q_adj=0 avg_wait=12.5 avg_tat=25.5 avg_resp=2.0 fairness=1.000
 TRACE|SUMMARY|exp=TC1_MIN_2TASK|policy=STATIC_RR|ticks=26|tasks=2|completed=2|switches=8|preempts=6|yields=0|q_adj=0|avg_wait_x10=125|avg_tat_x10=255|avg_resp_x10=20|fairness_x1000=1000
 TRACE|TASK_FINAL|exp=TC1_MIN_2TASK|policy=STATIC_RR|task=T1|name=worker_alpha|hint=CPU_BOUND|state=TERMINATED|cpu=13|wait=12|resp=0|tat=25|switches_in=4|preempts=3|yields=1|final_q=4
 TRACE|TASK_FINAL|exp=TC1_MIN_2TASK|policy=STATIC_RR|task=T2|name=worker_beta|hint=CPU_BOUND|state=TERMINATED|cpu=13|wait=13|resp=4|tat=26|switches_in=4|preempts=3|yields=1|final_q=4
-[TICK=00030][INFO][TEST  ] TC1 RESULT: PASS
-[TICK=00030][INFO][TEST  ] === TC2A: 4 Mixed Tasks — Baseline Static Round Robin (Q=4) ===
+[TICK=00031][INFO][TEST  ] TC1 RESULT: PASS
+[TICK=00031][INFO][TEST  ] === TC2A: 4 Mixed Tasks -- Baseline Static Round Robin (Q=4) ===
 TRACE|SPAWN|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T1|name=cpu_heavy_1|hint=CPU_BOUND|stack=0xffff800000100000|ready_len=1
 TRACE|SPAWN|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T2|name=ui_interact|hint=INTERACTIVE|stack=0xffff800000104000|ready_len=2
 TRACE|SPAWN|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T3|name=cpu_heavy_2|hint=CPU_BOUND|stack=0xffff800000108000|ready_len=3
@@ -45,37 +45,38 @@ TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=14|from=T4|to=T1|quantum=
 TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=18|from=T1|to=T2|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=20|streak=0
 TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=20|from=T2|to=T3|quantum=4|reason=STATIC_BASELINE|runnable=4
 TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=24|from=T3|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=40|streak=1
-TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=25|from=T4|to=T1|quantum=4|reason=STATIC_BASELINE|runnable=4
-TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=29|from=T1|to=T2|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=20|streak=0
+TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=26|from=T4|to=T1|quantum=4|reason=STATIC_BASELINE|runnable=4
+TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=30|from=T1|to=T2|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=20|streak=0
 TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=31|from=T2|to=T3|quantum=4|reason=STATIC_BASELINE|runnable=4
-TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=35|from=T3|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=25|streak=0
+TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=35|from=T3|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=30|streak=0
 TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=39|from=T4|to=T1|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=40|streak=3
-TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=43|from=T1|to=T2|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=20|streak=0
-TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=44|from=T2|to=T3|quantum=4|reason=STATIC_BASELINE|runnable=4
-TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=48|from=T3|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=32|streak=1
-TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=49|from=T4|to=T1|quantum=4|reason=STATIC_BASELINE|runnable=4
-TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=53|from=T1|to=T2|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=15|streak=0
-TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=55|from=T2|to=T3|quantum=4|reason=STATIC_BASELINE|runnable=4
-TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=59|from=T3|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=21|streak=0
-TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=63|from=T4|to=T1|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=40|streak=5
-TRACE|TERMINATE|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=64|task=T1|cpu_ticks=21
-TRACE|DISPATCH|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=64|task=T2|quantum=4|reason=STATIC_BASELINE|runnable=3
-TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=66|from=T2|to=T3|quantum=4|reason=STATIC_BASELINE|runnable=3
-TRACE|TERMINATE|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=67|task=T3|cpu_ticks=21
-TRACE|DISPATCH|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=67|task=T4|quantum=4|reason=STATIC_BASELINE|runnable=2
-TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=68|from=T4|to=T2|quantum=4|reason=STATIC_BASELINE|runnable=2
-TRACE|TERMINATE|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=69|task=T2|cpu_ticks=12
-TRACE|DISPATCH|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=69|task=T4|quantum=4|reason=STATIC_BASELINE|runnable=1
-TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=72|from=T4|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=1
-TRACE|TERMINATE|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=74|task=T4|cpu_ticks=20
-[TICK=00104][INFO][SCHED ] [TC2A_STATIC_RR] policy=STATIC_RR ticks=74 switches=27 preempts=13 yields=10 q_adj=0 avg_wait=50.0 avg_tat=68.5 avg_resp=5.0 fairness=0.960
-TRACE|SUMMARY|exp=TC2A_STATIC_RR|policy=STATIC_RR|ticks=74|tasks=4|completed=4|switches=27|preempts=13|yields=10|q_adj=0|avg_wait_x10=500|avg_tat_x10=685|avg_resp_x10=50|fairness_x1000=960
-TRACE|TASK_FINAL|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T1|name=cpu_heavy_1|hint=CPU_BOUND|state=TERMINATED|cpu=21|wait=43|resp=0|tat=64|switches_in=6|preempts=5|yields=1|final_q=4
-TRACE|TASK_FINAL|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T2|name=ui_interact|hint=INTERACTIVE|state=TERMINATED|cpu=12|wait=57|resp=4|tat=69|switches_in=7|preempts=0|yields=7|final_q=4
-TRACE|TASK_FINAL|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T3|name=cpu_heavy_2|hint=CPU_BOUND|state=TERMINATED|cpu=21|wait=46|resp=6|tat=67|switches_in=6|preempts=5|yields=1|final_q=4
-TRACE|TASK_FINAL|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T4|name=io_balanced|hint=BALANCED|state=TERMINATED|cpu=20|wait=54|resp=10|tat=74|switches_in=8|preempts=3|yields=5|final_q=4
-[TICK=00104][INFO][TEST  ] TC2A RESULT: PASS
-[TICK=00104][INFO][TEST  ] === TC2B: 4 Mixed Tasks — Dynamic Quantum RR (min=2, base=4, max=10) ===
+TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=43|from=T1|to=T2|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=15|streak=0
+TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=46|from=T2|to=T3|quantum=4|reason=STATIC_BASELINE|runnable=4
+TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=50|from=T3|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=35|streak=1
+TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=51|from=T4|to=T1|quantum=4|reason=STATIC_BASELINE|runnable=4
+TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=55|from=T1|to=T2|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=22|streak=0
+TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=57|from=T2|to=T3|quantum=4|reason=STATIC_BASELINE|runnable=4
+TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=61|from=T3|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=22|streak=0
+TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=65|from=T4|to=T1|quantum=4|reason=STATIC_BASELINE|runnable=4|ewma_x10=40|streak=5
+TRACE|TERMINATE|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=66|task=T1|cpu_ticks=21
+TRACE|DISPATCH|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=66|task=T2|quantum=4|reason=STATIC_BASELINE|runnable=3
+TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=69|from=T2|to=T3|quantum=4|reason=STATIC_BASELINE|runnable=3
+TRACE|TERMINATE|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=70|task=T3|cpu_ticks=21
+TRACE|DISPATCH|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=70|task=T4|quantum=4|reason=STATIC_BASELINE|runnable=2
+TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=71|from=T4|to=T2|quantum=4|reason=STATIC_BASELINE|runnable=2
+TRACE|TERMINATE|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=73|task=T2|cpu_ticks=15
+TRACE|DISPATCH|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=73|task=T4|quantum=4|reason=STATIC_BASELINE|runnable=1
+TRACE|PREEMPT|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=77|from=T4|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=1|ewma_x10=30|streak=1
+TRACE|YIELD|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=78|from=T4|to=T4|quantum=4|reason=STATIC_BASELINE|runnable=1
+TRACE|TERMINATE|exp=TC2A_STATIC_RR|policy=STATIC_RR|tick=80|task=T4|cpu_ticks=23
+[TICK=00111][INFO][SCHED ] [TC2A_STATIC_RR] policy=STATIC_RR ticks=80 switches=28 preempts=14 yields=10 q_adj=0 avg_wait=52.2 avg_tat=72.2 avg_resp=5.0 fairness=0.977
+TRACE|SUMMARY|exp=TC2A_STATIC_RR|policy=STATIC_RR|ticks=80|tasks=4|completed=4|switches=28|preempts=14|yields=10|q_adj=0|avg_wait_x10=522|avg_tat_x10=722|avg_resp_x10=50|fairness_x1000=977
+TRACE|TASK_FINAL|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T1|name=cpu_heavy_1|hint=CPU_BOUND|state=TERMINATED|cpu=21|wait=45|resp=0|tat=66|switches_in=6|preempts=5|yields=1|final_q=4
+TRACE|TASK_FINAL|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T2|name=ui_interact|hint=INTERACTIVE|state=TERMINATED|cpu=15|wait=58|resp=4|tat=73|switches_in=7|preempts=0|yields=7|final_q=4
+TRACE|TASK_FINAL|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T3|name=cpu_heavy_2|hint=CPU_BOUND|state=TERMINATED|cpu=21|wait=49|resp=6|tat=70|switches_in=6|preempts=5|yields=1|final_q=4
+TRACE|TASK_FINAL|exp=TC2A_STATIC_RR|policy=STATIC_RR|task=T4|name=io_balanced|hint=BALANCED|state=TERMINATED|cpu=23|wait=57|resp=10|tat=80|switches_in=9|preempts=4|yields=5|final_q=4
+[TICK=00111][INFO][TEST  ] TC2A RESULT: PASS
+[TICK=00111][INFO][TEST  ] === TC2B: 4 Mixed Tasks -- Dynamic Quantum RR (min=2, base=4, max=10) ===
 TRACE|SPAWN|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T1|name=cpu_heavy_1|hint=CPU_BOUND|stack=0xffff800000100000|ready_len=1
 TRACE|SPAWN|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T2|name=ui_interact|hint=INTERACTIVE|stack=0xffff800000104000|ready_len=2
 TRACE|SPAWN|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T3|name=cpu_heavy_2|hint=CPU_BOUND|stack=0xffff800000108000|ready_len=3
@@ -90,39 +91,39 @@ TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=16|from=T2|to=T3|quantum=
 TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=19|from=T3|to=T4|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4|ewma_x10=30|streak=1
 TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=20|from=T4|to=T1|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
 TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=23|from=T1|to=T2|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=20|streak=0
-TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=24|from=T2|to=T3|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=27|from=T3|to=T4|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=20|streak=0
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=30|from=T4|to=T1|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4|ewma_x10=30|streak=3
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=33|from=T1|to=T2|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=15|streak=0
-TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=35|from=T2|to=T3|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=38|from=T3|to=T4|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4|ewma_x10=25|streak=1
-TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=39|from=T4|to=T1|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=42|from=T1|to=T2|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=17|streak=0
-TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=43|from=T2|to=T3|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=46|from=T3|to=T4|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=17|streak=0
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=49|from=T4|to=T1|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4|ewma_x10=30|streak=5
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=52|from=T1|to=T2|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=13|streak=0
-TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=54|from=T2|to=T3|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=57|from=T3|to=T4|quantum=4|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=23|streak=1
-TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=58|from=T4|to=T1|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=61|from=T1|to=T2|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=16|streak=0
-TRACE|TERMINATE|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=62|task=T2|cpu_ticks=11
-TRACE|DISPATCH|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=62|task=T3|quantum=4|reason=BALANCED_BASE|runnable=3
-TRACE|TERMINATE|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=65|task=T3|cpu_ticks=21
-TRACE|DISPATCH|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=65|task=T4|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=2
-TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=68|from=T4|to=T1|quantum=10|reason=LOW_LOAD_CPU_EXPAND|runnable=2|ewma_x10=30|streak=7
-TRACE|TERMINATE|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=68|task=T1|cpu_ticks=21
-TRACE|DISPATCH|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=68|task=T4|quantum=4|reason=INTERACTIVE_BURST_FIT|runnable=1
-TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=70|from=T4|to=T4|quantum=4|reason=INTERACTIVE_BURST_FIT|runnable=1
-TRACE|TERMINATE|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=72|task=T4|cpu_ticks=19
-[TICK=00176][INFO][SCHED ] [TC2B_DYNAMIC_RR] policy=DYNAMIC_RR ticks=72 switches=31 preempts=17 yields=10 q_adj=9 avg_wait=48.7 avg_tat=66.7 avg_resp=4.0 fairness=0.950
-TRACE|SUMMARY|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|ticks=72|tasks=4|completed=4|switches=31|preempts=17|yields=10|q_adj=9|avg_wait_x10=487|avg_tat_x10=667|avg_resp_x10=40|fairness_x1000=950
-TRACE|TASK_FINAL|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T1|name=cpu_heavy_1|hint=CPU_BOUND|state=TERMINATED|cpu=21|wait=47|resp=0|tat=68|switches_in=8|preempts=7|yields=0|final_q=10
-TRACE|TASK_FINAL|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T2|name=ui_interact|hint=INTERACTIVE|state=TERMINATED|cpu=11|wait=51|resp=3|tat=62|switches_in=7|preempts=0|yields=7|final_q=3
-TRACE|TASK_FINAL|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T3|name=cpu_heavy_2|hint=CPU_BOUND|state=TERMINATED|cpu=21|wait=44|resp=5|tat=65|switches_in=7|preempts=6|yields=1|final_q=4
-TRACE|TASK_FINAL|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T4|name=io_balanced|hint=BALANCED|state=TERMINATED|cpu=19|wait=53|resp=8|tat=72|switches_in=9|preempts=4|yields=5|final_q=4
-[TICK=00176][INFO][TEST  ] TC2B RESULT: PASS (switches: Static=27 vs Dynamic=31, q_adjustments=9)
-[TICK=00176][INFO][TEST  ] === TC3: Boundary Cases (Q=1, Min/Max PIT, Full Queue) ===
+TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=25|from=T2|to=T3|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=28|from=T3|to=T4|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=20|streak=0
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=31|from=T4|to=T1|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4|ewma_x10=30|streak=3
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=34|from=T1|to=T2|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=20|streak=0
+TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=36|from=T2|to=T3|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=39|from=T3|to=T4|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4|ewma_x10=25|streak=1
+TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=40|from=T4|to=T1|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=43|from=T1|to=T2|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=20|streak=0
+TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=45|from=T2|to=T3|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=48|from=T3|to=T4|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=17|streak=0
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=51|from=T4|to=T1|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4|ewma_x10=30|streak=5
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=54|from=T1|to=T2|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=20|streak=0
+TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=56|from=T2|to=T3|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=59|from=T3|to=T4|quantum=4|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=23|streak=1
+TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=60|from=T4|to=T1|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=63|from=T1|to=T2|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=4|ewma_x10=20|streak=0
+TRACE|TERMINATE|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=64|task=T2|cpu_ticks=13
+TRACE|DISPATCH|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=64|task=T3|quantum=4|reason=BALANCED_BASE|runnable=3
+TRACE|TERMINATE|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=67|task=T3|cpu_ticks=21
+TRACE|DISPATCH|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=67|task=T4|quantum=3|reason=INTERACTIVE_BURST_FIT|runnable=2
+TRACE|PREEMPT|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=70|from=T4|to=T1|quantum=10|reason=LOW_LOAD_CPU_EXPAND|runnable=2|ewma_x10=30|streak=7
+TRACE|TERMINATE|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=71|task=T1|cpu_ticks=22
+TRACE|DISPATCH|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=71|task=T4|quantum=4|reason=INTERACTIVE_BURST_FIT|runnable=1
+TRACE|YIELD|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=73|from=T4|to=T4|quantum=4|reason=INTERACTIVE_BURST_FIT|runnable=1
+TRACE|TERMINATE|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|tick=74|task=T4|cpu_ticks=18
+[TICK=00185][INFO][SCHED ] [TC2B_DYNAMIC_RR] policy=DYNAMIC_RR ticks=74 switches=31 preempts=17 yields=10 q_adj=9 avg_wait=50.5 avg_tat=69.0 avg_resp=4.0 fairness=0.965
+TRACE|SUMMARY|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|ticks=74|tasks=4|completed=4|switches=31|preempts=17|yields=10|q_adj=9|avg_wait_x10=505|avg_tat_x10=690|avg_resp_x10=40|fairness_x1000=965
+TRACE|TASK_FINAL|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T1|name=cpu_heavy_1|hint=CPU_BOUND|state=TERMINATED|cpu=22|wait=49|resp=0|tat=71|switches_in=8|preempts=7|yields=1|final_q=10
+TRACE|TASK_FINAL|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T2|name=ui_interact|hint=INTERACTIVE|state=TERMINATED|cpu=13|wait=51|resp=3|tat=64|switches_in=7|preempts=0|yields=7|final_q=3
+TRACE|TASK_FINAL|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T3|name=cpu_heavy_2|hint=CPU_BOUND|state=TERMINATED|cpu=21|wait=46|resp=5|tat=67|switches_in=7|preempts=6|yields=1|final_q=4
+TRACE|TASK_FINAL|exp=TC2B_DYNAMIC_RR|policy=DYNAMIC_RR|task=T4|name=io_balanced|hint=BALANCED|state=TERMINATED|cpu=18|wait=56|resp=8|tat=74|switches_in=9|preempts=4|yields=5|final_q=4
+[TICK=00185][INFO][TEST  ] TC2B RESULT: PASS (switches: Static=28 vs Dynamic=31, q_adjustments=9)
+[TICK=00185][INFO][TEST  ] === TC3: Boundary Cases (Q=1, Min/Max PIT, Full Queue) ===
 TRACE|SPAWN|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|task=T1|name=tiny_a|hint=CPU_BOUND|stack=0xffff800000100000|ready_len=1
 TRACE|SPAWN|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|task=T2|name=tiny_b|hint=CPU_BOUND|stack=0xffff800000104000|ready_len=2
 TRACE|DISPATCH|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=0|task=T1|quantum=1|reason=STATIC_BASELINE|runnable=2
@@ -163,64 +164,39 @@ TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=34|from=T2|to=T1|quantum
 TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=35|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=17
 TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=36|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=18
 TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=37|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=18
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=38|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=19
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=39|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=19
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=40|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=20
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=41|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=20
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=42|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=21
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=43|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=21
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=44|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=22
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=45|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=22
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=46|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=23
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=47|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=23
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=48|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=24
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=49|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=24
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=50|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=25
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=51|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=25
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=52|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=26
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=53|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=26
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=54|from=T2|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=27
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=55|from=T1|to=T2|quantum=1|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=27
-TRACE|TERMINATE|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=55|task=T2|cpu_ticks=27
-TRACE|DISPATCH|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=55|task=T1|quantum=1|reason=STATIC_BASELINE|runnable=1
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=56|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=29
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=57|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=30
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=58|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=31
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=59|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=32
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=60|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=33
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=61|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=34
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=62|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=35
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=63|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=36
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=64|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=37
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=65|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=38
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=66|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=39
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=67|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=40
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=68|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=41
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=69|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=42
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=70|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=43
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=71|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=44
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=72|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=45
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=73|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=46
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=74|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=47
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=75|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=48
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=76|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=49
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=77|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=50
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=78|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=51
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=79|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=52
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=80|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=53
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=81|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=54
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=82|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=55
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=83|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=56
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=84|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=57
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=85|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=58
-TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=86|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=59
-TRACE|TERMINATE|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=86|task=T1|cpu_ticks=59
-[TICK=00262][INFO][SCHED ] [TC3_BOUNDARY_Q1] policy=STATIC_RR ticks=86 switches=88 preempts=86 yields=0 q_adj=0 avg_wait=27.5 avg_tat=70.5 avg_resp=0.5 fairness=0.878
-TRACE|SUMMARY|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|ticks=86|tasks=2|completed=2|switches=88|preempts=86|yields=0|q_adj=0|avg_wait_x10=275|avg_tat_x10=705|avg_resp_x10=5|fairness_x1000=878
-TRACE|TASK_FINAL|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|task=T1|name=tiny_a|hint=CPU_BOUND|state=TERMINATED|cpu=59|wait=27|resp=0|tat=86|switches_in=60|preempts=59|yields=0|final_q=1
-TRACE|TASK_FINAL|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|task=T2|name=tiny_b|hint=CPU_BOUND|state=TERMINATED|cpu=27|wait=28|resp=1|tat=55|switches_in=28|preempts=27|yields=0|final_q=1
-[TICK=00262][INFO][TEST  ] TC3 RESULT: PASS
-[TICK=00262][INFO][TEST  ] === TC4: Stress & Synchronization (6 Tasks x 200 Locked Increments) ===
+TRACE|TERMINATE|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=37|task=T2|cpu_ticks=18
+TRACE|DISPATCH|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=37|task=T1|quantum=1|reason=STATIC_BASELINE|runnable=1
+TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=38|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=20
+TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=39|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=21
+TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=40|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=22
+TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=41|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=23
+TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=42|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=24
+TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=43|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=25
+TRACE|PREEMPT|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=44|from=T1|to=T1|quantum=1|reason=STATIC_BASELINE|runnable=1|ewma_x10=10|streak=26
+TRACE|TERMINATE|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|tick=44|task=T1|cpu_ticks=26
+[TICK=00229][INFO][SCHED ] [TC3_BOUNDARY_Q1] policy=STATIC_RR ticks=44 switches=46 preempts=44 yields=0 q_adj=0 avg_wait=18.5 avg_tat=40.5 avg_resp=0.5 fairness=0.968
+TRACE|SUMMARY|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|ticks=44|tasks=2|completed=2|switches=46|preempts=44|yields=0|q_adj=0|avg_wait_x10=185|avg_tat_x10=405|avg_resp_x10=5|fairness_x1000=968
+TRACE|TASK_FINAL|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|task=T1|name=tiny_a|hint=CPU_BOUND|state=TERMINATED|cpu=26|wait=18|resp=0|tat=44|switches_in=27|preempts=26|yields=0|final_q=1
+TRACE|TASK_FINAL|exp=TC3_BOUNDARY_Q1|policy=STATIC_RR|task=T2|name=tiny_b|hint=CPU_BOUND|state=TERMINATED|cpu=18|wait=19|resp=1|tat=37|switches_in=19|preempts=18|yields=0|final_q=1
+[TICK=00229][INFO][TEST  ] TC3 RESULT: PASS
+[TICK=00229][INFO][TEST  ] === TC4A: Unsynchronized Shared-Resource Race Demo (2 Tasks x 3 RMW) ===
+TRACE|SPAWN|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|task=T1|name=race_a|hint=INTERACTIVE|stack=0xffff800000100000|ready_len=1
+TRACE|SPAWN|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|task=T2|name=race_b|hint=INTERACTIVE|stack=0xffff800000104000|ready_len=2
+TRACE|DISPATCH|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=0|task=T1|quantum=2|reason=STATIC_BASELINE|runnable=2
+TRACE|YIELD|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=1|from=T1|to=T2|quantum=2|reason=STATIC_BASELINE|runnable=2
+TRACE|YIELD|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=1|from=T2|to=T1|quantum=2|reason=STATIC_BASELINE|runnable=2
+TRACE|YIELD|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=2|from=T1|to=T2|quantum=2|reason=STATIC_BASELINE|runnable=2
+TRACE|YIELD|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=3|from=T2|to=T1|quantum=2|reason=STATIC_BASELINE|runnable=2
+TRACE|PREEMPT|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=5|from=T1|to=T2|quantum=2|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=0
+TRACE|YIELD|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=6|from=T2|to=T1|quantum=2|reason=STATIC_BASELINE|runnable=2
+TRACE|PREEMPT|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=8|from=T1|to=T2|quantum=2|reason=STATIC_BASELINE|runnable=2|ewma_x10=10|streak=0
+TRACE|TERMINATE|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=9|task=T2|cpu_ticks=3
+TRACE|DISPATCH|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=9|task=T1|quantum=2|reason=STATIC_BASELINE|runnable=1
+TRACE|YIELD|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=10|from=T1|to=T1|quantum=2|reason=STATIC_BASELINE|runnable=1
+TRACE|TERMINATE|exp=TC4A_UNSYNC_RACE|policy=STATIC_RR|tick=11|task=T1|cpu_ticks=8
+[TICK=00240][INFO][SYNC  ] Unsynchronized race demo: observed=3 expected=6 lost_updates=3 (problem visibly reproduced=true)
+TRACE|RACE_DEMO|exp=TC4A_UNSYNC_RACE|observed=3|expected=6|lost=3
+[TICK=00240][INFO][TEST  ] === TC4B: Stress & Synchronization (6 Tasks x 200 Locked Increments) ===
 TRACE|SPAWN|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T1|name=sync_t1|hint=BALANCED|stack=0xffff800000100000|ready_len=1
 TRACE|SPAWN|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T2|name=sync_t2|hint=BALANCED|stack=0xffff800000104000|ready_len=2
 TRACE|SPAWN|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T3|name=sync_t3|hint=BALANCED|stack=0xffff800000108000|ready_len=3
@@ -249,35 +225,38 @@ TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=36|from=T6|to=T1|quantu
 TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=38|from=T1|to=T2|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=6|ewma_x10=20|streak=3
 TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=40|from=T2|to=T3|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=6|ewma_x10=20|streak=3
 TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=42|from=T3|to=T4|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=6|ewma_x10=20|streak=3
-TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=43|task=T4|cpu_ticks=7
-TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=43|task=T5|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=5
-TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=45|from=T5|to=T6|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=5|ewma_x10=20|streak=3
-TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=47|from=T6|to=T1|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=5|ewma_x10=20|streak=4
-TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=48|task=T1|cpu_ticks=9
-TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=48|task=T2|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
-TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=50|task=T2|cpu_ticks=10
-TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=50|task=T3|quantum=4|reason=BALANCED_BASE|runnable=3
-TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=53|task=T3|cpu_ticks=11
-TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=53|task=T5|quantum=10|reason=LOW_LOAD_CPU_EXPAND|runnable=2
-TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=54|task=T5|cpu_ticks=9
-TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=54|task=T6|quantum=10|reason=LOW_LOAD_CPU_EXPAND|runnable=1
-TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=55|task=T6|cpu_ticks=9
-[TICK=00317][INFO][SCHED ] [TC4_STRESS_SYNC] policy=DYNAMIC_RR ticks=55 switches=29 preempts=23 yields=0 q_adj=10 avg_wait=41.3 avg_tat=50.5 avg_resp=5.0 fairness=0.982
-TRACE|SUMMARY|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|ticks=55|tasks=6|completed=6|switches=29|preempts=23|yields=0|q_adj=10|avg_wait_x10=413|avg_tat_x10=505|avg_resp_x10=50|fairness_x1000=982
-TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T1|name=sync_t1|hint=BALANCED|state=TERMINATED|cpu=9|wait=39|resp=0|tat=48|switches_in=5|preempts=4|yields=1|final_q=2
-TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T2|name=sync_t2|hint=BALANCED|state=TERMINATED|cpu=10|wait=40|resp=2|tat=50|switches_in=5|preempts=4|yields=1|final_q=3
-TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T3|name=sync_t3|hint=BALANCED|state=TERMINATED|cpu=11|wait=42|resp=4|tat=53|switches_in=5|preempts=4|yields=1|final_q=4
-TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T4|name=sync_t4|hint=BALANCED|state=TERMINATED|cpu=7|wait=36|resp=6|tat=43|switches_in=4|preempts=3|yields=1|final_q=2
-TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T5|name=sync_t5|hint=BALANCED|state=TERMINATED|cpu=9|wait=45|resp=8|tat=54|switches_in=5|preempts=4|yields=1|final_q=10
-TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T6|name=sync_t6|hint=BALANCED|state=TERMINATED|cpu=9|wait=46|resp=10|tat=55|switches_in=5|preempts=4|yields=1|final_q=10
-[TICK=00317][INFO][SYNC  ] Protected counter: observed=1200 expected=1200 acquisitions=1201 contended=0
-[TICK=00317][INFO][MEM   ] Kernel BumpAllocator: used=98304B peak=98304B free=425984B total_allocs=18 resets=5
+TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=44|from=T4|to=T5|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=6|ewma_x10=20|streak=3
+TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=46|from=T5|to=T6|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=6|ewma_x10=20|streak=3
+TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=48|from=T6|to=T1|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=6|ewma_x10=20|streak=4
+TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=50|from=T1|to=T2|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=6|ewma_x10=20|streak=4
+TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=51|task=T2|cpu_ticks=9
+TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=51|task=T3|quantum=2|reason=HIGH_LOAD_TIGHTEN|runnable=5
+TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=52|task=T3|cpu_ticks=9
+TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=52|task=T4|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4
+TRACE|PREEMPT|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=55|from=T4|to=T5|quantum=3|reason=HIGH_LOAD_TIGHTEN|runnable=4|ewma_x10=20|streak=4
+TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=57|task=T5|cpu_ticks=10
+TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=57|task=T6|quantum=4|reason=BALANCED_BASE|runnable=3
+TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=58|task=T6|cpu_ticks=9
+TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=58|task=T1|quantum=10|reason=LOW_LOAD_CPU_EXPAND|runnable=2
+TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=60|task=T1|cpu_ticks=12
+TRACE|DISPATCH|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=60|task=T4|quantum=10|reason=LOW_LOAD_CPU_EXPAND|runnable=1
+TRACE|TERMINATE|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|tick=61|task=T4|cpu_ticks=12
+[TICK=00301][INFO][SCHED ] [TC4_STRESS_SYNC] policy=DYNAMIC_RR ticks=61 switches=32 preempts=26 yields=0 q_adj=11 avg_wait=46.3 avg_tat=56.5 avg_resp=5.0 fairness=0.982
+TRACE|SUMMARY|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|ticks=61|tasks=6|completed=6|switches=32|preempts=26|yields=0|q_adj=11|avg_wait_x10=463|avg_tat_x10=565|avg_resp_x10=50|fairness_x1000=982
+TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T1|name=sync_t1|hint=BALANCED|state=TERMINATED|cpu=12|wait=48|resp=0|tat=60|switches_in=6|preempts=5|yields=1|final_q=10
+TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T2|name=sync_t2|hint=BALANCED|state=TERMINATED|cpu=9|wait=42|resp=2|tat=51|switches_in=5|preempts=4|yields=1|final_q=2
+TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T3|name=sync_t3|hint=BALANCED|state=TERMINATED|cpu=9|wait=43|resp=4|tat=52|switches_in=5|preempts=4|yields=1|final_q=2
+TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T4|name=sync_t4|hint=BALANCED|state=TERMINATED|cpu=12|wait=49|resp=6|tat=61|switches_in=6|preempts=5|yields=1|final_q=10
+TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T5|name=sync_t5|hint=BALANCED|state=TERMINATED|cpu=10|wait=47|resp=8|tat=57|switches_in=5|preempts=4|yields=1|final_q=3
+TRACE|TASK_FINAL|exp=TC4_STRESS_SYNC|policy=DYNAMIC_RR|task=T6|name=sync_t6|hint=BALANCED|state=TERMINATED|cpu=9|wait=49|resp=10|tat=58|switches_in=5|preempts=4|yields=1|final_q=4
+[TICK=00301][INFO][SYNC  ] Protected counter: observed=1200 expected=1200 acquisitions=1201 contended=0
+[TICK=00301][INFO][MEM   ] Kernel BumpAllocator: used=98304B peak=98304B free=425984B total_allocs=20 resets=6
 TRACE|SYNC_RESULT|exp=TC4_STRESS_SYNC|observed=1200|expected=1200|acquisitions=1201|contended=0|spins=0
-TRACE|MEM_STATS|exp=TC4_STRESS_SYNC|heap_size=524288|bytes_used=98304|peak_bytes=98304|bytes_free=425984|active=6|total_allocs=18|failed=0|resets=5
-[TICK=00317][INFO][TEST  ] TC4 RESULT: PASS
-[TICK=00317][INFO][TEST  ] === TC5: Controlled Failure & Invalid Operations ===
-[TICK=00317][INFO][TEST  ] TC5 RESULT: PASS (invalid_state=true, dup_q=true, bad_qcfg=true, bad_pit=true, alloc_err=true, reclaim=true)
-[TICK=00317][INFO][TIMER ] Final Hardware PIT stats: freq=50Hz total_ticks=317 uptime=6340ms
-TRACE|TIMER_FINAL|freq_hz=50|total_ticks=317|uptime_ms=6340
-[TICK=00317][INFO][KERNEL] ALL BARE-METAL KERNEL VERIFICATION TESTS PASSED (TC1-TC5)
+TRACE|MEM_STATS|exp=TC4_STRESS_SYNC|heap_size=524288|bytes_used=98304|peak_bytes=98304|bytes_free=425984|active=6|total_allocs=20|failed=0|resets=6
+[TICK=00301][INFO][TEST  ] TC4 RESULT: PASS
+[TICK=00301][INFO][TEST  ] === TC5: Controlled Failure & Invalid Operations ===
+[TICK=00301][INFO][TEST  ] TC5 RESULT: PASS (invalid_state=true, dup_q=true, bad_qcfg=true, bad_pit=true, alloc_err=true, reclaim=true)
+[TICK=00301][INFO][TIMER ] Final Hardware PIT stats: freq=50Hz total_ticks=301 uptime=6020ms
+TRACE|TIMER_FINAL|freq_hz=50|total_ticks=301|uptime_ms=6020
+[TICK=00301][INFO][KERNEL] ALL BARE-METAL KERNEL VERIFICATION TESTS PASSED (TC1-TC5)
 TRACE|SUITE_RESULT|status=PASS

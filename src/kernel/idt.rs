@@ -84,8 +84,8 @@ pub fn init() {
         IDT.entries[IRQ0_TIMER_VECTOR].set_handler(irq0_timer_stub as *const () as u64, 0);
 
         // Safely acknowledge any other PIC hardware IRQs (vectors 33..=47)
-        for vec in (IRQ0_TIMER_VECTOR + 1)..=(IRQ0_TIMER_VECTOR + 15) {
-            IDT.entries[vec].set_handler(irq_spurious_stub as *const () as u64, 0);
+        for entry in &mut IDT.entries[(IRQ0_TIMER_VECTOR + 1)..=(IRQ0_TIMER_VECTOR + 15)] {
+            entry.set_handler(irq_spurious_stub as *const () as u64, 0);
         }
 
         let idtr = DescriptorTablePointer {
