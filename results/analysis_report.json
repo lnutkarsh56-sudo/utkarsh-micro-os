@@ -1,0 +1,252 @@
+{
+  "boot": {
+    "arch": "x86_64",
+    "bootloader": "limine",
+    "pit_hz": "50",
+    "divisor": "23863"
+  },
+  "timer_final_run1": {
+    "freq_hz": 50,
+    "total_ticks": 317,
+    "uptime_ms": 6340
+  },
+  "timer_final_run2": {
+    "freq_hz": 50,
+    "total_ticks": 340,
+    "uptime_ms": 6800
+  },
+  "sync_results_run1": [
+    {
+      "exp": "TC4_STRESS_SYNC",
+      "observed": "1200",
+      "expected": "1200",
+      "acquisitions": "1201",
+      "contended": "0",
+      "spins": "0"
+    }
+  ],
+  "mem_stats_run1": [
+    {
+      "exp": "TC4_STRESS_SYNC",
+      "heap_size": "524288",
+      "bytes_used": "98304",
+      "peak_bytes": "98304",
+      "bytes_free": "425984",
+      "active": "6",
+      "total_allocs": "18",
+      "failed": "0",
+      "resets": "5"
+    }
+  ],
+  "summaries_run1": {
+    "TC1_MIN_2TASK": {
+      "exp": "TC1_MIN_2TASK",
+      "policy": "STATIC_RR",
+      "ticks": 26,
+      "tasks": 2,
+      "completed": 2,
+      "switches": 8,
+      "preempts": 6,
+      "yields": 0,
+      "q_adj": 0,
+      "avg_wait": 12.5,
+      "avg_tat": 25.5,
+      "avg_resp": 2.0,
+      "fairness": 1.0
+    },
+    "TC2A_STATIC_RR": {
+      "exp": "TC2A_STATIC_RR",
+      "policy": "STATIC_RR",
+      "ticks": 74,
+      "tasks": 4,
+      "completed": 4,
+      "switches": 27,
+      "preempts": 13,
+      "yields": 10,
+      "q_adj": 0,
+      "avg_wait": 50.0,
+      "avg_tat": 68.5,
+      "avg_resp": 5.0,
+      "fairness": 0.96
+    },
+    "TC2B_DYNAMIC_RR": {
+      "exp": "TC2B_DYNAMIC_RR",
+      "policy": "DYNAMIC_RR",
+      "ticks": 72,
+      "tasks": 4,
+      "completed": 4,
+      "switches": 31,
+      "preempts": 17,
+      "yields": 10,
+      "q_adj": 9,
+      "avg_wait": 48.7,
+      "avg_tat": 66.7,
+      "avg_resp": 4.0,
+      "fairness": 0.95
+    },
+    "TC3_BOUNDARY_Q1": {
+      "exp": "TC3_BOUNDARY_Q1",
+      "policy": "STATIC_RR",
+      "ticks": 86,
+      "tasks": 2,
+      "completed": 2,
+      "switches": 88,
+      "preempts": 86,
+      "yields": 0,
+      "q_adj": 0,
+      "avg_wait": 27.5,
+      "avg_tat": 70.5,
+      "avg_resp": 0.5,
+      "fairness": 0.878
+    },
+    "TC4_STRESS_SYNC": {
+      "exp": "TC4_STRESS_SYNC",
+      "policy": "DYNAMIC_RR",
+      "ticks": 55,
+      "tasks": 6,
+      "completed": 6,
+      "switches": 29,
+      "preempts": 23,
+      "yields": 0,
+      "q_adj": 10,
+      "avg_wait": 41.3,
+      "avg_tat": 50.5,
+      "avg_resp": 5.0,
+      "fairness": 0.982
+    }
+  },
+  "summaries_run2": {
+    "TC1_MIN_2TASK": {
+      "exp": "TC1_MIN_2TASK",
+      "policy": "STATIC_RR",
+      "ticks": 26,
+      "tasks": 2,
+      "completed": 2,
+      "switches": 8,
+      "preempts": 6,
+      "yields": 0,
+      "q_adj": 0,
+      "avg_wait": 12.5,
+      "avg_tat": 25.5,
+      "avg_resp": 2.0,
+      "fairness": 1.0
+    },
+    "TC2A_STATIC_RR": {
+      "exp": "TC2A_STATIC_RR",
+      "policy": "STATIC_RR",
+      "ticks": 77,
+      "tasks": 4,
+      "completed": 4,
+      "switches": 28,
+      "preempts": 14,
+      "yields": 10,
+      "q_adj": 0,
+      "avg_wait": 51.2,
+      "avg_tat": 70.5,
+      "avg_resp": 5.5,
+      "fairness": 0.975
+    },
+    "TC2B_DYNAMIC_RR": {
+      "exp": "TC2B_DYNAMIC_RR",
+      "policy": "DYNAMIC_RR",
+      "ticks": 78,
+      "tasks": 4,
+      "completed": 4,
+      "switches": 33,
+      "preempts": 19,
+      "yields": 10,
+      "q_adj": 11,
+      "avg_wait": 56.0,
+      "avg_tat": 75.5,
+      "avg_resp": 4.5,
+      "fairness": 0.983
+    },
+    "TC3_BOUNDARY_Q1": {
+      "exp": "TC3_BOUNDARY_Q1",
+      "policy": "STATIC_RR",
+      "ticks": 106,
+      "tasks": 2,
+      "completed": 2,
+      "switches": 108,
+      "preempts": 106,
+      "yields": 0,
+      "q_adj": 0,
+      "avg_wait": 38.0,
+      "avg_tat": 91.0,
+      "avg_resp": 0.5,
+      "fairness": 0.925
+    },
+    "TC4_STRESS_SYNC": {
+      "exp": "TC4_STRESS_SYNC",
+      "policy": "DYNAMIC_RR",
+      "ticks": 48,
+      "tasks": 6,
+      "completed": 6,
+      "switches": 25,
+      "preempts": 19,
+      "yields": 0,
+      "q_adj": 10,
+      "avg_wait": 35.3,
+      "avg_tat": 43.3,
+      "avg_resp": 5.0,
+      "fairness": 0.989
+    }
+  },
+  "repeatability_tc6": {
+    "TC1_MIN_2TASK": {
+      "run1_ticks": 26,
+      "run2_ticks": 26,
+      "tick_delta": 0,
+      "run1_switches": 8,
+      "run2_switches": 8,
+      "switch_delta": 0,
+      "run1_fairness": 1.0,
+      "run2_fairness": 1.0,
+      "completed_match": true
+    },
+    "TC2A_STATIC_RR": {
+      "run1_ticks": 74,
+      "run2_ticks": 77,
+      "tick_delta": 3,
+      "run1_switches": 27,
+      "run2_switches": 28,
+      "switch_delta": 1,
+      "run1_fairness": 0.96,
+      "run2_fairness": 0.975,
+      "completed_match": true
+    },
+    "TC2B_DYNAMIC_RR": {
+      "run1_ticks": 72,
+      "run2_ticks": 78,
+      "tick_delta": 6,
+      "run1_switches": 31,
+      "run2_switches": 33,
+      "switch_delta": 2,
+      "run1_fairness": 0.95,
+      "run2_fairness": 0.983,
+      "completed_match": true
+    },
+    "TC3_BOUNDARY_Q1": {
+      "run1_ticks": 86,
+      "run2_ticks": 106,
+      "tick_delta": 20,
+      "run1_switches": 88,
+      "run2_switches": 108,
+      "switch_delta": 20,
+      "run1_fairness": 0.878,
+      "run2_fairness": 0.925,
+      "completed_match": true
+    },
+    "TC4_STRESS_SYNC": {
+      "run1_ticks": 55,
+      "run2_ticks": 48,
+      "tick_delta": 7,
+      "run1_switches": 29,
+      "run2_switches": 25,
+      "switch_delta": 4,
+      "run1_fairness": 0.982,
+      "run2_fairness": 0.989,
+      "completed_match": true
+    }
+  }
+}

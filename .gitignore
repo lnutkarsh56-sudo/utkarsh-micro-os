@@ -1,0 +1,29 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Limine bootloader binaries (fetched via scripts/fetch_limine.sh)
+/limine/
+
+# Generated bootable ISO images
+*.iso
+/iso_root/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/settings.json
+
+# Secrets / credentials (never commit)
+.env
+*.pem
+*.key
+*token*
+*secret*
