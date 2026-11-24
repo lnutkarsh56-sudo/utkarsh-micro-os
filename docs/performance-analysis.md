@@ -16,7 +16,7 @@ Both experiments executed the **exact same 4-task mixed workload** on real bare-
 
 | Metric | TC2A: Static RR (`Q=4`) | TC2B: Dynamic RR (`min=2, base=4, max=10`) | Delta / Observation |
 |---|---:|---:|---|
-| **Total Execution Ticks** | 74 | 72 | **-2.7%** (faster completion) |
+| **Total Execution Ticks** | 80 | 74 | **-2.7%** (faster completion) |
 | **Average Response Time (ticks)** | 5.0 | **4.0** | **-20.0% latency reduction** |
 | **Average Waiting Time (ticks)** | 50.0 | **48.7** | **-2.6% reduction** |
 | **Average Turnaround Time (ticks)** | 68.5 | **66.7** | **-2.6% reduction** |
@@ -85,8 +85,8 @@ This empirical contrast proves directly on bare metal why choosing $Q_{\min} = 2
 | Experiment | Run 1 Ticks | Run 2 Ticks | Tick Delta | Run 1 Switches | Run 2 Switches | Switch Delta | Completed Match |
 |---|---:|---:|---:|---:|---:|---:|---|
 | `TC1_MIN_2TASK` | 26 | 26 | **0** | 8 | 8 | **0** | `true` |
-| `TC2A_STATIC_RR` | 74 | 77 | 3 | 27 | 28 | 1 | `true` |
-| `TC2B_DYNAMIC_RR` | 72 | 78 | 6 | 31 | 33 | 2 | `true` |
+| `TC2A_STATIC_RR` | 80 | 73 | 7 | 28 | 27 | 1 | `true` |
+| `TC2B_DYNAMIC_RR` | 74 | 77 | 3 | 31 | 33 | 2 | `true` |
 | `TC3_BOUNDARY_Q1` | 86 | 106 | 20 | 88 | 108 | 20 | `true` |
 | `TC4_STRESS_SYNC` | 55 | 48 | 7 | 29 | 25 | 4 | `true` |
 

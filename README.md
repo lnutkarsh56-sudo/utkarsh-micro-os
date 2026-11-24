@@ -50,8 +50,14 @@ utkarsh-micro-os-ca6/
 ├── scripts/                   # fetch_limine.sh, build_iso.sh, run_qemu.sh, run_all_tests.sh, analyze_traces.py
 ├── traces/                    # Real COM1 logs captured from QEMU BIOS & UEFI boots
 ├── results/                   # Parsed CSV/JSON metrics, host test logs & Matplotlib plots
+├── screenshots/               # Real QEMU 1024x768 Limine framebuffer boot screenshot
 ├── docs/                      # Architecture, Design, Testing, Debugging, Performance, Limitations, Report, Viva Q&A
-└── hf-space/                  # Separate Hugging Face Space companion (Gradio scheduler simulator)
+├── desktop-ui/                # Aurora Workstation Modern Desktop Companion UI (Python bridge + live QEMU/cargo + 5 arcade games)
+├── hf-space/                  # Hugging Face Space companion (Gradio SDK scheduler simulator)
+├── hf-space-static/           # Hugging Face Space companion (Static HTML/JS SDK scheduler simulator)
+├── Launch-MicroOS-Desktop.ps1 # 1-click PowerShell launcher for Aurora Workstation Desktop + File Explorer
+├── Launch-MicroOS-Desktop.bat # 1-click Windows launcher for Aurora Workstation Desktop
+└── Launch-Utkarsh-Micro-OS.bat # 1-click Windows launcher for raw QEMU Limine framebuffer window
 ```
 
 ---
@@ -140,8 +146,9 @@ python3 scripts/analyze_traces.py
 
 ---
 
-## Companion Hugging Face Space (Scheduler Simulator)
+## Companion Hugging Face Space (Scheduler Simulator) & Aurora Desktop UI
 
-The `hf-space/` directory contains a standalone **Gradio** interactive web application for visualizing multi-task Round Robin & Dynamic Quantum scheduling (ready queue, Gantt timeline, quantum curve, waiting time, turnaround time, and context switches).
+- **`hf-space-static/` (Static HTML/JS SDK)** and **`hf-space/` (Gradio SDK):** Interactive web visualizers for exploring multi-task Round Robin & Dynamic Time Quantum scheduling (ready queue, Gantt timeline, live $Q(t)$ curve, waiting time, turnaround time, and context switches).
+- **`desktop-ui/` (Aurora Workstation Companion UI):** Local Windows/Python bridge (`Launch-MicroOS-Desktop.ps1` / `Launch-MicroOS-Desktop.bat`) with 4 switchable themes, Developer Terminal (`who am i`, `ping`, `scan wifi`, `snap store`, `dmesg`, `sched`, `run-qemu`, `run-tests`), File System, real kernel diagnostics, and 5 playable arcade games.
 
-> **Note:** The Hugging Face Space is explicitly labelled as a **Python scheduler simulator** for interactive learning — **not** the actual bare-metal x86_64 Rust kernel. See [`hf-space/README.md`](hf-space/README.md) for deployment instructions.
+> **Important Academic Note:** Both the Hugging Face Space (`hf-space/` / `hf-space-static/`) and the Aurora Desktop UI (`desktop-ui/`) are explicitly labelled as **companion visualization/control interfaces** — **not** the bare-metal x86_64 Rust kernel itself, which compiles to `x86_64-unknown-none` and boots via Limine inside QEMU.

@@ -21,6 +21,10 @@ Thumbs.db
 *.swp
 .vscode/settings.json
 
+# Temporary live desktop run logs
+traces/qemu_desktop_gui.log
+traces/qemu_desktop_live.log
+
 # Secrets / credentials (never commit)
 .env
 *.pem

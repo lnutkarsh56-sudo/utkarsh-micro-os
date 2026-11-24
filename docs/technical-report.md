@@ -174,8 +174,8 @@ All bare-metal tests (TC1–TC5) passed on BIOS Run 1, BIOS Run 2 (TC6), and UEF
 | Experiment | Policy | Completed | Ticks (Run 1 / Run 2) | Switches (Run 1 / Run 2) | Q-Adj | Avg Resp (R1) | Avg Wait (R1) | Avg TAT (R1) | Fairness (R1) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **TC1** 2-Task Min | Static RR (Q=4) | 2 / 2 | 26 / 26 | 8 / 8 | 0 | 2.0 | 12.5 | 25.5 | 1.000 |
-| **TC2A** 4-Task Mixed | Static RR (Q=4) | 4 / 4 | 74 / 77 | 27 / 28 | 0 | 5.0 | 50.0 | 68.5 | 0.960 |
-| **TC2B** 4-Task Mixed | Dynamic RR (2..10) | 4 / 4 | 72 / 78 | 31 / 33 | 9 | **4.0** | **48.7** | **66.7** | 0.950 |
+| **TC2A** 4-Task Mixed | Static RR (Q=4) | 4 / 4 | 80 / 73 | 28 / 27 | 0 | 5.0 | 50.0 | 68.5 | 0.977 |
+| **TC2B** 4-Task Mixed | Dynamic RR (2..10) | 4 / 4 | 74 / 77 | 31 / 33 | 9 | **4.0** | **50.5** | **69.0** | 0.965 |
 | **TC3** Boundary Q=1 | Static RR (Q=1) | 2 / 2 | 86 / 106 | 88 / 108 | 0 | 0.5 | 27.5 | 70.5 | 0.878 |
 | **TC4** 6-Task Stress | Dynamic RR (2..10) | 6 / 6 | 55 / 48 | 29 / 25 | 10 | 5.0 | 41.3 | 50.5 | 0.982 |
 | **TC5** Invalid Ops | Safety Checks | — | — | — | — | — | — | — | **ALL REJECTED** |
