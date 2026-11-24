@@ -47,29 +47,36 @@
     arcade:      { title: "Retro Arcade Hub",               badge: "🕹️",   bg: "linear-gradient(135deg,#7c3aed,#4c1d95)", fg: "#fff",    w: 580, h: 410, col: 2, row: 9 },
     g2048:       { title: "2048 Puzzle",                    badge: "2048", bg: "linear-gradient(135deg,#f59e0b,#ea580c)", fg: "#fff",    w: 410, h: 455, col: 2, row: 10 },
     minesweeper: { title: "Minesweeper",                    badge: "💣",   bg: "linear-gradient(135deg,#ef4444,#991b1b)", fg: "#fff",    w: 430, h: 465, col: 2, row: 11 },
-    store:       { title: "Micro-OS Snap Store",            badge: "PKG",  bg: "linear-gradient(135deg,#10b981,#0284c7)", fg: "#fff",    w: 640, h: 450, col: 2 }
+    store:       { title: "Micro-OS Snap Store",            badge: "🛍️",   bg: "linear-gradient(135deg,#14b8a6,#0284c7)", fg: "#fff",    w: 700, h: 500, col: 1 },
+    calc:        { title: "Micro-OS Calculator",            badge: "🧮",   bg: "linear-gradient(135deg,#0ea5e9,#6366f1)", fg: "#fff",    w: 360, h: 430, col: 2 },
+    notes:       { title: "Quick Notepad",                  badge: "📝",   bg: "linear-gradient(135deg,#f59e0b,#b45309)", fg: "#fff",    w: 480, h: 390, col: 2 },
+    clock:       { title: "World Clock & Stopwatch",        badge: "⏱️",   bg: "linear-gradient(135deg,#10b981,#0f766e)", fg: "#fff",    w: 420, h: 350, col: 2 }
   };
 
   const ICON_LABELS = {
-    fs: "File System", terminal: "Developer Terminal", drivers: "Storage & Drivers",
-    network: "Network Monitor", hardware: "Hardware & Sched", boot: "Boot & Kernel",
-    browser: "Web & Docs", wifi: "Wi-Fi & Settings", snake: "Snake Game",
-    tetris: "Tetris Arcade", pong: "Pong Arcade", arcade: "Retro Arcade Hub",
-    g2048: "2048 Puzzle", minesweeper: "Minesweeper", store: "Snap Store"
+    fs: "File System", terminal: "Terminal", drivers: "Drivers",
+    network: "Network", hardware: "Scheduler Lab", boot: "Boot & Kernel",
+    browser: "Web & Docs", wifi: "Wi-Fi & Config", store: "Snap Store",
+    snake: "Snake Game", tetris: "Tetris Arcade", pong: "Pong Arcade",
+    arcade: "Arcade Hub", g2048: "2048 Puzzle", minesweeper: "Minesweeper",
+    calc: "Calculator", notes: "Notepad", clock: "Stopwatch"
   };
 
   const SNAP_PACKAGES = [
-    { pkg: "qemu-kernel",   app: "boot",        ver: "0.1.0", cat: "Kernel",  desc: "Bare-metal x86_64 Limine Rust kernel runner & diagnostics" },
-    { pkg: "scheduler-lab", app: "hardware",    ver: "0.1.0", cat: "Kernel",  desc: "Dynamic Time Quantum Round Robin visualizer & benchmarks" },
-    { pkg: "file-manager",  app: "fs",          ver: "1.0.0", cat: "System",  desc: "Virtual folders + real mounted Rust kernel files" },
-    { pkg: "docs-browser",  app: "browser",     ver: "1.0.0", cat: "Docs",    desc: "CA-6 Technical Report, Architecture, Viva Q&A & Simulator" },
-    { pkg: "wifi-tools",    app: "wifi",        ver: "1.0.0", cat: "Network", desc: "Real Wi-Fi scanner, theme switcher & audio settings" },
-    { pkg: "net-monitor",   app: "network",     ver: "1.0.0", cat: "Network", desc: "Real ICMP ping & COM1 UART TRACE| live stream" },
-    { pkg: "snake",         app: "snake",       ver: "1.2.0", cat: "Arcade",  desc: "Classic HTML5 Canvas Snake Game" },
-    { pkg: "tetris",        app: "tetris",      ver: "1.2.0", cat: "Arcade",  desc: "7-Tetromino Tetris Arcade" },
-    { pkg: "pong",          app: "pong",        ver: "1.1.0", cat: "Arcade",  desc: "Pong Arcade vs AI paddle" },
-    { pkg: "2048",          app: "g2048",       ver: "1.1.0", cat: "Arcade",  desc: "Sliding 4x4 2048 Puzzle" },
-    { pkg: "minesweeper",   app: "minesweeper", ver: "1.1.0", cat: "Arcade",  desc: "10x10 Classic Minesweeper" }
+    { pkg: "qemu-kernel",   app: "boot",        ver: "0.1.0", cat: "Kernel",    installed: true,  desc: "Bare-metal x86_64 Limine Rust kernel runner & diagnostics" },
+    { pkg: "scheduler-lab", app: "hardware",    ver: "0.1.0", cat: "Kernel",    installed: true,  desc: "Dynamic Time Quantum Round Robin visualizer & benchmarks" },
+    { pkg: "file-manager",  app: "fs",          ver: "1.0.0", cat: "System",    installed: true,  desc: "Virtual folders + real mounted Rust kernel files" },
+    { pkg: "docs-browser",  app: "browser",     ver: "1.0.0", cat: "Docs",      installed: true,  desc: "CA-6 Technical Report, Architecture, Viva Q&A & Simulator" },
+    { pkg: "wifi-tools",    app: "wifi",        ver: "1.0.0", cat: "Network",   installed: true,  desc: "Wi-Fi scanner, theme switcher & audio settings" },
+    { pkg: "net-monitor",   app: "network",     ver: "1.0.0", cat: "Network",   installed: true,  desc: "Real ICMP ping & COM1 UART TRACE| live stream" },
+    { pkg: "calculator",    app: "calc",        ver: "1.0.0", cat: "Utilities", installed: false, desc: "Interactive scientific & programmer calculator" },
+    { pkg: "notepad",       app: "notes",       ver: "1.0.0", cat: "Utilities", installed: false, desc: "Scratchpad that saves notes straight to /Desktop" },
+    { pkg: "stopwatch",     app: "clock",       ver: "1.0.0", cat: "Utilities", installed: false, desc: "Live digital clock & millisecond stopwatch" },
+    { pkg: "snake",         app: "snake",       ver: "1.2.0", cat: "Arcade",    installed: true,  desc: "Classic HTML5 Canvas Snake Game" },
+    { pkg: "tetris",        app: "tetris",      ver: "1.2.0", cat: "Arcade",    installed: true,  desc: "7-Tetromino Tetris Arcade" },
+    { pkg: "pong",          app: "pong",        ver: "1.1.0", cat: "Arcade",    installed: true,  desc: "Pong Arcade vs AI paddle" },
+    { pkg: "2048",          app: "g2048",       ver: "1.1.0", cat: "Arcade",    installed: true,  desc: "Sliding 4x4 2048 Puzzle" },
+    { pkg: "minesweeper",   app: "minesweeper", ver: "1.1.0", cat: "Arcade",    installed: true,  desc: "10x10 Classic Minesweeper" }
   ];
 
   function escHtml(s) {
@@ -238,6 +245,9 @@
     else if (appId === "g2048") appCleanup = window.MicroOSGames.mount2048(body);
     else if (appId === "minesweeper") appCleanup = window.MicroOSGames.mountMinesweeper(body);
     else if (appId === "store") appCleanup = mountSnapStore(body);
+    else if (appId === "calc") appCleanup = mountCalculator(body);
+    else if (appId === "notes") appCleanup = mountNotepad(body);
+    else if (appId === "clock") appCleanup = mountStopwatch(body);
 
     openWindows.set(winId, {
       el, ws: activeWorkspace, appId,
@@ -391,7 +401,13 @@
           const targetName = (args[1] || "").toLowerCase();
           const found = SNAP_PACKAGES.find(p => p.pkg === targetName || p.app === targetName);
           if (found) {
-            print(`snap: ${found.pkg} (${found.ver}) is ready — launching ${APPS[found.app].title}...`, "#34d399");
+            if (!found.installed) {
+              found.installed = true;
+              buildDesktopIcons();
+              print(`snap: installed ${found.pkg} (${found.ver}) and pinned to Arcade & Utilities!`, "#34d399");
+            } else {
+              print(`snap: ${found.pkg} (${found.ver}) ready — launching ${APPS[found.app].title}...`, "#34d399");
+            }
             openApp(found.app);
           } else {
             print(`snap: package '${targetName}' not found. Run 'snap list' to see available packages.`, "#f87171");
@@ -1097,36 +1113,201 @@
   }
 
   // =========================================================================
-  // APP 10: MICRO-OS SNAP STORE
+  // APP 10: MICRO-OS SNAP STORE (INTERACTIVE SEARCH, FILTER & INSTALLER)
   // =========================================================================
   function mountSnapStore(container) {
+    let activeCat = "All";
+    let query = "";
+    const cats = ["All", "Kernel", "System", "Network", "Docs", "Utilities", "Arcade"];
+
     container.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
         <div>
-          <strong style="font-size:14px;color:var(--accent);">Utkarsh Micro-OS Snap Store</strong>
-          <div style="font-size:11.5px;color:var(--muted);">Pre-bundled CA-6 kernel tools, diagnostics &amp; arcade packages</div>
+          <strong style="font-size:15px;color:var(--accent);">🛍️ Utkarsh Micro-OS Snap Store</strong>
+          <div style="font-size:11.5px;color:var(--muted);">Install utilities, launch kernel labs, and manage desktop packages</div>
         </div>
-        <span class="pill-tag">${SNAP_PACKAGES.length} Installed</span>
+        <input id="snapSearch" placeholder="Search packages..." style="background:rgba(15,23,42,0.75);color:var(--text);border:1px solid var(--glass-border);border-radius:8px;padding:6px 10px;font-size:12px;width:190px;" />
       </div>
-      <div class="card-grid">
-        ${SNAP_PACKAGES.map(p => `
-          <div class="stat-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+      <div id="snapCats" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;"></div>
+      <div id="snapGrid" class="card-grid"></div>
+    `;
+
+    const catsEl = container.querySelector("#snapCats");
+    const gridEl = container.querySelector("#snapGrid");
+
+    function renderCats() {
+      catsEl.innerHTML = cats.map(c =>
+        `<button class="app-btn ${activeCat === c ? "" : "sec"}" style="padding:4px 10px;font-size:11.5px;" data-cat="${c}">${c}</button>`
+      ).join("");
+      catsEl.querySelectorAll("[data-cat]").forEach(b => {
+        b.addEventListener("click", () => { activeCat = b.dataset.cat; renderCats(); renderCards(); });
+      });
+    }
+
+    function renderCards() {
+      const q = query.trim().toLowerCase();
+      const filtered = SNAP_PACKAGES.filter(p =>
+        (activeCat === "All" || p.cat === activeCat) &&
+        (!q || p.pkg.includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+      );
+      gridEl.innerHTML = filtered.map(p => {
+        const meta = APPS[p.app];
+        return `
+          <div class="stat-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-size:13px;">${escHtml(p.pkg)}</strong>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span style="display:inline-flex;align-items:center;gap:7px;">
+                  <span class="icon-badge" style="width:24px;height:24px;font-size:10px;border-radius:6px;background:${meta.bg};color:${meta.fg};">${meta.badge}</span>
+                  <strong style="font-size:13px;">${escHtml(p.pkg)}</strong>
+                </span>
                 <span style="font-size:10.5px;color:var(--accent);font-weight:700;">v${p.ver}</span>
               </div>
-              <div class="s" style="margin-top:4px;">${escHtml(p.desc)}</div>
+              <div class="s" style="margin-top:6px;">${escHtml(p.desc)}</div>
             </div>
-            <button class="app-btn" data-snap-app="${p.app}">▶ Launch ${escHtml(p.cat)}</button>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${p.installed
+                ? `<button class="app-btn" style="flex:1;padding:5px 8px;font-size:11.5px;" data-launch-pkg="${p.pkg}">▶ Launch</button>
+                   ${p.cat === "Utilities" ? `<button class="app-btn sec" style="padding:5px 8px;font-size:11px;" data-remove-pkg="${p.pkg}">Remove</button>` : `<span class="pill-tag">Core</span>`}`
+                : `<button class="app-btn green" style="flex:1;padding:5px 8px;font-size:11.5px;" data-install-pkg="${p.pkg}">⬇ Install</button>`
+              }
+            </div>
           </div>
-        `).join("")}
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll("[data-launch-pkg]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pkg = SNAP_PACKAGES.find(p => p.pkg === btn.dataset.launchPkg);
+          if (pkg) openApp(pkg.app);
+        });
+      });
+      gridEl.querySelectorAll("[data-install-pkg]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pkg = SNAP_PACKAGES.find(p => p.pkg === btn.dataset.installPkg);
+          if (!pkg) return;
+          btn.disabled = true;
+          btn.textContent = "Installing...";
+          setTimeout(() => {
+            pkg.installed = true;
+            playTone(740, 0.07);
+            buildDesktopIcons();
+            renderCards();
+          }, 420);
+        });
+      });
+      gridEl.querySelectorAll("[data-remove-pkg]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pkg = SNAP_PACKAGES.find(p => p.pkg === btn.dataset.removePkg);
+          if (!pkg) return;
+          pkg.installed = false;
+          buildDesktopIcons();
+          renderCards();
+        });
+      });
+    }
+
+    container.querySelector("#snapSearch").addEventListener("input", e => {
+      query = e.target.value;
+      renderCards();
+    });
+
+    renderCats();
+    renderCards();
+    return null;
+  }
+
+  // =========================================================================
+  // INSTALLABLE SNAP STORE BONUS APPS (Calculator, Notepad, Stopwatch)
+  // =========================================================================
+  function mountCalculator(container) {
+    let expr = "";
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;height:100%;">
+        <div id="calcDisp" style="background:#060b13;border:1px solid var(--glass-border);border-radius:9px;padding:14px 12px;text-align:right;font-family:Consolas,monospace;font-size:24px;font-weight:700;color:var(--accent);min-height:56px;overflow:auto;">0</div>
+        <div id="calcKeys" style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex:1;"></div>
       </div>
     `;
-    container.querySelectorAll("[data-snap-app]").forEach(btn => {
-      btn.addEventListener("click", () => openApp(btn.dataset.snapApp));
+    const disp = container.querySelector("#calcDisp");
+    const keysEl = container.querySelector("#calcKeys");
+    const keys = ["C","⌫","(",")","7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+"];
+    keys.forEach(k => {
+      const b = document.createElement("button");
+      b.className = "app-btn" + (["C","⌫"].includes(k) ? " red" : ["=","+","-","*","/"].includes(k) ? "" : " sec");
+      b.style.fontSize = "16px";
+      b.textContent = k;
+      b.addEventListener("click", () => {
+        if (k === "C") expr = "";
+        else if (k === "⌫") expr = expr.slice(0, -1);
+        else if (k === "=") {
+          try {
+            if (/^[0-9+\-*/().\s]+$/.test(expr)) {
+              const res = Function(`"use strict"; return (${expr});`)();
+              expr = String(Number.isFinite(res) ? +res.toFixed(8) : "Error");
+            }
+          } catch { expr = "Error"; }
+        } else {
+          if (expr === "Error") expr = "";
+          expr += k;
+        }
+        disp.textContent = expr || "0";
+      });
+      keysEl.appendChild(b);
     });
     return null;
+  }
+
+  function mountNotepad(container) {
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:8px;height:100%;">
+        <div style="display:flex;gap:8px;">
+          <input id="npName" value="quick-note.txt" style="flex:1;background:#060b13;color:var(--text);border:1px solid var(--glass-border);border-radius:7px;padding:6px 10px;font-size:12.5px;" />
+          <button class="app-btn green" id="npSave">Save to /Desktop</button>
+        </div>
+        <textarea id="npBody" style="flex:1;background:#060b13;color:#e2e8f0;border:1px solid var(--glass-border);border-radius:8px;padding:10px;font-family:Consolas,monospace;font-size:12.5px;resize:none;">Utkarsh Micro-OS CA-6 Notes:\n- Bare-metal x86_64 Rust kernel\n- Limine v8.x + QEMU\n- Dynamic Time Quantum Round Robin [2..10]\n</textarea>
+        <div id="npStatus" style="font-size:11.5px;color:#34d399;"></div>
+      </div>
+    `;
+    container.querySelector("#npSave").addEventListener("click", () => {
+      const name = container.querySelector("#npName").value.trim() || "note.txt";
+      virtualFS.Desktop[name] = container.querySelector("#npBody").value;
+      container.querySelector("#npStatus").textContent = `Saved to /Desktop/${name} ✓ (visible in File System & Terminal)`;
+    });
+    return null;
+  }
+
+  function mountStopwatch(container) {
+    let ms = 0, running = false, timer = null;
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;">
+        <div style="font-size:12px;color:var(--muted);">LOCAL SYSTEM CLOCK</div>
+        <div id="swClock" style="font-size:20px;font-weight:700;color:var(--text);"></div>
+        <div id="swDisplay" style="font-family:Consolas,monospace;font-size:40px;font-weight:800;color:var(--accent);">00:00.00</div>
+        <div style="display:flex;gap:8px;">
+          <button class="app-btn green" id="swStart">Start</button>
+          <button class="app-btn sec" id="swReset">Reset</button>
+        </div>
+      </div>
+    `;
+    const disp = container.querySelector("#swDisplay");
+    const clk = container.querySelector("#swClock");
+    const startBtn = container.querySelector("#swStart");
+    const render = () => {
+      clk.textContent = new Date().toLocaleTimeString();
+      const mins = Math.floor(ms / 60000);
+      const secs = Math.floor((ms % 60000) / 1000);
+      const cs = Math.floor((ms % 1000) / 10);
+      disp.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
+    };
+    startBtn.addEventListener("click", () => {
+      running = !running;
+      startBtn.textContent = running ? "Pause" : "Start";
+    });
+    container.querySelector("#swReset").addEventListener("click", () => {
+      running = false; ms = 0; startBtn.textContent = "Start"; render();
+    });
+    timer = setInterval(() => { if (running) ms += 50; render(); }, 50);
+    render();
+    return () => clearInterval(timer);
   }
 
   // =========================================================================
@@ -1155,8 +1336,9 @@
     sysGrid.innerHTML = "";
     arcGrid.innerHTML = "";
 
-    const sysOrder = ["fs", "terminal", "drivers", "network", "hardware", "boot", "browser", "wifi"];
+    const sysOrder = ["fs", "terminal", "drivers", "network", "hardware", "boot", "browser", "wifi", "store"];
     const arcOrder = ["arcade", "snake", "tetris", "pong", "g2048", "minesweeper"];
+    SNAP_PACKAGES.filter(p => p.cat === "Utilities" && p.installed).forEach(p => arcOrder.push(p.app));
 
     const addTile = (grid, id) => {
       const m = APPS[id];
