@@ -295,29 +295,80 @@
       const args = parts.slice(1);
       const rep = kernelData?.report || {};
 
-      if (cmd === "help") {
+      if (cmdLine.toLowerCase() === "who am i" || cmd === "whoami") {
+        print("utkarsh", "#e2e8f0");
+      } else if (cmd === "who") {
+        print(`utkarsh  tty0  ${new Date().toISOString().slice(0, 16).replace("T", " ")} (x86_64 Long Mode)`, "#e2e8f0");
+      } else if (cmd === "id") {
+        print("uid=0(utkarsh) gid=0(kernel) groups=0(kernel),1(ring0)", "#e2e8f0");
+      } else if (cmd === "ping") {
+        const host = args[0] || "google.com";
+        print(`PING ${host} — sending 4 ICMP echo requests...`, "#fbbf24");
+        try {
+          const r = await fetch(`/api/ping?host=${encodeURIComponent(host)}`).then(x => x.json());
+          print(r.output || "No response", r.ok ? "#34d399" : "#f87171");
+        } catch (err) {
+          print(`ping: bridge error: ${err}`, "#f87171");
+        }
+      } else if (cmd === "help") {
         print([
           "Available Utkarsh Micro-OS Commands:",
-          "  help          - Show this command reference",
-          "  whoami        - Show active user & kernel privilege level",
-          "  uname [-a]    - Show bare-metal kernel architecture info",
-          "  neofetch      - Display Micro-OS system summary",
-          "  dmesg         - Show REAL Limine + x86_64 QEMU boot log",
-          "  ps / tasks    - Show REAL kernel tasks from TC2B Dynamic RR run",
-          "  sched         - Compare REAL Static RR (TC2A) vs Dynamic RR (TC2B)",
-          "  quantum       - Show Dynamic Time Quantum algorithm & live decisions",
-          "  mem           - Show REAL 512 KiB BumpAllocator telemetry",
-          "  sync          - Show REAL TC4A race vs TC4B IrqSpinLock stats",
-          "  run-qemu      - LIVE boot real bare-metal Rust kernel in QEMU (WSL)",
-          "  run-tests     - LIVE run all 30 Rust host unit/mechanism tests",
-          "  ls / cd / pwd / cat <file> / touch <file> / rm <file> / echo",
-          "  open <app>    - Launch app (fs, drivers, hardware, boot, browser, snake, tetris, pong, 2048, minesweeper)",
-          "  clear         - Clear terminal screen"
+          "  help               - Show this command reference",
+          "  whoami / who am i  - Show active user (utkarsh)",
+          "  who / id           - Show logged-in session & privilege IDs",
+          "  ping <host>        - Send real ICMP ping (e.g. ping google.com)",
+          "  ifconfig / ip      - Show network & COM1 serial interfaces",
+          "  uname [-a] / ver   - Show bare-metal kernel architecture info",
+          "  neofetch           - Display Micro-OS system summary",
+          "  dmesg              - Show REAL Limine + x86_64 QEMU boot log",
+          "  ps / tasks / top   - Show REAL kernel tasks from TC2B Dynamic RR run",
+          "  sched              - Compare REAL Static RR (TC2A) vs Dynamic RR (TC2B)",
+          "  quantum            - Show Dynamic Time Quantum algorithm & live decisions",
+          "  mem / free         - Show REAL 512 KiB BumpAllocator telemetry",
+          "  sync               - Show REAL TC4A race vs TC4B IrqSpinLock stats",
+          "  run-qemu           - LIVE boot real bare-metal Rust kernel in QEMU (WSL)",
+          "  run-tests          - LIVE run all 30 Rust host unit/mechanism tests",
+          "  ls / cd / pwd / mkdir / cat / touch / rm / echo / history / cal",
+          "  theme <aurora|ember|frost|matrix> - Switch workstation theme",
+          "  open <app>         - Launch app (fs, drivers, network, hardware, boot, browser, snake, tetris, pong, 2048, minesweeper)",
+          "  clear / exit       - Clear screen or close terminal"
         ].join("\n"), "#cbd5e1");
-      } else if (cmd === "whoami") {
-        print("utkarsh (CA-6 Kernel Engineer | Ring-0 Bare-Metal Target: x86_64-unknown-none)", "#e2e8f0");
-      } else if (cmd === "uname") {
+      } else if (cmd === "uname" || cmd === "ver" || cmd === "version") {
         print("Utkarsh-Micro-OS 0.1.0 x86_64 Limine-v8.x no_std Rust (Dynamic-Quantum-RR)", "#e2e8f0");
+      } else if (cmd === "ifconfig" || cmd === "ip" || cmd === "ipconfig") {
+        print([
+          "lo0:     inet 127.0.0.1 netmask 255.0.0.0 (Local Bridge :8765 UP)",
+          `wlan0:   ${wifiState.enabled ? "UP" : "DOWN"} ssid="${wifiState.connected}" (Host Bridge Active)`,
+          "ttyS0:   COM1 16550A UART port 0x3F8 115200-8N1 16B-FIFO (QEMU Serial)"
+        ].join("\n"), "#7dd3fc");
+      } else if (cmd === "history") {
+        print(history.map((h, i) => `${String(i + 1).padStart(3)}  ${h}`).join("\n"), "#cbd5e1");
+      } else if (cmd === "cal") {
+        const now = new Date();
+        const y = now.getFullYear(), m = now.getMonth();
+        const title = now.toLocaleString("en-US", { month: "long", year: "numeric" });
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        let line = "   ".repeat(firstDay);
+        const rows = [`     ${title}`, "Su Mo Tu We Th Fr Sa"];
+        for (let d = 1; d <= daysInMonth; d++) {
+          line += String(d).padStart(2) + " ";
+          if ((firstDay + d) % 7 === 0 || d === daysInMonth) { rows.push(line); line = ""; }
+        }
+        print(rows.join("\n"), "#e2e8f0");
+      } else if (cmd === "mkdir") {
+        const dname = args[0];
+        if (!dname) { print("Usage: mkdir <foldername>", "#fbbf24"); return; }
+        if (!virtualFS[dname]) { virtualFS[dname] = {}; print(`Created folder /${dname}`, "#34d399"); }
+        else print(`mkdir: cannot create '${dname}': already exists`, "#f87171");
+      } else if (cmd === "theme") {
+        const map = { aurora: "", ember: "theme-ember", frost: "theme-frost", matrix: "theme-matrix" };
+        const choice = (args[0] || "").toLowerCase();
+        if (choice in map) { applyTheme(map[choice]); print(`Switched workstation theme to '${choice}'`, "#34d399"); }
+        else print("Usage: theme <aurora|ember|frost|matrix>", "#fbbf24");
+      } else if (cmd === "exit") {
+        const winEl = container.closest(".os-window");
+        winEl?.querySelector(".win-ctrl.cls")?.click();
       } else if (cmd === "hostname") {
         print("utkarsh-microos", "#e2e8f0");
       } else if (cmd === "date") {
@@ -341,7 +392,7 @@
       } else if (cmd === "dmesg") {
         const lines = kernelData?.boot_lines || ["No boot log loaded yet."];
         print(lines.slice(0, 35).join("\n"), "#a7f3d0");
-      } else if (cmd === "ps" || cmd === "tasks") {
+      } else if (cmd === "ps" || cmd === "tasks" || cmd === "top" || cmd === "htop") {
         const tasks = (kernelData?.tasks || []).filter(t => t.exp === "TC2B_DYNAMIC_RR");
         print("TID  NAME          WORKLOAD      STATE       CPU  WAIT  RESP  TAT  FINAL_Q", "#facc15");
         tasks.forEach(t => {
@@ -369,7 +420,7 @@
         const qLines = (kernelData?.trace_lines || []).filter(l => l.includes("TC2B_DYNAMIC_RR") && (l.includes("PREEMPT") || l.includes("DISPATCH"))).slice(0, 12);
         print("\nSample Real QEMU Quantum Decisions:", "#7dd3fc");
         print(qLines.join("\n"), "#94a3b8");
-      } else if (cmd === "mem") {
+      } else if (cmd === "mem" || cmd === "free") {
         const m = (rep.mem_stats_run1 || [])[0];
         if (m) {
           print(`Kernel BumpAllocator (Limine USABLE RAM @ HHDM 0xffff800000100000):`, "#facc15");
@@ -683,14 +734,10 @@
     `;
     container.querySelector("#pingBtn").addEventListener("click", async () => {
       const box = container.querySelector("#pingOut");
-      const host = container.querySelector("#pingHost").value;
-      box.textContent = `Pinging ${host} via local Micro-OS bridge...\n`;
-      for (let i = 1; i <= 4; i++) {
-        const t0 = performance.now();
-        await fetch("/api/overview");
-        const ms = (performance.now() - t0).toFixed(2);
-        box.textContent += `seq=${i} from=${host} status=200 time=${ms} ms\n`;
-      }
+      const host = container.querySelector("#pingHost").value.trim() || "google.com";
+      box.textContent = `Pinging ${host}...\n`;
+      const r = await fetch(`/api/ping?host=${encodeURIComponent(host)}`).then(x => x.json());
+      box.textContent = r.output || "No response";
     });
     return null;
   }

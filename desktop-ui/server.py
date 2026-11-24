@@ -14,6 +14,7 @@ import csv
 import json
 import mimetypes
 import os
+import re
 import subprocess
 import sys
 import urllib.parse
@@ -192,6 +193,28 @@ class MicroOSHandler(BaseHTTPRequestHandler):
                 self._send_json({"path": rel, "size": target.stat().st_size, "content": content[:60000]})
             except Exception as exc:
                 self._send_json({"error": str(exc)}, status=500)
+            return
+
+        if path == "/api/ping":
+            host = qs.get("host", ["127.0.0.1"])[0].strip()
+            if not host or len(host) > 120 or not re.match(r"^[A-Za-z0-9.:_-]+$", host):
+                self._send_json({"ok": False, "output": f"ping: invalid host '{host}'"}, status=400)
+                return
+            try:
+                proc = subprocess.run(
+                    ["ping", "-n", "4", host],
+                    capture_output=True,
+                    text=True,
+                    timeout=12,
+                    encoding="utf-8",
+                    errors="replace",
+                )
+                out = (proc.stdout or proc.stderr).strip()
+                self._send_json({"ok": proc.returncode == 0, "output": out})
+            except subprocess.TimeoutExpired:
+                self._send_json({"ok": False, "output": f"ping: request to {host} timed out."})
+            except Exception as exc:
+                self._send_json({"ok": False, "output": f"ping: {exc}"}, status=500)
             return
 
         if path.startswith("/project-files/"):
