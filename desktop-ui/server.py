@@ -200,19 +200,95 @@ class MicroOSHandler(BaseHTTPRequestHandler):
             if len(host) > 120 or not re.match(r"^[A-Za-z0-9.:_-]+$", host):
                 self._send_json({"ok": False, "output": f"ping: invalid host '{host}'"}, status=400)
                 return
-            ping_exe = r"C:\Windows\System32\PING.EXE" if os.name == "nt" else "ping"
-            flag = "-n" if os.name == "nt" else "-c"
             try:
-                proc = subprocess.run(
-                    [ping_exe, flag, "4", host],
-                    capture_output=True,
-                    text=True,
-                    timeout=14,
-                    encoding="utf-8",
-                    errors="replace",
+                # Run genuine ICMP ping (preferring WSL Linux ping for sub-ms precision,
+                # falling back to native Windows PING.EXE -n 3 -l 56) and format in
+                # standard Unix/BusyBox style.
+                resolved_ip = host
+                replies: list[tuple[int, int, float]] = []  # (seq, ttl, time_ms)
+                raw_err = ""
+
+                # Try WSL Linux ping first for real sub-millisecond timing
+                wsl_ok = False
+                try:
+                    proc = subprocess.run(
+                        ["wsl", "-d", "Ubuntu-22.04", "--", "ping", "-n", "-c", "3", "-W", "3", host],
+                        capture_output=True,
+                        text=True,
+                        timeout=12,
+                        encoding="utf-8",
+                        errors="replace",
+                    )
+                    out = proc.stdout or ""
+                    raw_err = (proc.stderr or "").strip()
+                    m_ip = re.search(r"PING\s+\S+\s+\(([^)]+)\)", out)
+                    if m_ip:
+                        resolved_ip = m_ip.group(1)
+                    for idx, m in enumerate(
+                        re.finditer(r"from\s+([^\s:]+):.*ttl=(\d+)\s+time=([\d.]+)\s*ms", out)
+                    ):
+                        resolved_ip = m.group(1)
+                        replies.append((idx, int(m.group(2)), float(m.group(3))))
+                    if replies or proc.returncode == 0:
+                        wsl_ok = True
+                except Exception:
+                    wsl_ok = False
+
+                if not wsl_ok and not replies:
+                    ping_exe = r"C:\Windows\System32\PING.EXE" if os.name == "nt" else "ping"
+                    flag = "-n" if os.name == "nt" else "-c"
+                    cmd = [ping_exe, flag, "3", "-l", "56", host] if os.name == "nt" else [ping_exe, flag, "3", host]
+                    proc = subprocess.run(
+                        cmd,
+                        capture_output=True,
+                        text=True,
+                        timeout=14,
+                        encoding="utf-8",
+                        errors="replace",
+                    )
+                    out = proc.stdout or ""
+                    raw_err = (proc.stderr or out).strip()
+                    m_ip = re.search(r"\[([0-9a-fA-F:.]+)\]", out)
+                    if m_ip:
+                        resolved_ip = m_ip.group(1)
+                    for idx, m in enumerate(
+                        re.finditer(r"Reply from ([^:]+):.*time[=<]([\d.]+)ms\s+TTL=(\d+)", out, re.IGNORECASE)
+                    ):
+                        resolved_ip = m.group(1)
+                        replies.append((idx, int(m.group(3)), float(m.group(2))))
+
+                transmitted = 3
+                received = len(replies)
+                loss_pct = int(round(((transmitted - received) / transmitted) * 100))
+
+                if received == 0 and raw_err and "could not find" in raw_err.lower() or (received == 0 and "unknown" in raw_err.lower()):
+                    self._send_json({"ok": False, "output": f"ping: bad address '{host}'"})
+                    return
+
+                lines = [f"PING {host} ({resolved_ip}): 56 data bytes"]
+                for seq, ttl, t_ms in replies:
+                    lines.append(f"64 bytes from {resolved_ip}: seq={seq} ttl={ttl} time={t_ms:.3f} ms")
+                lines.append("")
+                lines.append(f"--- {host} ping statistics ---")
+                lines.append(
+                    f"{transmitted} packets transmitted, {received} packets received, {loss_pct}% packet loss"
                 )
-                out = (proc.stdout or proc.stderr or "ping finished with empty output").strip()
-                self._send_json({"ok": proc.returncode == 0, "output": out})
+                if replies:
+                    times = [t for _, _, t in replies]
+                    t_min = min(times)
+                    t_avg = sum(times) / len(times)
+                    t_max = max(times)
+                    lines.append(f"round-trip min/avg/max = {t_min:.3f}/{t_avg:.3f}/{t_max:.3f} ms")
+
+                self._send_json(
+                    {
+                        "ok": received > 0,
+                        "host": host,
+                        "ip": resolved_ip,
+                        "lines": lines,
+                        "output": "\n".join(lines),
+                    }
+                )
             except subprocess.TimeoutExpired:
                 self._send_json({"ok": False, "output": f"ping: request to {host} timed out."})
             except Exception as exc:

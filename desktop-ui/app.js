@@ -327,14 +327,39 @@
         print("uid=0(utkarsh) gid=0(kernel) groups=0(kernel),1(ring0)", "#e2e8f0");
       } else if (cmd === "ping") {
         const host = args[0] || "google.com";
-        print(`PING ${host} — sending 4 ICMP echo requests...`, "#fbbf24");
+        const waitDiv = document.createElement("div");
+        waitDiv.style.color = "#94a3b8";
+        waitDiv.textContent = `Resolving ${host}...`;
+        out.appendChild(waitDiv);
+        out.scrollTop = out.scrollHeight;
         try {
           const resp = await fetch(`/api/ping?host=${encodeURIComponent(host)}`);
           const text = await resp.text();
           let data;
           try { data = JSON.parse(text); } catch { data = { ok: false, output: `HTTP ${resp.status}: ${text.slice(0, 200)}` }; }
-          print(data.output || "No response received.", data.ok ? "#34d399" : "#f87171");
+          waitDiv.remove();
+          if (data.lines && Array.isArray(data.lines)) {
+            const hlHost = data.host || host;
+            const hlIp = data.ip || "";
+            data.lines.forEach(line => {
+              const row = document.createElement("div");
+              row.style.color = "#f1f5f9";
+              let safe = escHtml(line);
+              if (hlHost) {
+                safe = safe.replaceAll(escHtml(hlHost), `<span style="color:#10b981;text-decoration:underline;">${escHtml(hlHost)}</span>`);
+              }
+              if (hlIp && hlIp !== hlHost) {
+                safe = safe.replaceAll(escHtml(hlIp), `<span style="color:#10b981;text-decoration:underline;">${escHtml(hlIp)}</span>`);
+              }
+              row.innerHTML = safe || "&nbsp;";
+              out.appendChild(row);
+            });
+            out.scrollTop = out.scrollHeight;
+          } else {
+            print(data.output || "No response received.", data.ok ? "#34d399" : "#f87171");
+          }
         } catch (err) {
+          waitDiv.remove();
           print(`ping: bridge error: ${err}`, "#f87171");
         }
       } else if ((cmd === "scan" && (args[0] || "").toLowerCase() === "wifi") || cmd === "wifi" || cmd === "nmcli" || cmd === "iwlist") {
