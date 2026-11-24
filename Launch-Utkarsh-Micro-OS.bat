@@ -1,0 +1,3 @@
+@echo off
+echo Launching Utkarsh Micro-OS (x86_64 Limine Kernel) in QEMU Desktop Window...
+wsl -d Ubuntu-22.04 -- /mnt/c/Users/utkarsh/.gemini/antigravity/scratch/utkarsh-micro-os-ca6/scripts/launch_desktop_gui.sh

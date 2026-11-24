@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""
+Utkarsh Micro-OS — Modern Desktop Environment Local Bridge Server.
+
+Serves the interactive Desktop Environment UI on http://127.0.0.1:8765 and
+exposes real local APIs connected directly to the bare-metal x86_64 Rust
+Micro-OS project (real QEMU traces, analysis reports, docs, screenshots,
+live QEMU boot trigger, and live `cargo test` runner via WSL).
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import mimetypes
+import os
+import subprocess
+import sys
+import urllib.parse
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+DESKTOP_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = DESKTOP_DIR.parent
+PORT = int(os.environ.get("MICROOS_UI_PORT", "8765"))
+WSL_PROJECT_PATH = "/mnt/c/Users/utkarsh/.gemini/antigravity/scratch/utkarsh-micro-os-ca6"
+
+
+def safe_resolve_project_file(rel_path: str) -> Path | None:
+    """Resolves `rel_path` strictly inside `PROJECT_ROOT` (blocks path traversal)."""
+    cleaned = rel_path.lstrip("/\\")
+    candidate = (PROJECT_ROOT / cleaned).resolve()
+    try:
+        candidate.relative_to(PROJECT_ROOT.resolve())
+    except ValueError:
+        return None
+    if candidate.exists() and candidate.is_file():
+        return candidate
+    return None
+
+
+def load_kernel_overview() -> dict[str, Any]:
+    """Loads genuine measured outputs from the bare-metal Rust Micro-OS kernel."""
+    report_path = PROJECT_ROOT / "results" / "analysis_report.json"
+    task_csv_path = PROJECT_ROOT / "results" / "task_metrics_run1.csv"
+    boot_log_path = PROJECT_ROOT / "traces" / "qemu_boot_run1.log"
+    host_test_path = PROJECT_ROOT / "results" / "host_cargo_test.log"
+
+    report: dict[str, Any] = {}
+    if report_path.exists():
+        report = json.loads(report_path.read_text(encoding="utf-8", errors="replace"))
+
+    tasks: list[dict[str, str]] = []
+    if task_csv_path.exists():
+        with task_csv_path.open("r", encoding="utf-8", errors="replace") as f:
+            tasks = list(csv.DictReader(f))
+
+    boot_lines: list[str] = []
+    trace_lines: list[str] = []
+    if boot_log_path.exists():
+        all_lines = boot_log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+        boot_lines = [l for l in all_lines if not l.startswith("TRACE|")][:80]
+        trace_lines = [l for l in all_lines if l.startswith("TRACE|")][:120]
+
+    host_tests_text = (
+        host_test_path.read_text(encoding="utf-8", errors="replace")
+        if host_test_path.exists()
+        else ""
+    )
+
+    def list_rel(folder: str) -> list[str]:
+        p = PROJECT_ROOT / folder
+        if not p.exists():
+            return []
+        return sorted(
+            str(f.relative_to(PROJECT_ROOT)).replace("\\", "/")
+            for f in p.rglob("*")
+            if f.is_file() and "__pycache__" not in str(f)
+        )
+
+    return {
+        "project_name": "Utkarsh Micro-OS",
+        "version": "0.1.0",
+        "arch": "x86_64 Long Mode (Limine v8.x + QEMU)",
+        "specialization": "Round Robin Scheduler with Dynamic Time Quantum",
+        "report": report,
+        "tasks": tasks,
+        "boot_lines": boot_lines,
+        "trace_lines": trace_lines,
+        "host_tests_summary": host_tests_text,
+        "files": {
+            "src": list_rel("src"),
+            "docs": list_rel("docs"),
+            "traces": list_rel("traces"),
+            "results": list_rel("results"),
+            "screenshots": list_rel("screenshots"),
+            "tests": list_rel("tests"),
+        },
+    }
+
+
+def run_wsl_command(bash_cmd: str, timeout: int = 45) -> dict[str, Any]:
+    """Executes a real command inside Ubuntu 22.04 WSL for live QEMU/cargo actions."""
+    try:
+        proc = subprocess.run(
+            ["wsl", "-d", "Ubuntu-22.04", "--", "bash", "-lc", bash_cmd],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            encoding="utf-8",
+            errors="replace",
+        )
+        return {
+            "ok": proc.returncode == 0,
+            "returncode": proc.returncode,
+            "stdout": proc.stdout[-12000:],
+            "stderr": proc.stderr[-4000:],
+        }
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "returncode": 124, "stdout": "", "stderr": "Command timed out."}
+    except Exception as exc:
+        return {"ok": False, "returncode": -1, "stdout": "", "stderr": str(exc)}
+
+
+class MicroOSHandler(BaseHTTPRequestHandler):
+    def log_message(self, format: str, *args: Any) -> None:
+        # Keep console output tidy
+        pass
+
+    def _send_json(self, data: Any, status: int = 200) -> None:
+        body = json.dumps(data).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _send_file(self, path: Path) -> None:
+        mime, _ = mimetypes.guess_type(str(path))
+        if not mime:
+            mime = "text/plain; charset=utf-8"
+        raw = path.read_bytes()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+        qs = urllib.parse.parse_qs(parsed.query)
+
+        if path == "/" or path == "/index.html":
+            self._send_file(DESKTOP_DIR / "index.html")
+            return
+
+        if path in ("/style.css", "/app.js", "/games.js"):
+            target = DESKTOP_DIR / path.lstrip("/")
+            if target.exists():
+                self._send_file(target)
+                return
+
+        if path == "/api/overview":
+            self._send_json(load_kernel_overview())
+            return
+
+        if path == "/api/file":
+            rel = qs.get("path", [""])[0]
+            target = safe_resolve_project_file(rel)
+            if not target:
+                self._send_json({"error": "File not found"}, status=404)
+                return
+            try:
+                content = target.read_text(encoding="utf-8", errors="replace")
+                self._send_json({"path": rel, "size": target.stat().st_size, "content": content[:60000]})
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=500)
+            return
+
+        if path.startswith("/project-files/"):
+            rel = urllib.parse.unquote(path[len("/project-files/"):])
+            target = safe_resolve_project_file(rel)
+            if target:
+                self._send_file(target)
+                return
+
+        self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
+
+    def do_POST(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+
+        if path == "/api/run-qemu":
+            cmd = (
+                f"cd {WSL_PROJECT_PATH} && "
+                f"./scripts/run_qemu.sh headless traces/qemu_desktop_live.log 30 && "
+                f"cat traces/qemu_desktop_live.log"
+            )
+            res = run_wsl_command(cmd, timeout=40)
+            self._send_json(res)
+            return
+
+        if path == "/api/open-qemu-window":
+            try:
+                bat_path = str(PROJECT_ROOT / "Launch-Utkarsh-Micro-OS.bat")
+                subprocess.Popen(
+                    ["cmd.exe", "/c", "start", "", "cmd.exe", "/k", bat_path],
+                    cwd=str(PROJECT_ROOT),
+                )
+                self._send_json({"ok": True, "message": "Launched live QEMU framebuffer window on Windows Desktop."})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, status=500)
+            return
+
+        if path == "/api/run-tests":
+            cmd = f"cd {WSL_PROJECT_PATH} && cargo test"
+            res = run_wsl_command(cmd, timeout=60)
+            self._send_json(res)
+            return
+
+        self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
+
+
+def main() -> None:
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), MicroOSHandler)
+    print(f"[Utkarsh Micro-OS Desktop UI] Serving at http://127.0.0.1:{PORT}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()
