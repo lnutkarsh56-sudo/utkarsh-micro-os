@@ -10,6 +10,8 @@ An educational, bare-metal **x86_64 Rust Micro-OS** booted via **Limine** and ex
 > - **Emulator:** QEMU (`qemu-system-x86_64`)
 > - **Development Environment:** Ubuntu 22.04 WSL + VS Code
 > - **Specialization:** Minimal Round Robin Micro-OS with Load- & Behavior-Adaptive Dynamic Time Quantum
+> - **GitHub Repository:** https://github.com/lnutkarsh56-sudo/utkarshv-micro-os
+> - **Live Hugging Face Space (Scheduler Simulator Companion):** https://huggingface.co/spaces/Lnutkarsh56/utkarsh
 
 ---
 
@@ -148,6 +150,7 @@ python3 scripts/analyze_traces.py
 
 ## Companion Hugging Face Space (Scheduler Simulator) & Aurora Desktop UI
 
+- **Live Hugging Face Space:** [https://huggingface.co/spaces/Lnutkarsh56/utkarsh](https://huggingface.co/spaces/Lnutkarsh56/utkarsh)
 - **`hf-space-static/` (Static HTML/JS SDK)** and **`hf-space/` (Gradio SDK):** Interactive web visualizers for exploring multi-task Round Robin & Dynamic Time Quantum scheduling (ready queue, Gantt timeline, live $Q(t)$ curve, waiting time, turnaround time, and context switches).
 - **`desktop-ui/` (Aurora Workstation Companion UI):** Local Windows/Python bridge (`Launch-MicroOS-Desktop.ps1` / `Launch-MicroOS-Desktop.bat`) with 4 switchable themes, Developer Terminal (`who am i`, `ping`, `scan wifi`, `snap store`, `dmesg`, `sched`, `run-qemu`, `run-tests`), File System, real kernel diagnostics, and 5 playable arcade games.
 

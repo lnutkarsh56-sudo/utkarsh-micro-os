@@ -5,6 +5,8 @@
 **Target Platform:** x86_64 (`x86_64-unknown-none`) | **Bootloader:** Limine v8.x (BIOS + UEFI) | **Emulator:** QEMU 6.2.0  
 **Language:** Rust (`#![no_std]`, `#![no_main]`) + Python 3 (Trace Analysis & Companion Simulator)  
 **Specialization Track:** Track A — Scheduler Engineering (*Minimal Round Robin Micro-OS with Dynamic Quantum*)  
+**GitHub Repository:** https://github.com/lnutkarsh56-sudo/utkarshv-micro-os  
+**Live Hugging Face Space (Companion Simulator):** https://huggingface.co/spaces/Lnutkarsh56/utkarsh  
 
 ---
 

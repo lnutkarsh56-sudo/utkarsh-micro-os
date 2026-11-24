@@ -13,7 +13,7 @@
       "ca6-checklist.txt": "CA-6 Requirements Verified:\n[x] Bare-metal x86_64 Rust kernel (#![no_std], #![no_main])\n[x] Limine v8.x BIOS + UEFI Boot\n[x] 50 Hz PIT IRQ0 Preemptive Context Switching\n[x] Round Robin + Dynamic Time Quantum Specialization\n[x] SpinLock & IrqSpinLock (TC4A race -> TC4B 1200/1200)\n[x] 512 KiB BumpAllocator in Limine RAM\n[x] 30/30 Cargo Tests + TC1-TC6 QEMU Verification"
     },
     Files: {
-      "notes.txt": "Project folder: C:\\Users\\utkarsh\\.gemini\\antigravity\\scratch\\utkarsh-micro-os-ca6\nGitHub: https://github.com/lnutkarsh56-sudo/utkarshv-micro-os"
+      "notes.txt": "Project folder: C:\\Users\\utkarsh\\.gemini\\antigravity\\scratch\\utkarsh-micro-os-ca6\nGitHub: https://github.com/lnutkarsh56-sudo/utkarshv-micro-os\nLive Hugging Face Space: https://huggingface.co/spaces/Lnutkarsh56/utkarsh"
     },
     Documents: {
       "viva-prep.txt": "Open Browser -> Viva Q&A tab or File System -> Kernel Docs -> docs/viva-qa.md for all 25 CA-6/CA-7 Viva answers!"
