@@ -1,6 +1,6 @@
 ---
-title: Utkarsh Micro-OS — Round Robin & Dynamic Quantum Simulator
-emoji: ⚙️
+title: Utkarsh Micro-OS Simulator
+emoji: 💻
 colorFrom: blue
 colorTo: indigo
 sdk: gradio
@@ -8,7 +8,7 @@ sdk_version: 4.44.0
 python_version: "3.10"
 app_file: app.py
 pinned: false
-short_description: Interactive Round Robin & Dynamic Time Quantum scheduler simulator (companion to Utkarsh Micro-OS CA-6).
+short_description: Round Robin & Dynamic Quantum scheduler simulator
 ---
 
 # Utkarsh Micro-OS — Interactive Scheduler Simulator (Hugging Face Space)
