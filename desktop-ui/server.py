@@ -25,7 +25,19 @@ from typing import Any
 DESKTOP_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = DESKTOP_DIR.parent
 PORT = int(os.environ.get("MICROOS_UI_PORT", "8765"))
-WSL_PROJECT_PATH = "/mnt/c/Users/utkarsh/.gemini/antigravity/scratch/utkarsh-micro-os-ca6"
+
+
+def windows_to_wsl_path(p: Path) -> str:
+    """Converts any local Windows path (e.g. C:\\Users\\...) to /mnt/c/Users/..."""
+    resolved = str(p.resolve())
+    if len(resolved) >= 2 and resolved[1] == ":":
+        drive = resolved[0].lower()
+        rest = resolved[2:].replace("\\", "/")
+        return f"/mnt/{drive}{rest}"
+    return resolved.replace("\\", "/")
+
+
+WSL_PROJECT_PATH = windows_to_wsl_path(PROJECT_ROOT)
 
 
 def safe_resolve_project_file(rel_path: str) -> Path | None:
@@ -197,7 +209,7 @@ class MicroOSHandler(BaseHTTPRequestHandler):
 
         if path == "/api/run-qemu":
             cmd = (
-                f"cd {WSL_PROJECT_PATH} && "
+                f'cd "{WSL_PROJECT_PATH}" && '
                 f"./scripts/run_qemu.sh headless traces/qemu_desktop_live.log 30 && "
                 f"cat traces/qemu_desktop_live.log"
             )
@@ -218,7 +230,7 @@ class MicroOSHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/run-tests":
-            cmd = f"cd {WSL_PROJECT_PATH} && cargo test"
+            cmd = f'cd "{WSL_PROJECT_PATH}" && cargo test'
             res = run_wsl_command(cmd, timeout=60)
             self._send_json(res)
             return
