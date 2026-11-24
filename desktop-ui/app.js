@@ -134,27 +134,27 @@
     const winId = `${appId}_${Date.now()}`;
     const desktop = document.getElementById("desktop");
     const offset = (openWindows.size % 7) * 26;
-    const left = opts.left ?? Math.min(desktop.clientWidth - meta.w - 16, Math.max(80, 195 + offset));
-    const top = opts.top ?? Math.min(desktop.clientHeight - meta.h - 16, Math.max(18, 22 + offset));
+    const left = opts.left ?? Math.min(desktop.clientWidth - meta.w - 310, Math.max(336, 344 + offset));
+    const top = opts.top ?? Math.min(desktop.clientHeight - meta.h - 12, Math.max(14, 18 + offset));
 
     const el = document.createElement("div");
     el.className = "os-window active";
     el.style.width = meta.w + "px";
     el.style.height = meta.h + "px";
     el.style.left = Math.max(12, left) + "px";
-    el.style.top = Math.max(10, top) + "px";
+    el.style.top = Math.max(8, top) + "px";
     el.style.zIndex = String(++zCounter);
 
     el.innerHTML = `
       <div class="win-header">
         <div class="win-title">
-          <span class="icon-badge" style="width:20px;height:20px;font-size:9px;background:${meta.bg};color:${meta.fg};">${meta.badge}</span>
+          <span class="icon-badge" style="width:20px;height:20px;font-size:9px;border-radius:6px;background:${meta.bg};color:${meta.fg};">${meta.badge}</span>
           <span>${escHtml(meta.title)}</span>
         </div>
         <div class="win-actions">
-          <button class="win-dot min" title="Minimize"></button>
-          <button class="win-dot max" title="Maximize"></button>
-          <button class="win-dot cls" title="Close"></button>
+          <button class="win-ctrl min" title="Minimize">—</button>
+          <button class="win-ctrl max" title="Maximize">□</button>
+          <button class="win-ctrl cls" title="Close">×</button>
         </div>
       </div>
       <div class="win-body ${appId === "terminal" ? "term-body" : ""}"></div>
@@ -168,7 +168,7 @@
     const header = el.querySelector(".win-header");
     let dragging = false, dx = 0, dy = 0;
     header.addEventListener("mousedown", e => {
-      if (e.target.closest(".win-dot")) return;
+      if (e.target.closest(".win-ctrl")) return;
       focusWindow(winId);
       if (el.classList.contains("maximized")) return;
       dragging = true;
@@ -203,9 +203,9 @@
     window.addEventListener("mouseup", onUpRes);
 
     el.addEventListener("mousedown", () => focusWindow(winId));
-    el.querySelector(".win-dot.min").addEventListener("click", () => { el.classList.add("minimized"); });
-    el.querySelector(".win-dot.max").addEventListener("click", () => { el.classList.toggle("maximized"); });
-    el.querySelector(".win-dot.cls").addEventListener("click", () => closeWindow(winId));
+    el.querySelector(".win-ctrl.min").addEventListener("click", () => { el.classList.add("minimized"); });
+    el.querySelector(".win-ctrl.max").addEventListener("click", () => { el.classList.toggle("maximized"); });
+    el.querySelector(".win-ctrl.cls").addEventListener("click", () => closeWindow(winId));
 
     let appCleanup = null;
     if (appId === "terminal") appCleanup = mountTerminal(body);
@@ -268,15 +268,15 @@
       const pre = document.createElement("pre");
       pre.className = "term-ascii";
       pre.textContent =
-` __  __ _                 ___  ____
-|  \\/  (_) ___ _ __ ___  / _ \\/ ___|
-| |\\/| | |/ __| '__/ _ \\| | | \\___ \\
-| |  | | | (__| | | (_) | |_| |___) |
-|_|  |_|_|\\___|_|  \\___/ \\___/|____/`;
+` _   _ _____ _  __    _    ____  ____  _   _    ___  ____
+| | | |_   _| |/ /   / \\  |  _ \\/ ___|| | | |  / _ \\/ ___|
+| | | | | | | ' /   / _ \\ | |_) \\___ \\| |_| | | | | \\___ \\
+| |_| | | | | . \\  / ___ \\|  _ < ___) |  _  | | |_| |___) |
+ \\___/  |_| |_|\\_\\/_/   \\_\\_| \\_\\____/|_| |_|  \\___/|____/`;
       out.appendChild(pre);
-      print("Utkarsh Micro-OS v0.1.0 (x86_64 Long Mode | Limine v8.x + QEMU)", "#7dd3fc");
-      print("Specialization: Round Robin Scheduler with Dynamic Time Quantum", "#a78bfa");
-      print("Type 'help' for available commands (try 'dmesg', 'sched', 'run-qemu', 'run-tests').\n", "#94a3b8");
+      print("Utkarsh Micro-OS v0.1.0  |  x86_64 Long Mode (Limine v8.x + QEMU)", "#2dd4bf");
+      print("Specialization: Round Robin Scheduler with Dynamic Time Quantum [Q: 2..10]", "#f59e0b");
+      print("Type 'help' for commands (try 'neofetch', 'dmesg', 'sched', 'run-qemu', 'run-tests').\n", "#94a3b8");
     }
 
     function updatePrompt() {
@@ -878,11 +878,12 @@
           </div>
         </div>
         <div class="stat-card">
-          <div class="k" style="margin-bottom:8px;">Desktop Wallpaper Theme</div>
-          <div style="display:flex;gap:8px;">
-            <button class="app-btn" data-wp="">Cosmic Magenta (Default)</button>
-            <button class="app-btn sec" data-wp="wp-ocean">Deep Ocean</button>
-            <button class="app-btn sec" data-wp="wp-emerald">Emerald Matrix</button>
+          <div class="k" style="margin-bottom:8px;">Workstation Theme (Full Interface Skin)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="app-btn" data-th="">🌌 Aurora Teal &amp; Gold</button>
+            <button class="app-btn sec" data-th="theme-ember">🔥 Solar Ember</button>
+            <button class="app-btn sec" data-th="theme-frost">❄️ Arctic Frost (Light)</button>
+            <button class="app-btn sec" data-th="theme-matrix">🟢 Matrix Mono</button>
           </div>
         </div>
         <div class="stat-card">
@@ -911,10 +912,8 @@
         container.querySelector("#setWifiToggle").textContent = "Turn Off";
       });
     });
-    container.querySelectorAll("[data-wp]").forEach(b => {
-      b.addEventListener("click", () => {
-        document.getElementById("wallpaper").className = b.dataset.wp;
-      });
+    container.querySelectorAll("[data-th]").forEach(b => {
+      b.addEventListener("click", () => applyTheme(b.dataset.th));
     });
     container.querySelector("#setVolSlider").addEventListener("input", e => {
       volumeLevel = +e.target.value;
@@ -959,27 +958,48 @@
   }
 
   // =========================================================================
-  // DESKTOP INITIALIZATION
+  // THEME ENGINE & DESKTOP INITIALIZATION
   // =========================================================================
+  const THEMES = [
+    { cls: "",             label: "Aurora" },
+    { cls: "theme-ember",  label: "Solar Ember" },
+    { cls: "theme-frost",  label: "Arctic Frost" },
+    { cls: "theme-matrix", label: "Matrix Mono" }
+  ];
+  let themeIdx = 0;
+
+  function applyTheme(cls) {
+    document.body.classList.remove("theme-ember", "theme-frost", "theme-matrix");
+    if (cls) document.body.classList.add(cls);
+    const found = THEMES.findIndex(t => t.cls === cls);
+    themeIdx = found >= 0 ? found : 0;
+    const btn = document.getElementById("themeCycleBtn");
+    if (btn) btn.textContent = `🎨 Theme: ${THEMES[themeIdx].label}`;
+  }
+
   function buildDesktopIcons() {
-    const grid = document.getElementById("iconGrid");
-    grid.innerHTML = "";
-    const order = [
-      "fs", "terminal", "drivers", "network", "hardware", "boot", "browser", "wifi",
-      "snake", "arcade", "tetris", "g2048", "pong", "minesweeper"
-    ];
-    order.forEach(id => {
+    const sysGrid = document.getElementById("systemGrid");
+    const arcGrid = document.getElementById("arcadeGrid");
+    sysGrid.innerHTML = "";
+    arcGrid.innerHTML = "";
+
+    const sysOrder = ["fs", "terminal", "drivers", "network", "hardware", "boot", "browser", "wifi"];
+    const arcOrder = ["arcade", "snake", "tetris", "pong", "g2048", "minesweeper"];
+
+    const addTile = (grid, id) => {
       const m = APPS[id];
       const item = document.createElement("div");
-      item.className = `desk-icon col-${m.col}`;
-      if (m.row) item.style.gridRow = String(m.row);
+      item.className = "desk-tile";
       item.innerHTML = `
         <span class="icon-badge" style="background:${m.bg};color:${m.fg};">${m.badge}</span>
-        <span class="icon-label">${ICON_LABELS[id]}</span>
+        <span class="tile-label">${ICON_LABELS[id]}</span>
       `;
       item.addEventListener("click", () => openApp(id));
       grid.appendChild(item);
-    });
+    };
+
+    sysOrder.forEach(id => addTile(sysGrid, id));
+    arcOrder.forEach(id => addTile(arcGrid, id));
   }
 
   function updateClock() {
@@ -999,13 +1019,19 @@
       console.error("Failed to fetch /api/overview", err);
     }
 
-    // Wire Topbar Dropdown & Breadcrumbs
+    // Wire Topbar Dropdown, Theme Switcher & Telemetry HUD
     const optMenu = document.getElementById("optionsMenu");
     document.getElementById("optionsBtn").addEventListener("click", e => {
       e.stopPropagation();
       optMenu.classList.toggle("open");
     });
     document.getElementById("brandBtn").addEventListener("click", () => openApp("boot"));
+    document.getElementById("kernelPill").addEventListener("click", () => openApp("boot"));
+    document.getElementById("themeCycleBtn").addEventListener("click", () => {
+      themeIdx = (themeIdx + 1) % THEMES.length;
+      applyTheme(THEMES[themeIdx].cls);
+      playTone(620, 0.05);
+    });
     document.addEventListener("click", () => {
       optMenu.classList.remove("open");
       document.getElementById("wifiPop").classList.remove("open");
@@ -1014,9 +1040,10 @@
     document.querySelectorAll("[data-opt]").forEach(el => {
       el.addEventListener("click", () => {
         const a = el.dataset.opt;
-        if (a === "wp-default") document.getElementById("wallpaper").className = "";
-        else if (a === "wp-ocean") document.getElementById("wallpaper").className = "wp-ocean";
-        else if (a === "wp-emerald") document.getElementById("wallpaper").className = "wp-emerald";
+        if (a === "th-aurora") applyTheme("");
+        else if (a === "th-ember") applyTheme("theme-ember");
+        else if (a === "th-frost") applyTheme("theme-frost");
+        else if (a === "th-matrix") applyTheme("theme-matrix");
         else if (a === "qemu-win") fetch("/api/open-qemu-window", { method: "POST" });
         else if (a === "fullscreen") {
           if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
@@ -1027,8 +1054,20 @@
       });
     });
 
-    document.querySelectorAll(".breadcrumbs span[data-folder]").forEach(sp => {
+    document.querySelectorAll(".folder-chip[data-folder]").forEach(sp => {
       sp.addEventListener("click", () => openApp("fs", { folder: sp.dataset.folder }));
+    });
+    document.getElementById("hudBootQemu").addEventListener("click", () => {
+      openApp("boot");
+      fetch("/api/open-qemu-window", { method: "POST" });
+    });
+    document.getElementById("hudRunTests").addEventListener("click", () => {
+      openApp("boot");
+      setTimeout(() => document.getElementById("btnRunCargo")?.click(), 120);
+    });
+    document.getElementById("openNetFromPop").addEventListener("click", () => {
+      document.getElementById("wifiPop").classList.remove("open");
+      openApp("wifi");
     });
 
     document.getElementById("wifiTopBtn").addEventListener("click", e => {
@@ -1037,7 +1076,7 @@
     });
     document.getElementById("volTopBtn").addEventListener("click", () => openApp("wifi"));
     document.getElementById("powerBtn").addEventListener("click", () => {
-      if (confirm("Close Utkarsh Micro-OS Desktop Environment window?")) window.close();
+      if (confirm("Close Utkarsh Micro-OS Workstation window?")) window.close();
     });
 
     // Wire Dock & Workspaces
@@ -1053,8 +1092,8 @@
       });
     });
 
-    // Open Developer Terminal automatically on startup (just like the reference screenshot!)
-    openApp("terminal", { left: 196, top: 24 });
+    // Open Developer Terminal centered cleanly between the left tile grid and right telemetry HUD
+    openApp("terminal", { left: 344, top: 20 });
   }
 
   window.addEventListener("DOMContentLoaded", init);

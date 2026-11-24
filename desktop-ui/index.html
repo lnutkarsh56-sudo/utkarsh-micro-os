@@ -3,80 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Utkarsh Micro-OS — Modern Desktop Environment</title>
+  <title>Utkarsh Micro-OS — Aurora Workstation Desktop</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <div id="wallpaper"></div>
 
-  <!-- Top Status Bar -->
+  <!-- Floating Top Workstation Bar -->
   <div id="topbar">
     <div class="top-left">
-      <div class="brand-pill" id="brandBtn" title="Open Boot &amp; Kernel Diagnostics">◆ MicroOS</div>
-      <button class="top-btn" id="optionsBtn">Options ▼</button>
-      <div class="breadcrumbs">
-        <span data-folder="Desktop">Desktop</span> \
-        <span data-folder="Files">Files</span> \
-        <span data-folder="Documents">Documents</span> \
-        <span data-folder="Music">Music</span> \
-        <span data-folder="Pictures">Pictures</span> \
-        <span data-folder="Video">Video</span>
-      </div>
+      <div class="brand-pill" id="brandBtn" title="Boot &amp; Kernel Diagnostics">⬡ UTKARSH OS</div>
+      <button class="top-btn" id="optionsBtn">System ▼</button>
+      <button class="top-btn" id="themeCycleBtn" title="Switch Desktop Theme">🎨 Theme: Aurora</button>
     </div>
-    <div class="top-right">
+
+    <div class="top-center">
+      <div class="workspaces">
+        <button class="ws-btn active" data-ws="1">WS 1</button>
+        <button class="ws-btn" data-ws="2">WS 2</button>
+        <button class="ws-btn" data-ws="3">WS 3</button>
+        <button class="ws-btn" data-ws="4">WS 4</button>
+      </div>
       <div class="clock-pill" id="topClock">--:--:--</div>
-      <button class="top-btn" id="wifiTopBtn" title="Wi-Fi Status">📶</button>
-      <button class="top-btn" id="volTopBtn" title="Volume &amp; Settings">🔊</button>
-      <button class="power-btn" id="powerBtn" title="Close Desktop Window">✕</button>
+    </div>
+
+    <div class="top-right">
+      <div class="kernel-status-pill" id="kernelPill" title="Open Boot &amp; Kernel Lab">● x86_64 PIT 50Hz | PASS</div>
+      <button class="top-btn" id="wifiTopBtn" title="Network Bridge">📶</button>
+      <button class="top-btn" id="volTopBtn" title="Settings &amp; Audio">⚙️</button>
+      <button class="power-btn" id="powerBtn" title="Close Desktop">✕</button>
     </div>
   </div>
 
-  <!-- Options Dropdown -->
+  <!-- System Dropdown -->
   <div class="dropdown" id="optionsMenu">
-    <div class="dropdown-item" data-opt="terminal"><span>💻 Open Developer Terminal</span></div>
+    <div class="dropdown-item" data-opt="terminal"><span>💻 Developer Terminal</span></div>
     <div class="dropdown-item" data-opt="boot"><span>⚡ Boot &amp; Kernel Diagnostics</span></div>
-    <div class="dropdown-item" data-opt="hardware"><span>📊 Dynamic Quantum Scheduler Lab</span></div>
-    <div class="dropdown-item" data-opt="qemu-win"><span>🖥️ Launch Live QEMU Framebuffer</span></div>
+    <div class="dropdown-item" data-opt="hardware"><span>📊 Dynamic Quantum Lab</span></div>
+    <div class="dropdown-item" data-opt="qemu-win"><span>🖥️ Launch Live QEMU Window</span></div>
     <div class="dropdown-sep"></div>
-    <div class="dropdown-item" data-opt="wp-default"><span>🎨 Wallpaper: Cosmic Magenta</span></div>
-    <div class="dropdown-item" data-opt="wp-ocean"><span>🌊 Wallpaper: Deep Ocean</span></div>
-    <div class="dropdown-item" data-opt="wp-emerald"><span>🌿 Wallpaper: Emerald Matrix</span></div>
+    <div class="dropdown-item" data-opt="th-aurora"><span>🌌 Theme: Aurora Teal &amp; Gold</span></div>
+    <div class="dropdown-item" data-opt="th-ember"><span>🔥 Theme: Solar Ember</span></div>
+    <div class="dropdown-item" data-opt="th-frost"><span>❄️ Theme: Arctic Frost (Light)</span></div>
+    <div class="dropdown-item" data-opt="th-matrix"><span>🟢 Theme: Matrix Mono</span></div>
     <div class="dropdown-sep"></div>
     <div class="dropdown-item" data-opt="fullscreen"><span>⛶ Toggle Fullscreen</span></div>
-    <div class="dropdown-item" data-opt="close-all"><span>🧹 Close All Windows</span></div>
+    <div class="dropdown-item" data-opt="close-all"><span>🧹 Clear Workspace Windows</span></div>
   </div>
 
-  <!-- Quick Wi-Fi Popover -->
+  <!-- Quick Network Popover -->
   <div class="popover" id="wifiPop">
-    <div style="font-weight:700;margin-bottom:6px;color:#7dd3fc;">Network &amp; Kernel Bridge</div>
-    <div style="color:#34d399;margin-bottom:6px;">● Connected: Utkarsh-Lab-5G (127.0.0.1:8765)</div>
-    <div style="color:#94a3b8;font-size:11.5px;margin-bottom:8px;">Bridged to Ubuntu 22.04 WSL QEMU x86_64 Limine Kernel.</div>
-    <button class="app-btn" style="width:100%;" onclick="document.getElementById('wifiPop').classList.remove('open');document.querySelector('.desk-icon:nth-child(8)').click();">Open Wi-Fi Settings</button>
+    <div style="font-weight:700;margin-bottom:6px;color:var(--accent);">Kernel &amp; Local Bridge</div>
+    <div style="color:#10b981;margin-bottom:6px;">● Online: 127.0.0.1:8765</div>
+    <div style="color:var(--muted);font-size:11.5px;margin-bottom:8px;">Connected to Ubuntu 22.04 WSL bare-metal x86_64 Limine Rust kernel.</div>
+    <button class="app-btn" style="width:100%;" id="openNetFromPop">Open Settings &amp; Wi-Fi</button>
   </div>
 
   <!-- Main Desktop Area -->
   <div id="desktop">
-    <div class="icon-grid" id="iconGrid"></div>
+    <!-- Left Grouped App Tiles -->
+    <div class="desktop-left">
+      <div>
+        <div class="section-label">Kernel &amp; System Tools</div>
+        <div class="tile-grid" id="systemGrid"></div>
+      </div>
+      <div>
+        <div class="section-label">Arcade &amp; Utilities</div>
+        <div class="tile-grid" id="arcadeGrid"></div>
+      </div>
+    </div>
+
+    <!-- Right-Side Live Kernel Telemetry HUD -->
+    <div id="hud-right">
+      <div class="hud-card">
+        <div class="hud-title"><span>Kernel Telemetry</span><span style="color:#10b981;">● LIVE</span></div>
+        <div class="hud-row"><span style="color:var(--muted);">Bootloader</span><strong>Limine v8.x (BIOS+UEFI)</strong></div>
+        <div class="hud-row"><span style="color:var(--muted);">Timer IRQ0</span><strong>8254 PIT @ 50 Hz</strong></div>
+        <div class="hud-row"><span style="color:var(--muted);">IrqSpinLock</span><strong style="color:#10b981;">1200 / 1200 OK</strong></div>
+        <div class="hud-row"><span style="color:var(--muted);">BumpAllocator</span><strong>96 / 512 KiB (18.8%)</strong></div>
+        <div class="hud-bar"><div class="hud-bar-fill" style="width:18.8%;"></div></div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-title"><span>Dynamic Quantum RR</span><span style="color:var(--accent-warm);">CA-6</span></div>
+        <div class="hud-row"><span style="color:var(--muted);">Avg Response</span><strong style="color:#10b981;">5.0 → 4.0 ticks (-20%)</strong></div>
+        <div class="hud-row"><span style="color:var(--muted);">Quantum Range</span><strong>Q ∈ [2 .. 10]</strong></div>
+        <div class="hud-row"><span style="color:var(--muted);">Jain Fairness</span><strong>0.965 – 0.982</strong></div>
+        <div style="display:flex;gap:6px;margin-top:9px;">
+          <button class="app-btn" style="flex:1;padding:6px 8px;font-size:11.5px;" id="hudBootQemu">▶ Boot QEMU</button>
+          <button class="app-btn sec" style="flex:1;padding:6px 8px;font-size:11.5px;" id="hudRunTests">🧪 30 Tests</button>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-title"><span>Quick Folders</span></div>
+        <div class="folder-chips">
+          <div class="folder-chip" data-folder="Desktop">Desktop</div>
+          <div class="folder-chip" data-folder="Files">Files</div>
+          <div class="folder-chip" data-folder="Documents">Documents</div>
+          <div class="folder-chip" data-folder="Music">Music</div>
+          <div class="folder-chip" data-folder="Pictures">Pictures</div>
+          <div class="folder-chip" data-folder="Video">Video</div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Bottom Dock & 4 Workspaces -->
-  <div id="dock">
-    <div class="dock-apps">
-      <button class="dock-btn" data-app="boot"     style="background:linear-gradient(135deg,#e11d48,#be123c);" title="Boot &amp; Kernel Lab">◆</button>
-      <button class="dock-btn" data-app="hardware" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);" title="Hardware &amp; Dynamic Quantum Lab">M</button>
+  <!-- Floating Centered Glass Pill Dock -->
+  <div id="dock-container">
+    <div id="dock">
+      <button class="dock-btn" data-app="terminal" style="background:linear-gradient(135deg,#0d9488,#0284c7);" title="Developer Terminal">&gt;_</button>
       <button class="dock-btn" data-app="fs"       style="background:linear-gradient(135deg,#f59e0b,#d97706);" title="File System">📁</button>
-      <button class="dock-btn" data-app="terminal" style="background:linear-gradient(135deg,#0284c7,#0ea5e9);" title="Developer Terminal">&gt;_</button>
-      <button class="dock-btn" data-app="arcade"   style="background:linear-gradient(135deg,#d946ef,#a21caf);" title="Retro Arcade Hub">🕹️</button>
-      <button class="dock-btn" data-app="browser"  style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);" title="Web Browser &amp; CA-6 Docs">🌐</button>
-      <button class="dock-btn" data-app="drivers"  style="background:linear-gradient(135deg,#10b981,#047857);" title="Storage &amp; Drivers">💾</button>
-      <button class="dock-btn" data-app="wifi"     style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);" title="Wi-Fi &amp; System Settings">⚙️</button>
-    </div>
-    <div class="workspaces">
-      <button class="ws-btn active" data-ws="1">Workspace 1</button>
-      <button class="ws-btn" data-ws="2">Workspace 2</button>
-      <button class="ws-btn" data-ws="3">Workspace 3</button>
-      <button class="ws-btn" data-ws="4">Workspace 4</button>
-      <button class="ws-btn" id="showDesktopBtn" title="Minimize / Restore Workspace Windows">▢</button>
+      <button class="dock-btn" data-app="hardware" style="background:linear-gradient(135deg,#06b6d4,#2563eb);" title="Dynamic Quantum Lab">📊</button>
+      <button class="dock-btn" data-app="boot"     style="background:linear-gradient(135deg,#10b981,#047857);" title="Boot &amp; Kernel QEMU">⚡</button>
+      <button class="dock-btn" data-app="drivers"  style="background:linear-gradient(135deg,#6366f1,#4338ca);" title="Storage &amp; Drivers">💾</button>
+      <button class="dock-btn" data-app="browser"  style="background:linear-gradient(135deg,#f97316,#ea580c);" title="Web &amp; CA-6 Docs">🌐</button>
+      <div class="dock-sep"></div>
+      <button class="dock-btn" data-app="arcade"   style="background:linear-gradient(135deg,#ec4899,#9333ea);" title="Retro Arcade Hub">🕹️</button>
+      <button class="dock-btn" data-app="wifi"     style="background:linear-gradient(135deg,#64748b,#334155);" title="Settings &amp; Themes">⚙️</button>
+      <button class="dock-btn" id="showDesktopBtn" style="background:rgba(148,163,184,0.22);" title="Minimize / Restore Workspace">▢</button>
     </div>
   </div>
 

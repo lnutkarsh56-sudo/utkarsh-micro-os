@@ -1,18 +1,75 @@
-/* Utkarsh Micro-OS — Modern Desktop Environment Stylesheet */
+/* Utkarsh Micro-OS — Original "Aurora Workstation" Desktop Environment Theme */
 :root {
-  --top-h: 34px;
-  --dock-h: 54px;
-  --glass-bg: rgba(15, 11, 30, 0.84);
-  --glass-border: rgba(168, 85, 247, 0.28);
-  --term-bg: rgba(8, 6, 18, 0.94);
-  --text: #eef2ff;
-  --muted: #94a3b8;
-  --cyan: #38bdf8;
-  --pink: #ec4899;
-  --purple: #8b5cf6;
+  --top-h: 44px;
+  --dock-h: 66px;
+  --bg-base: #070d17;
+  --glass-bg: rgba(11, 18, 30, 0.86);
+  --glass-panel: rgba(13, 22, 36, 0.78);
+  --glass-border: rgba(45, 212, 191, 0.28);
+  --win-header: linear-gradient(90deg, rgba(13, 25, 42, 0.96), rgba(15, 34, 52, 0.94));
+  --term-bg: rgba(6, 11, 18, 0.96);
+  --text: #e6f1ff;
+  --muted: #8ca3ba;
+  --accent: #2dd4bf;      /* Electric Teal */
+  --accent-2: #0ea5e9;    /* Sky Cyan */
+  --accent-warm: #f59e0b; /* Warm Amber */
   --green: #10b981;
-  --amber: #f59e0b;
   --red: #f43f5e;
+  --tile-bg: rgba(12, 22, 36, 0.62);
+  --tile-hover: rgba(18, 36, 56, 0.88);
+  --shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Theme 2: Solar Ember */
+body.theme-ember {
+  --bg-base: #120907;
+  --glass-bg: rgba(24, 13, 11, 0.88);
+  --glass-panel: rgba(30, 16, 13, 0.80);
+  --glass-border: rgba(251, 146, 60, 0.34);
+  --win-header: linear-gradient(90deg, rgba(40, 18, 12, 0.96), rgba(56, 23, 14, 0.94));
+  --term-bg: rgba(16, 9, 8, 0.96);
+  --text: #fff7ed;
+  --muted: #c29b82;
+  --accent: #fb923c;
+  --accent-2: #f43f5e;
+  --accent-warm: #facc15;
+  --tile-bg: rgba(32, 16, 12, 0.64);
+  --tile-hover: rgba(54, 24, 16, 0.90);
+}
+
+/* Theme 3: Arctic Frost (Crisp Light OS Mode) */
+body.theme-frost {
+  --bg-base: #e2ecf7;
+  --glass-bg: rgba(248, 251, 255, 0.88);
+  --glass-panel: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(14, 116, 144, 0.24);
+  --win-header: linear-gradient(90deg, rgba(226, 238, 250, 0.96), rgba(213, 231, 248, 0.95));
+  --term-bg: rgba(12, 20, 32, 0.96);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-2: #0d9488;
+  --accent-warm: #d97706;
+  --tile-bg: rgba(255, 255, 255, 0.72);
+  --tile-hover: rgba(255, 255, 255, 0.96);
+  --shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+}
+
+/* Theme 4: Matrix Mono */
+body.theme-matrix {
+  --bg-base: #030805;
+  --glass-bg: rgba(6, 16, 10, 0.90);
+  --glass-panel: rgba(8, 20, 12, 0.82);
+  --glass-border: rgba(34, 197, 94, 0.36);
+  --win-header: linear-gradient(90deg, rgba(6, 24, 12, 0.97), rgba(10, 34, 18, 0.95));
+  --term-bg: rgba(2, 9, 4, 0.98);
+  --text: #dcfce7;
+  --muted: #6ee7b7;
+  --accent: #22c55e;
+  --accent-2: #10b981;
+  --accent-warm: #84cc16;
+  --tile-bg: rgba(8, 24, 14, 0.68);
+  --tile-hover: rgba(14, 42, 24, 0.92);
 }
 
 * { box-sizing: border-box; user-select: none; }
@@ -20,172 +77,325 @@ html, body {
   margin: 0; padding: 0;
   width: 100vw; height: 100vh;
   overflow: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-family: "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   color: var(--text);
-  background: #14082b;
+  background: var(--bg-base);
 }
 
-/* Vibrant Purple/Magenta Modern Desktop Wallpaper (matching reference aesthetic) */
+/* Signature Atmospheric Wallpaper + Architectural Micro-Grid */
 #wallpaper {
   position: fixed; inset: 0; z-index: 0;
   background:
-    radial-gradient(ellipse 68% 82% at 88% 48%, rgba(251, 113, 133, 0.92) 0%, rgba(236, 72, 153, 0.86) 36%, rgba(168, 85, 247, 0.35) 66%, transparent 72%),
-    radial-gradient(ellipse 52% 66% at 84% 52%, rgba(244, 63, 94, 0.95) 0%, rgba(219, 39, 119, 0.75) 55%, transparent 74%),
-    radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.35), transparent 55%),
-    linear-gradient(135deg, #0b061c 0%, #1b0b3b 42%, #2e1065 74%, #1a0936 100%);
-  transition: background 0.4s ease;
+    radial-gradient(ellipse 62% 55% at 72% 24%, rgba(20, 184, 166, 0.34) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 50% at 86% 78%, rgba(245, 158, 11, 0.24) 0%, transparent 64%),
+    radial-gradient(ellipse 46% 52% at 18% 82%, rgba(14, 165, 233, 0.26) 0%, transparent 65%),
+    linear-gradient(150deg, #050a14 0%, #091626 48%, #0a1f2e 100%);
+  transition: background 0.35s ease;
 }
-#wallpaper.wp-ocean {
-  background:
-    radial-gradient(ellipse 65% 80% at 85% 45%, rgba(56, 189, 248, 0.78), rgba(37, 99, 235, 0.45) 52%, transparent 72%),
-    linear-gradient(135deg, #040d1f 0%, #0a1f44 50%, #0f172a 100%);
+#wallpaper::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 38px 38px;
 }
-#wallpaper.wp-emerald {
-  background:
-    radial-gradient(ellipse 65% 80% at 85% 50%, rgba(16, 185, 129, 0.72), rgba(6, 95, 70, 0.42) 55%, transparent 72%),
-    linear-gradient(135deg, #031512 0%, #062c27 52%, #0a192f 100%);
+#wallpaper::after {
+  content: "UTKARSH MICRO-OS // x86_64";
+  position: absolute;
+  right: 340px; bottom: 84px;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.34em;
+  color: rgba(148, 163, 184, 0.14);
+  pointer-events: none;
 }
 
-/* Top Bar */
+body.theme-ember #wallpaper {
+  background:
+    radial-gradient(ellipse 64% 58% at 76% 26%, rgba(251, 146, 60, 0.40) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 54% at 84% 78%, rgba(244, 63, 94, 0.34) 0%, transparent 66%),
+    radial-gradient(ellipse 44% 48% at 18% 76%, rgba(234, 88, 12, 0.22) 0%, transparent 64%),
+    linear-gradient(145deg, #0e0706 0%, #1d0d0a 50%, #24110b 100%);
+}
+body.theme-frost #wallpaper {
+  background:
+    radial-gradient(ellipse 64% 58% at 76% 22%, rgba(56, 189, 248, 0.34) 0%, transparent 66%),
+    radial-gradient(ellipse 54% 54% at 20% 80%, rgba(45, 212, 191, 0.28) 0%, transparent 64%),
+    linear-gradient(145deg, #f0f7ff 0%, #dceaf8 52%, #cfe3f6 100%);
+}
+body.theme-frost #wallpaper::before {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+body.theme-matrix #wallpaper {
+  background:
+    radial-gradient(ellipse 60% 55% at 74% 30%, rgba(34, 197, 94, 0.26) 0%, transparent 66%),
+    radial-gradient(ellipse 45% 45% at 24% 78%, rgba(16, 185, 129, 0.18) 0%, transparent 66%),
+    linear-gradient(155deg, #020604 0%, #05130a 55%, #030b06 100%);
+}
+
+/* Floating Pill Top Bar (Hyprland / Modern Workstation Aesthetic) */
 #topbar {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--top-h);
+  position: fixed; top: 8px; left: 12px; right: 12px; height: 36px;
   z-index: 9000;
-  display: flex; align-items: center; justify-content: space-between;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: 0 12px;
-  background: rgba(14, 10, 28, 0.82);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: var(--glass-panel);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
   font-size: 12.5px;
 }
-.top-left, .top-right { display: flex; align-items: center; gap: 10px; }
+.top-left { display: flex; align-items: center; gap: 8px; }
+.top-center { display: flex; align-items: center; gap: 8px; justify-content: center; }
+.top-right { display: flex; align-items: center; gap: 7px; justify-content: flex-end; }
+
 .brand-pill {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 3px 10px; border-radius: 999px;
-  background: linear-gradient(90deg, rgba(14,165,233,0.28), rgba(139,92,246,0.28));
-  border: 1px solid rgba(56,189,248,0.45);
-  color: #7dd3fc; font-weight: 700; cursor: pointer;
+  padding: 4px 11px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #041019; font-weight: 800; font-size: 12px; letter-spacing: 0.03em;
+  cursor: pointer;
 }
 .top-btn {
-  background: transparent; border: none; color: #e2e8f0;
-  padding: 3px 8px; border-radius: 6px; cursor: pointer; font-size: 12.5px;
+  background: transparent; border: 1px solid transparent; color: var(--text);
+  padding: 4px 9px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 500;
 }
-.top-btn:hover { background: rgba(255,255,255,0.1); }
-.breadcrumbs {
-  display: flex; align-items: center; gap: 4px; color: #94a3b8;
+.top-btn:hover { background: rgba(148,163,184,0.14); border-color: var(--glass-border); }
+
+.kernel-status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10b981; font-size: 11.5px; font-weight: 700; cursor: pointer;
 }
-.breadcrumbs span { cursor: pointer; padding: 2px 4px; border-radius: 4px; }
-.breadcrumbs span:hover { color: #fff; background: rgba(255,255,255,0.08); }
 .clock-pill {
-  padding: 3px 11px; border-radius: 999px;
-  background: rgba(190, 24, 93, 0.35);
-  border: 1px solid rgba(244, 114, 182, 0.38);
-  font-weight: 600; font-variant-numeric: tabular-nums;
+  padding: 3px 10px; border-radius: 8px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--glass-border);
+  font-weight: 700; font-variant-numeric: tabular-nums;
 }
 .power-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: none;
-  background: var(--red); color: #fff; font-weight: 700; cursor: pointer;
+  width: 24px; height: 24px; border-radius: 7px; border: none;
+  background: rgba(244, 63, 94, 0.88); color: #fff; font-weight: 700; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
 }
 .power-btn:hover { filter: brightness(1.15); }
 
-/* Dropdown Menu */
+/* Workspaces inside Top-Center Bar */
+.workspaces { display: flex; align-items: center; gap: 4px; }
+.ws-btn {
+  padding: 3px 9px; border-radius: 7px;
+  border: 1px solid transparent;
+  background: rgba(148, 163, 184, 0.10);
+  color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+  transition: all 0.14s;
+}
+.ws-btn:hover { color: var(--text); border-color: var(--glass-border); }
+.ws-btn.active {
+  background: var(--accent);
+  color: #041019;
+  border-color: transparent;
+}
+
+/* Dropdown & Popover */
 .dropdown {
-  position: fixed; top: calc(var(--top-h) + 4px); left: 104px;
-  min-width: 230px; z-index: 9500;
-  background: rgba(18, 14, 36, 0.96);
+  position: fixed; top: 50px; left: 120px;
+  min-width: 240px; z-index: 9500;
+  background: var(--glass-bg); backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
-  border-radius: 10px; padding: 6px;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+  border-radius: 11px; padding: 6px;
+  box-shadow: var(--shadow);
   display: none;
 }
 .dropdown.open { display: block; }
 .dropdown-item {
-  padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 12.5px;
+  padding: 7px 10px; border-radius: 7px; cursor: pointer; font-size: 12.5px;
   display: flex; align-items: center; justify-content: space-between;
 }
-.dropdown-item:hover { background: rgba(139,92,246,0.28); }
-.dropdown-sep { height: 1px; background: rgba(255,255,255,0.08); margin: 4px 0; }
+.dropdown-item:hover { background: rgba(45, 212, 191, 0.18); }
+.dropdown-sep { height: 1px; background: rgba(148,163,184,0.16); margin: 4px 0; }
 
-/* Desktop Icon Grid (2-column left layout matching reference image) */
+.popover {
+  position: fixed; top: 50px; right: 16px;
+  width: 270px; z-index: 9500;
+  background: var(--glass-bg); backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px; padding: 12px;
+  box-shadow: var(--shadow);
+  display: none; font-size: 12.5px;
+}
+.popover.open { display: block; }
+
+/* Main Desktop Canvas */
 #desktop {
   position: fixed;
-  top: var(--top-h); bottom: var(--dock-h); left: 0; right: 0;
+  top: 52px; bottom: 72px; left: 0; right: 0;
   z-index: 10;
-  padding: 14px 16px;
+  padding: 10px 16px;
 }
-.icon-grid {
+
+/* Left Grouped App Tile Grid (Modern Square-Card Tiles instead of dark list) */
+.desktop-left {
+  width: 318px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.section-label {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 6px; padding-left: 2px;
+}
+.tile-grid {
   display: grid;
-  grid-template-columns: 158px 158px;
-  grid-auto-rows: 46px;
-  gap: 8px 10px;
-  width: fit-content;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
-.desk-icon {
-  display: flex; align-items: center; gap: 10px;
-  padding: 6px 9px; border-radius: 9px;
-  background: rgba(12, 8, 26, 0.42);
-  border: 1px solid rgba(255,255,255,0.06);
-  cursor: pointer;
-  transition: transform 0.12s, background 0.15s, border-color 0.15s;
+.desk-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--tile-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  cursor: pointer; text-align: center;
+  transition: transform 0.14s, background 0.14s, border-color 0.14s, box-shadow 0.14s;
 }
-.desk-icon:hover {
-  background: rgba(30, 20, 62, 0.78);
-  border-color: rgba(168,85,247,0.55);
-  transform: translateY(-1px);
+.desk-tile:hover {
+  background: var(--tile-hover);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
-.desk-icon.col-1 { grid-column: 1; }
-.desk-icon.col-2 { grid-column: 2; }
 .icon-badge {
-  width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 11px; color: #fff;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  font-weight: 800; font-size: 12px; color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.28);
 }
-.icon-label {
-  font-size: 12px; font-weight: 500; color: #f1f5f9;
+.tile-label {
+  font-size: 11px; font-weight: 600; color: var(--text);
+  line-height: 1.2; max-width: 88px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
-/* Floating Glassmorphic Windows */
+/* Right-Side Live Kernel Telemetry HUD Stack */
+#hud-right {
+  position: absolute; top: 10px; right: 16px; width: 292px;
+  display: flex; flex-direction: column; gap: 10px;
+  z-index: 15;
+}
+.hud-card {
+  background: var(--glass-panel);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 13px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+.hud-title {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 8px;
+}
+.hud-row {
+  display: flex; justify-content: space-between; font-size: 12px;
+  padding: 3px 0; border-bottom: 1px dashed rgba(148,163,184,0.12);
+}
+.hud-row:last-child { border-bottom: none; }
+.hud-bar {
+  height: 7px; border-radius: 999px; background: rgba(148,163,184,0.18);
+  overflow: hidden; margin: 7px 0 4px;
+}
+.hud-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+  border-radius: 999px;
+}
+.folder-chips {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+}
+.folder-chip {
+  padding: 5px 6px; border-radius: 7px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148,163,184,0.15);
+  color: var(--text); font-size: 11px; font-weight: 600;
+  text-align: center; cursor: pointer;
+}
+.folder-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Floating Centered Glass Dock (Original Modern Look) */
+#dock-container {
+  position: fixed; bottom: 10px; left: 0; right: 0;
+  z-index: 9000; display: flex; justify-content: center; pointer-events: none;
+}
+#dock {
+  pointer-events: auto;
+  height: 52px; padding: 0 14px;
+  background: var(--glass-panel);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  display: flex; align-items: center; gap: 9px;
+}
+.dock-sep { width: 1px; height: 26px; background: rgba(148,163,184,0.25); margin: 0 3px; }
+.dock-btn {
+  width: 38px; height: 38px; border-radius: 11px; border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 13px; color: #fff; cursor: pointer;
+  position: relative; transition: transform 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.dock-btn:hover { transform: translateY(-5px) scale(1.12); }
+.dock-btn.running::after {
+  content: ""; position: absolute; bottom: -5px; width: 14px; height: 3px;
+  border-radius: 999px; background: var(--accent);
+}
+
+/* Redesigned Workstation Windows (Sharp Tech Chrome + Top Teal Hairline) */
 .os-window {
   position: absolute;
   min-width: 360px; min-height: 240px;
   background: var(--glass-bg);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(22px);
   border: 1px solid var(--glass-border);
+  border-top: 2px solid var(--accent);
   border-radius: 12px;
-  box-shadow: 0 22px 55px rgba(0,0,0,0.62);
+  box-shadow: var(--shadow);
   display: flex; flex-direction: column;
   overflow: hidden;
 }
 .os-window.active {
-  border-color: rgba(168, 85, 247, 0.65);
-  box-shadow: 0 24px 65px rgba(0,0,0,0.75), 0 0 0 1px rgba(139,92,246,0.28);
+  border-color: var(--accent);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(45, 212, 191, 0.25);
 }
 .os-window.hidden-ws, .os-window.minimized { display: none !important; }
 .os-window.maximized {
-  top: 6px !important; left: 6px !important;
-  width: calc(100% - 12px) !important; height: calc(100% - 12px) !important;
+  top: 4px !important; left: 8px !important;
+  width: calc(100% - 16px) !important; height: calc(100% - 8px) !important;
 }
 .win-header {
   height: 36px; flex-shrink: 0;
-  background: linear-gradient(90deg, rgba(38, 22, 74, 0.95), rgba(45, 21, 68, 0.92));
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: var(--win-header);
+  border-bottom: 1px solid rgba(148,163,184,0.14);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 12px; cursor: grab;
+  padding: 0 10px 0 12px; cursor: grab;
 }
 .win-header:active { cursor: grabbing; }
 .win-title {
   display: flex; align-items: center; gap: 8px;
-  font-size: 12.5px; font-weight: 600; color: #f8fafc;
+  font-size: 12.5px; font-weight: 700; color: var(--text);
 }
-.win-actions { display: flex; align-items: center; gap: 7px; }
-.win-dot {
-  width: 13px; height: 13px; border-radius: 50%; border: none; cursor: pointer;
+.win-actions { display: flex; align-items: center; gap: 5px; }
+.win-ctrl {
+  width: 24px; height: 22px; border-radius: 6px; border: 1px solid rgba(148,163,184,0.2);
+  background: rgba(148,163,184,0.10); color: var(--text);
+  font-size: 11px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
 }
-.win-dot.min { background: #f59e0b; }
-.win-dot.max { background: #10b981; }
-.win-dot.cls { background: #ef4444; }
+.win-ctrl:hover { background: rgba(148,163,184,0.25); }
+.win-ctrl.cls:hover { background: var(--red); border-color: var(--red); color: #fff; }
 .win-body {
   flex: 1; overflow: auto; padding: 14px;
   user-select: text;
@@ -194,7 +404,7 @@ html, body {
   background: var(--term-bg);
   font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
   font-size: 13px; padding: 14px 16px;
-  color: #38bdf8;
+  color: #5eead4;
   display: flex; flex-direction: column;
 }
 .win-resize {
@@ -202,98 +412,62 @@ html, body {
   cursor: nwse-resize;
 }
 
-/* Terminal Styles */
+/* Terminal */
 .term-out { flex: 1; overflow-y: auto; white-space: pre-wrap; word-break: break-word; line-height: 1.48; }
-.term-ascii { color: #38bdf8; font-weight: 700; line-height: 1.15; margin-bottom: 8px; }
+.term-ascii { color: #2dd4bf; font-weight: 800; line-height: 1.15; margin: 0 0 8px; }
 .term-prompt-line { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
-.term-prompt { color: #34d399; font-weight: 700; white-space: nowrap; }
+.term-prompt { color: #f59e0b; font-weight: 700; white-space: nowrap; }
 .term-input {
   flex: 1; background: transparent; border: none; outline: none;
-  color: #e0f2fe; font-family: inherit; font-size: 13px;
+  color: #f0fdfa; font-family: inherit; font-size: 13px;
 }
 
-/* Bottom Dock & Workspaces */
-#dock {
-  position: fixed; bottom: 0; left: 0; right: 0; height: var(--dock-h);
-  z-index: 9000;
-  background: rgba(12, 8, 26, 0.88);
-  backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(255,255,255,0.08);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 12px;
-}
-.dock-apps { display: flex; align-items: center; gap: 8px; }
-.dock-btn {
-  width: 36px; height: 36px; border-radius: 10px; border: none;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 13px; color: #fff; cursor: pointer;
-  position: relative; transition: transform 0.14s;
-}
-.dock-btn:hover { transform: translateY(-3px) scale(1.06); }
-.dock-btn.running::after {
-  content: ""; position: absolute; bottom: -5px; width: 14px; height: 3px;
-  border-radius: 3px; background: var(--cyan);
-}
-.workspaces { display: flex; align-items: center; gap: 6px; }
-.ws-btn {
-  padding: 5px 12px; border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.12);
-  background: rgba(30, 22, 54, 0.72);
-  color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer;
-}
-.ws-btn.active {
-  background: linear-gradient(90deg, #9333ea, #c026d3);
-  border-color: rgba(244,114,182,0.7);
-  color: #fff;
-}
-
-/* Shared App UI Widgets */
+/* Shared App Widgets */
 .app-btn {
-  background: linear-gradient(90deg, #2563eb, #7c3aed);
-  color: #fff; border: none; border-radius: 8px;
-  padding: 7px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #041019; border: none; border-radius: 8px;
+  padding: 7px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
 }
-.app-btn.sec { background: rgba(51, 65, 85, 0.85); }
-.app-btn.green { background: #059669; }
-.app-btn.red { background: #dc2626; }
+.app-btn.sec { background: rgba(148, 163, 184, 0.22); color: var(--text); }
+.app-btn.green { background: #10b981; color: #041019; }
+.app-btn.red { background: #e11d48; color: #fff; }
 .app-btn:hover { filter: brightness(1.1); }
-.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
 .stat-card {
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(148, 163, 184, 0.09);
+  border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 10px; padding: 10px 12px;
 }
-.stat-card .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-.stat-card .v { font-size: 18px; font-weight: 700; margin-top: 3px; color: #f8fafc; }
-.stat-card .s { font-size: 11.5px; color: #94a3b8; }
+.stat-card .k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+.stat-card .v { font-size: 17px; font-weight: 800; margin-top: 3px; color: var(--text); }
+.stat-card .s { font-size: 11.5px; color: var(--muted); }
 table.os-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 table.os-table th, table.os-table td {
-  text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(148,163,184,0.14);
 }
-table.os-table th { color: #94a3b8; background: rgba(15,23,42,0.6); }
+table.os-table th { color: var(--muted); background: rgba(148,163,184,0.08); }
 .code-box {
-  background: #070b14; border: 1px solid rgba(255,255,255,0.1);
+  background: #060b13; border: 1px solid rgba(148,163,184,0.2);
   border-radius: 8px; padding: 10px; font-family: Consolas, monospace;
   font-size: 12px; color: #cbd5e1; white-space: pre-wrap; overflow: auto; max-height: 280px;
 }
 .pill-tag {
   display: inline-block; padding: 2px 8px; border-radius: 999px;
-  font-size: 11px; font-weight: 700; background: rgba(16,185,129,0.2); color: #34d399;
+  font-size: 11px; font-weight: 700; background: rgba(16,185,129,0.2); color: #10b981;
 }
-.pill-tag.warn { background: rgba(245,158,11,0.2); color: #fbbf24; }
 
 /* Game Canvas & Boards */
 .game-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .game-hud {
   width: 100%; display: flex; align-items: center; justify-content: space-between;
-  background: rgba(15,23,42,0.8); padding: 8px 12px; border-radius: 8px; font-size: 13px;
+  background: rgba(148,163,184,0.12); padding: 8px 12px; border-radius: 8px; font-size: 12.5px;
 }
 canvas.game-canvas {
-  background: #050816; border: 2px solid rgba(139,92,246,0.55); border-radius: 8px;
+  background: #050a14; border: 2px solid var(--accent); border-radius: 8px;
 }
 .board-2048 {
   display: grid; grid-template-columns: repeat(4, 72px); gap: 8px;
-  background: #1e1b4b; padding: 10px; border-radius: 10px;
+  background: #0f172a; padding: 10px; border-radius: 10px;
 }
 .tile-2048 {
   width: 72px; height: 72px; border-radius: 8px;
@@ -311,15 +485,3 @@ canvas.game-canvas {
 }
 .mine-cell.rev { background: #0b1220; border-color: #1e293b; cursor: default; }
 .mine-cell.mine { background: #991b1b; }
-
-/* Popover widgets */
-.popover {
-  position: fixed; top: calc(var(--top-h) + 6px); right: 12px;
-  width: 260px; z-index: 9500;
-  background: rgba(18, 14, 36, 0.96);
-  border: 1px solid var(--glass-border);
-  border-radius: 10px; padding: 12px;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
-  display: none; font-size: 12.5px;
-}
-.popover.open { display: block; }
