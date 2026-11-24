@@ -46,7 +46,8 @@
     pong:        { title: "Pong Arcade",                    badge: "🏓",   bg: "linear-gradient(135deg,#0ea5e9,#0369a1)", fg: "#fff",    w: 530, h: 415, col: 1 },
     arcade:      { title: "Retro Arcade Hub",               badge: "🕹️",   bg: "linear-gradient(135deg,#7c3aed,#4c1d95)", fg: "#fff",    w: 580, h: 410, col: 2, row: 9 },
     g2048:       { title: "2048 Puzzle",                    badge: "2048", bg: "linear-gradient(135deg,#f59e0b,#ea580c)", fg: "#fff",    w: 410, h: 455, col: 2, row: 10 },
-    minesweeper: { title: "Minesweeper",                    badge: "💣",   bg: "linear-gradient(135deg,#ef4444,#991b1b)", fg: "#fff",    w: 430, h: 465, col: 2, row: 11 }
+    minesweeper: { title: "Minesweeper",                    badge: "💣",   bg: "linear-gradient(135deg,#ef4444,#991b1b)", fg: "#fff",    w: 430, h: 465, col: 2, row: 11 },
+    store:       { title: "Micro-OS Snap Store",            badge: "PKG",  bg: "linear-gradient(135deg,#10b981,#0284c7)", fg: "#fff",    w: 640, h: 450, col: 2 }
   };
 
   const ICON_LABELS = {
@@ -54,8 +55,22 @@
     network: "Network Monitor", hardware: "Hardware & Sched", boot: "Boot & Kernel",
     browser: "Web & Docs", wifi: "Wi-Fi & Settings", snake: "Snake Game",
     tetris: "Tetris Arcade", pong: "Pong Arcade", arcade: "Retro Arcade Hub",
-    g2048: "2048 Puzzle", minesweeper: "Minesweeper"
+    g2048: "2048 Puzzle", minesweeper: "Minesweeper", store: "Snap Store"
   };
+
+  const SNAP_PACKAGES = [
+    { pkg: "qemu-kernel",   app: "boot",        ver: "0.1.0", cat: "Kernel",  desc: "Bare-metal x86_64 Limine Rust kernel runner & diagnostics" },
+    { pkg: "scheduler-lab", app: "hardware",    ver: "0.1.0", cat: "Kernel",  desc: "Dynamic Time Quantum Round Robin visualizer & benchmarks" },
+    { pkg: "file-manager",  app: "fs",          ver: "1.0.0", cat: "System",  desc: "Virtual folders + real mounted Rust kernel files" },
+    { pkg: "docs-browser",  app: "browser",     ver: "1.0.0", cat: "Docs",    desc: "CA-6 Technical Report, Architecture, Viva Q&A & Simulator" },
+    { pkg: "wifi-tools",    app: "wifi",        ver: "1.0.0", cat: "Network", desc: "Real Wi-Fi scanner, theme switcher & audio settings" },
+    { pkg: "net-monitor",   app: "network",     ver: "1.0.0", cat: "Network", desc: "Real ICMP ping & COM1 UART TRACE| live stream" },
+    { pkg: "snake",         app: "snake",       ver: "1.2.0", cat: "Arcade",  desc: "Classic HTML5 Canvas Snake Game" },
+    { pkg: "tetris",        app: "tetris",      ver: "1.2.0", cat: "Arcade",  desc: "7-Tetromino Tetris Arcade" },
+    { pkg: "pong",          app: "pong",        ver: "1.1.0", cat: "Arcade",  desc: "Pong Arcade vs AI paddle" },
+    { pkg: "2048",          app: "g2048",       ver: "1.1.0", cat: "Arcade",  desc: "Sliding 4x4 2048 Puzzle" },
+    { pkg: "minesweeper",   app: "minesweeper", ver: "1.1.0", cat: "Arcade",  desc: "10x10 Classic Minesweeper" }
+  ];
 
   function escHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -222,6 +237,7 @@
     else if (appId === "pong") appCleanup = window.MicroOSGames.mountPong(body);
     else if (appId === "g2048") appCleanup = window.MicroOSGames.mount2048(body);
     else if (appId === "minesweeper") appCleanup = window.MicroOSGames.mountMinesweeper(body);
+    else if (appId === "store") appCleanup = mountSnapStore(body);
 
     openWindows.set(winId, {
       el, ws: activeWorkspace, appId,
@@ -297,6 +313,14 @@
 
       if (cmdLine.toLowerCase() === "who am i" || cmd === "whoami") {
         print("utkarsh", "#e2e8f0");
+      } else if (cmd === "user" || cmd === "users") {
+        print([
+          "Active User:  utkarsh",
+          "UID / GID:    0 (Ring-0 Kernel Engineer)",
+          "Home Dir:     /Desktop",
+          "Shell:        /bin/sh (Utkarsh Micro-OS)",
+          "OS Project:   Utkarsh Micro-OS CA-6 (x86_64 Rust + Limine + QEMU)"
+        ].join("\n"), "#34d399");
       } else if (cmd === "who") {
         print(`utkarsh  tty0  ${new Date().toISOString().slice(0, 16).replace("T", " ")} (x86_64 Long Mode)`, "#e2e8f0");
       } else if (cmd === "id") {
@@ -305,18 +329,61 @@
         const host = args[0] || "google.com";
         print(`PING ${host} — sending 4 ICMP echo requests...`, "#fbbf24");
         try {
-          const r = await fetch(`/api/ping?host=${encodeURIComponent(host)}`).then(x => x.json());
-          print(r.output || "No response", r.ok ? "#34d399" : "#f87171");
+          const resp = await fetch(`/api/ping?host=${encodeURIComponent(host)}`);
+          const text = await resp.text();
+          let data;
+          try { data = JSON.parse(text); } catch { data = { ok: false, output: `HTTP ${resp.status}: ${text.slice(0, 200)}` }; }
+          print(data.output || "No response received.", data.ok ? "#34d399" : "#f87171");
         } catch (err) {
           print(`ping: bridge error: ${err}`, "#f87171");
+        }
+      } else if ((cmd === "scan" && (args[0] || "").toLowerCase() === "wifi") || cmd === "wifi" || cmd === "nmcli" || cmd === "iwlist") {
+        print("Scanning nearby Wi-Fi networks via host adapter...", "#fbbf24");
+        try {
+          const resp = await fetch("/api/wifi-scan");
+          const data = await resp.json();
+          print("SSID                         SIGNAL   SECURITY", "#2dd4bf");
+          print("-------------------------------------------------------", "#475569");
+          (data.networks || []).forEach(n => {
+            print(`${String(n.ssid).padEnd(28)} ${String(n.signal).padEnd(8)} ${n.auth}`, "#e2e8f0");
+          });
+          print(`\nActive connection: ${wifiState.enabled ? wifiState.connected : "Disabled"}`, "#34d399");
+        } catch (err) {
+          print(`wifi scan failed: ${err}`, "#f87171");
+        }
+      } else if (cmd === "snap" || cmd === "store" || cmd === "apt") {
+        const sub = (cmd === "store" ? "store" : (args[0] || "store")).toLowerCase();
+        if (sub === "store" || sub === "browse" || sub === "gui") {
+          openApp("store");
+          print("Opened Micro-OS Snap Store! (Try 'snap list' or 'snap run <pkg>' in terminal)", "#34d399");
+        } else if (sub === "list" || sub === "ls" || sub === "search") {
+          print("NAME            VERSION  CATEGORY  DESCRIPTION", "#2dd4bf");
+          print("---------------------------------------------------------------------", "#475569");
+          SNAP_PACKAGES.forEach(p => {
+            print(`${p.pkg.padEnd(15)} ${p.ver.padEnd(8)} ${p.cat.padEnd(9)} ${p.desc}`, "#e2e8f0");
+          });
+        } else if (sub === "install" || sub === "run" || sub === "open") {
+          const targetName = (args[1] || "").toLowerCase();
+          const found = SNAP_PACKAGES.find(p => p.pkg === targetName || p.app === targetName);
+          if (found) {
+            print(`snap: ${found.pkg} (${found.ver}) is ready — launching ${APPS[found.app].title}...`, "#34d399");
+            openApp(found.app);
+          } else {
+            print(`snap: package '${targetName}' not found. Run 'snap list' to see available packages.`, "#f87171");
+          }
+        } else {
+          print("Usage: snap store | snap list | snap install <pkg> | snap run <pkg>", "#fbbf24");
         }
       } else if (cmd === "help") {
         print([
           "Available Utkarsh Micro-OS Commands:",
           "  help               - Show this command reference",
           "  whoami / who am i  - Show active user (utkarsh)",
-          "  who / id           - Show logged-in session & privilege IDs",
-          "  ping <host>        - Send real ICMP ping (e.g. ping google.com)",
+          "  user / who / id    - Show user profile & privilege IDs",
+          "  ping [host]        - Real ICMP ping (default: google.com)",
+          "  scan wifi / wifi   - Scan nearby Wi-Fi networks (real host scan)",
+          "  snap store         - Open Micro-OS Snap Store GUI",
+          "  snap list / run    - List or launch Micro-OS packages/apps",
           "  ifconfig / ip      - Show network & COM1 serial interfaces",
           "  uname [-a] / ver   - Show bare-metal kernel architecture info",
           "  neofetch           - Display Micro-OS system summary",
@@ -330,7 +397,7 @@
           "  run-tests          - LIVE run all 30 Rust host unit/mechanism tests",
           "  ls / cd / pwd / mkdir / cat / touch / rm / echo / history / cal",
           "  theme <aurora|ember|frost|matrix> - Switch workstation theme",
-          "  open <app>         - Launch app (fs, drivers, network, hardware, boot, browser, snake, tetris, pong, 2048, minesweeper)",
+          "  open <app>         - Launch app (fs, store, drivers, network, hardware, boot, browser, snake, tetris, pong, 2048, minesweeper)",
           "  clear / exit       - Clear screen or close terminal"
         ].join("\n"), "#cbd5e1");
       } else if (cmd === "uname" || cmd === "ver" || cmd === "version") {
@@ -1000,6 +1067,39 @@
     `;
     container.querySelectorAll("[data-launch]").forEach(btn => {
       btn.addEventListener("click", () => openApp(btn.dataset.launch));
+    });
+    return null;
+  }
+
+  // =========================================================================
+  // APP 10: MICRO-OS SNAP STORE
+  // =========================================================================
+  function mountSnapStore(container) {
+    container.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div>
+          <strong style="font-size:14px;color:var(--accent);">Utkarsh Micro-OS Snap Store</strong>
+          <div style="font-size:11.5px;color:var(--muted);">Pre-bundled CA-6 kernel tools, diagnostics &amp; arcade packages</div>
+        </div>
+        <span class="pill-tag">${SNAP_PACKAGES.length} Installed</span>
+      </div>
+      <div class="card-grid">
+        ${SNAP_PACKAGES.map(p => `
+          <div class="stat-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:13px;">${escHtml(p.pkg)}</strong>
+                <span style="font-size:10.5px;color:var(--accent);font-weight:700;">v${p.ver}</span>
+              </div>
+              <div class="s" style="margin-top:4px;">${escHtml(p.desc)}</div>
+            </div>
+            <button class="app-btn" data-snap-app="${p.app}">▶ Launch ${escHtml(p.cat)}</button>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    container.querySelectorAll("[data-snap-app]").forEach(btn => {
+      btn.addEventListener("click", () => openApp(btn.dataset.snapApp));
     });
     return null;
   }

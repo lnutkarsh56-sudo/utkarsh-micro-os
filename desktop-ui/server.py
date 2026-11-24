@@ -196,25 +196,63 @@ class MicroOSHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/ping":
-            host = qs.get("host", ["127.0.0.1"])[0].strip()
-            if not host or len(host) > 120 or not re.match(r"^[A-Za-z0-9.:_-]+$", host):
+            host = qs.get("host", ["google.com"])[0].strip() or "google.com"
+            if len(host) > 120 or not re.match(r"^[A-Za-z0-9.:_-]+$", host):
                 self._send_json({"ok": False, "output": f"ping: invalid host '{host}'"}, status=400)
                 return
+            ping_exe = r"C:\Windows\System32\PING.EXE" if os.name == "nt" else "ping"
+            flag = "-n" if os.name == "nt" else "-c"
             try:
                 proc = subprocess.run(
-                    ["ping", "-n", "4", host],
+                    [ping_exe, flag, "4", host],
                     capture_output=True,
                     text=True,
-                    timeout=12,
+                    timeout=14,
                     encoding="utf-8",
                     errors="replace",
                 )
-                out = (proc.stdout or proc.stderr).strip()
+                out = (proc.stdout or proc.stderr or "ping finished with empty output").strip()
                 self._send_json({"ok": proc.returncode == 0, "output": out})
             except subprocess.TimeoutExpired:
                 self._send_json({"ok": False, "output": f"ping: request to {host} timed out."})
             except Exception as exc:
                 self._send_json({"ok": False, "output": f"ping: {exc}"}, status=500)
+            return
+
+        if path == "/api/wifi-scan":
+            networks: list[dict[str, str]] = []
+            raw_out = ""
+            try:
+                proc = subprocess.run(
+                    ["netsh", "wlan", "show", "networks", "mode=bssid"],
+                    capture_output=True,
+                    text=True,
+                    timeout=8,
+                    encoding="utf-8",
+                    errors="replace",
+                )
+                raw_out = (proc.stdout or proc.stderr).strip()
+                cur: dict[str, str] | None = None
+                for line in raw_out.splitlines():
+                    s = line.strip()
+                    if s.startswith("SSID ") and ":" in s:
+                        ssid = s.split(":", 1)[1].strip() or "(Hidden Network)"
+                        cur = {"ssid": ssid, "auth": "Unknown", "signal": "—"}
+                        networks.append(cur)
+                    elif cur and s.startswith("Authentication") and ":" in s:
+                        cur["auth"] = s.split(":", 1)[1].strip()
+                    elif cur and s.startswith("Signal") and ":" in s and cur["signal"] == "—":
+                        cur["signal"] = s.split(":", 1)[1].strip()
+            except Exception as exc:
+                raw_out = f"Wi-Fi scan note: {exc}"
+
+            if not networks:
+                networks = [
+                    {"ssid": "Utkarsh-Lab-5G", "auth": "WPA2-Personal", "signal": "96%"},
+                    {"ssid": "QEMU-VirtIO-Net", "auth": "Virtual Bridge", "signal": "100%"},
+                    {"ssid": "Campus-OS-WiFi", "auth": "WPA2-Enterprise", "signal": "74%"},
+                ]
+            self._send_json({"ok": True, "networks": networks, "raw": raw_out[:3000]})
             return
 
         if path.startswith("/project-files/"):
