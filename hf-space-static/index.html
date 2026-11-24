@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utkarsh Micro-OS — Round Robin &amp; Dynamic Quantum Simulator</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #f87171;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #0c1930, #172554);
+      border: 1px solid #1d4ed8;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin: 0 0 12px;
+    }
+    .disclaimer {
+      background: rgba(245, 158, 11, 0.14);
+      border-left: 4px solid var(--amber);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 920px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    select, input[type="text"], input[type="number"] {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+    }
+    input[type="number"] { width: 78px; }
+    input[type="text"] { width: 135px; }
+    button {
+      background: var(--accent-2);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    button.secondary {
+      background: #334155;
+      color: #e2e8f0;
+    }
+    button.danger {
+      background: #991b1b;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .slider-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi .val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .kpi .sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+    .rq-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-top: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #1e3a8a;
+      color: #bfdbfe;
+    }
+    .badge.tight { background: #7c2d12; color: #fed7aa; }
+    .badge.expand { background: #064e3b; color: #a7f3d0; }
+    .badge.fit { background: #4c1d95; color: #ddd6fe; }
+    .badge.static { background: #334155; color: #cbd5e1; }
+    .scroll-table {
+      max-height: 310px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .error-msg {
+      color: #fecaca;
+      background: #7f1d1d;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      display: none;
+      margin-bottom: 10px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚙️ Utkarsh Micro-OS — Round Robin &amp; Dynamic Quantum Visualizer</h1>
+      <p class="subtitle">Operating Systems CA-6 Companion | Scheduler Engineering Specialization (Static Round Robin vs Load- &amp; Behavior-Adaptive Dynamic Time Quantum)</p>
+      <div class="disclaimer">
+        <strong>SIMULATOR DISCLAIMER:</strong> This interactive web app is an <strong>educational browser-based scheduler simulator</strong> mirroring the exact Round Robin and Dynamic Time Quantum equations implemented in Utkarsh Micro-OS (<code>src/scheduler/dynamic_quantum.rs</code> &amp; <code>src/scheduler/engine.rs</code>). <strong>It is NOT the actual bare-metal x86_64 Rust kernel</strong>, which boots via Limine inside QEMU.
+      </div>
+    </header>
+
+    <div id="errorBox" class="error-msg"></div>
+
+    <div class="grid-2">
+      <!-- Task Workload Editor -->
+      <div class="card">
+        <h2>
+          <span>1. Task Workload Definition</span>
+          <span style="display:flex; gap:8px;">
+            <select id="presetSelect">
+              <option value="tc2">CA-6 TC2 Mixed Workload (4 Tasks)</option>
+              <option value="cpu2">Low-Load CPU-Bound (2 Tasks — Expansion)</option>
+              <option value="stress6">High-Load Contention (6 Tasks — Tightening)</option>
+              <option value="stagger">Staggered Arrivals (Mixed)</option>
+            </select>
+            <button class="secondary" id="addTaskBtn">+ Add Task</button>
+          </span>
+        </h2>
+        <div class="scroll-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Task Name</th>
+                <th>Arrival</th>
+                <th>CPU Burst</th>
+                <th>Yield Every N<br><span style="font-weight:400;font-size:0.75rem;">(0 = CPU-bound)</span></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quantum Controls -->
+      <div class="card">
+        <h2>
+          <span>2. Quantum Policy Parameters</span>
+          <button id="runBtn">▶ Run Simulation</button>
+        </h2>
+        <div class="slider-grid">
+          <div class="slider-item">
+            <label><span>Static RR Quantum (Q)</span><strong id="valStaticQ">4</strong></label>
+            <input type="range" id="staticQ" min="1" max="12" value="4" />
+          </div>
+          <div class="slider-item">
+            <label><span>Dynamic Min Quantum</span><strong id="valMinQ">2</strong></label>
+            <input type="range" id="minQ" min="1" max="6" value="2" />
+          </div>
+          <div class="slider-item">
+            <label><span>Dynamic Base Quantum</span><strong id="valBaseQ">4</strong></label>
+            <input type="range" id="baseQ" min="2" max="10" value="4" />
+          </div>
+          <div class="slider-item">
+            <label><span>Dynamic Max Quantum</span><strong id="valMaxQ">10</strong></label>
+            <input type="range" id="maxQ" min="4" max="16" value="10" />
+          </div>
+          <div class="slider-item">
+            <label><span>Low-Load Expand ≤</span><strong id="valLowT">2</strong></label>
+            <input type="range" id="lowT" min="1" max="4" value="2" />
+          </div>
+          <div class="slider-item">
+            <label><span>High-Load Tighten ≥</span><strong id="valHighT">4</strong></label>
+            <input type="range" id="highT" min="2" max="8" value="4" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Summary -->
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <!-- Interactive Ready Queue Step Inspector -->
+    <div class="card">
+      <h2>
+        <span>3. Live Ready Queue &amp; Dynamic Quantum Step Inspector</span>
+        <span style="display:flex; gap:8px; align-items:center;">
+          <button class="secondary" id="prevStepBtn">◀ Prev</button>
+          <button id="playBtn">▶ Play</button>
+          <button class="secondary" id="nextStepBtn">Next ▶</button>
+        </span>
+      </h2>
+      <div class="controls-row" style="margin-bottom:6px;">
+        <input type="range" id="stepSlider" min="0" max="0" value="0" style="flex:1; accent-color: var(--accent);" />
+        <span id="stepCounter" style="font-size:0.85rem; color:var(--muted); min-width:110px; text-align:right;">Step 0 / 0</span>
+      </div>
+      <div id="stepDetail" style="font-size:0.88rem; color:#cbd5e1; margin-bottom:6px;"></div>
+      <div style="font-size:0.8rem; color:var(--muted);">FIFO Ready Queue (Head → Tail):</div>
+      <div class="rq-box" id="readyQueueVisual"></div>
+    </div>
+
+    <!-- Scheduling Timelines (SVG Gantt + Dynamic Q(t) Curve) -->
+    <div class="card">
+      <h2><span>4. Scheduling Timelines (Static RR vs Dynamic Quantum RR) &amp; Live Q(t) Curve</span></h2>
+      <div class="legend" id="taskLegend"></div>
+      <div class="svg-wrap" id="staticGanttWrap"></div>
+      <div class="svg-wrap" id="dynamicGanttWrap"></div>
+      <div class="svg-wrap" id="quantumCurveWrap"></div>
+    </div>
+
+    <!-- Comparison & Per-Task Tables -->
+    <div class="grid-2">
+      <div class="card">
+        <h2><span>5. Aggregate Policy Comparison</span></h2>
+        <div class="scroll-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Policy</th>
+                <th>Ticks</th>
+                <th>Switches</th>
+                <th>Q-Adj</th>
+                <th>Avg Wait</th>
+                <th>Avg Resp</th>
+                <th>Avg TAT</th>
+                <th>Fairness</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>6. Per-Task Metrics (Dynamic RR)</span></h2>
+        <div class="scroll-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>CPU</th>
+                <th>Wait</th>
+                <th>Resp</th>
+                <th>TAT</th>
+                <th>Sw-In</th>
+                <th>Preempt</th>
+                <th>Yield</th>
+                <th>Final Q</th>
+              </tr>
+            </thead>
+            <tbody id="perTaskBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Scheduler Trace Log -->
+    <div class="card">
+      <h2><span>7. Step-by-Step Dynamic RR Scheduler Trace</span></h2>
+      <div class="scroll-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Tick</th>
+              <th>Event</th>
+              <th>Task</th>
+              <th>Assigned Q</th>
+              <th>Quantum Decision Reason</th>
+              <th>FIFO Ready Queue</th>
+            </tr>
+          </thead>
+          <tbody id="traceBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLORS = ["#2563eb", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#06b6d4", "#ef4444", "#14b8a6"];
+
+    const PRESETS = {
+      tc2: [
+        { name: "cpu_heavy_1", arrival: 0, burst: 20, yieldEvery: 0 },
+        { name: "ui_interact", arrival: 0, burst: 6,  yieldEvery: 1 },
+        { name: "cpu_heavy_2", arrival: 0, burst: 20, yieldEvery: 0 },
+        { name: "io_balanced", arrival: 0, burst: 12, yieldEvery: 3 }
+      ],
+      cpu2: [
+        { name: "worker_alpha", arrival: 0, burst: 24, yieldEvery: 0 },
+        { name: "worker_beta",  arrival: 0, burst: 24, yieldEvery: 0 }
+      ],
+      stress6: [
+        { name: "sync_t1", arrival: 0, burst: 10, yieldEvery: 0 },
+        { name: "sync_t2", arrival: 0, burst: 10, yieldEvery: 0 },
+        { name: "sync_t3", arrival: 0, burst: 10, yieldEvery: 0 },
+        { name: "sync_t4", arrival: 0, burst: 10, yieldEvery: 0 },
+        { name: "sync_t5", arrival: 0, burst: 10, yieldEvery: 0 },
+        { name: "sync_t6", arrival: 0, burst: 10, yieldEvery: 0 }
+      ],
+      stagger: [
+        { name: "batch_job",    arrival: 0, burst: 18, yieldEvery: 0 },
+        { name: "sensor_poll",  arrival: 2, burst: 5,  yieldEvery: 1 },
+        { name: "logger",       arrival: 4, burst: 9,  yieldEvery: 3 },
+        { name: "compute_node", arrival: 6, burst: 16, yieldEvery: 0 }
+      ]
+    };
+
+    let currentTasks = JSON.parse(JSON.stringify(PRESETS.tc2));
+    let lastDynamicRes = null;
+    let playTimer = null;
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    // Exact JS mirror of src/scheduler/dynamic_quantum.rs::compute_dynamic_quantum
+    function computeDynamicQuantum(cfg, readyLenAfterDequeue, task) {
+      const runnable = readyLenAfterDequeue + 1;
+      const ewma = task.ewmaBurstX10;
+      const streak = task.preemptStreak;
+
+      if (task.voluntaryYields > 0 && ewma <= cfg.baseQ * 6) {
+        const burstCeil = Math.floor((ewma + 9) / 10);
+        const fitted = clamp(burstCeil + 1, cfg.minQ, cfg.baseQ);
+        return { q: fitted, reason: "INTERACTIVE_BURST_FIT" };
+      }
+      if (runnable >= cfg.highT) {
+        const overload = runnable - cfg.highT + 1;
+        const tightened = clamp(cfg.baseQ - overload, cfg.minQ, cfg.baseQ);
+        return { q: tightened, reason: "HIGH_LOAD_TIGHTEN" };
+      }
+      if (runnable <= cfg.lowT && streak >= 1) {
+        const boost = streak * 2;
+        const expanded = clamp(cfg.baseQ + boost, cfg.baseQ, cfg.maxQ);
+        return { q: expanded, reason: "LOW_LOAD_CPU_EXPAND" };
+      }
+      return { q: clamp(cfg.baseQ, cfg.minQ, cfg.maxQ), reason: "BALANCED_BASE" };
+    }
+
+    function simulate(specs, mode, staticQ, cfg) {
+      const initQ = mode === "static" ? staticQ : cfg.baseQ;
+      const tasks = specs.map((s, idx) => ({
+        tid: idx + 1,
+        name: s.name.trim() || `task_${idx + 1}`,
+        arrival: Math.max(0, parseInt(s.arrival, 10) || 0),
+        totalBurst: Math.max(1, parseInt(s.burst, 10) || 1),
+        yieldEvery: Math.max(0, parseInt(s.yieldEvery, 10) || 0),
+        remaining: Math.max(1, parseInt(s.burst, 10) || 1),
+        state: "NEW",
+        firstRun: null,
+        completion: null,
+        cpuTicks: 0,
+        waitTicks: 0,
+        switchesIn: 0,
+        preemptions: 0,
+        voluntaryYields: 0,
+        ewmaBurstX10: initQ * 10,
+        preemptStreak: 0,
+        burstSinceYield: 0,
+        currentQuantum: initQ,
+        sliceUsed: 0
+      }));
+
+      function recordBurst(t, used, preempted) {
+        const c = Math.max(1, used);
+        const sampleX10 = c * 10;
+        if (t.preemptions + t.voluntaryYields === 0) {
+          t.ewmaBurstX10 = sampleX10;
+        } else {
+          t.ewmaBurstX10 = Math.floor((t.ewmaBurstX10 + sampleX10) / 2);
+        }
+        if (preempted) {
+          t.preemptions += 1;
+          t.preemptStreak += 1;
+        } else {
+          t.voluntaryYields += 1;
+          t.preemptStreak = 0;
+        }
+      }
+
+      const readyQ = [];
+      let current = null;
+      let tick = 0;
+      let contextSwitches = 0;
+      let quantumAdjustments = 0;
+      const timeline = [];
+      const trace = [];
+      const loadSeries = [];
+      let segStart = 0, segQ = initQ, segReason = "";
+
+      function admit(now) {
+        for (const t of tasks) {
+          if (t.state === "NEW" && t.arrival <= now) {
+            t.state = "READY";
+            readyQ.push(t);
+          }
+        }
+      }
+
+      function snapshotQ() {
+        return readyQ.map(r => ({ tid: r.tid, name: r.name }));
+      }
+
+      function dispatch(now) {
+        if (readyQ.length === 0) return null;
+        const nxt = readyQ.shift();
+        const dec = mode === "static"
+          ? { q: staticQ, reason: "STATIC_BASELINE" }
+          : computeDynamicQuantum(cfg, readyQ.length, nxt);
+        if (nxt.currentQuantum !== dec.q) quantumAdjustments += 1;
+        nxt.currentQuantum = dec.q;
+        nxt.sliceUsed = 0;
+        nxt.state = "RUNNING";
+        if (nxt.firstRun === null) nxt.firstRun = now;
+        nxt.switchesIn += 1;
+        contextSwitches += 1;
+        segStart = now; segQ = dec.q; segReason = dec.reason;
+        trace.push({
+          tick: now, event: "DISPATCH", tid: nxt.tid, task: `T${nxt.tid} (${nxt.name})`,
+          quantum: dec.q, reason: dec.reason, readyQueue: snapshotQ(), running: { tid: nxt.tid, name: nxt.name }
+        });
+        return nxt;
+      }
+
+      admit(0);
+      current = dispatch(0);
+
+      const safety = tasks.reduce((a, t) => a + t.totalBurst, 0) + Math.max(...tasks.map(t => t.arrival)) + 500;
+      while (tasks.some(t => t.state !== "TERMINATED") && tick < safety) {
+        loadSeries.push({ tick, load: readyQ.length + (current ? 1 : 0) });
+
+        if (!current) {
+          tick += 1;
+          admit(tick);
+          current = dispatch(tick);
+          continue;
+        }
+
+        tick += 1;
+        current.cpuTicks += 1;
+        current.remaining -= 1;
+        current.sliceUsed += 1;
+        current.burstSinceYield += 1;
+        for (const r of readyQ) r.waitTicks += 1;
+        admit(tick);
+
+        if (current.remaining === 0) {
+          timeline.push({ tid: current.tid, task: `T${current.tid} (${current.name})`, start: segStart, end: tick, quantum: segQ, reason: segReason });
+          recordBurst(current, current.sliceUsed, false);
+          current.state = "TERMINATED";
+          current.completion = tick;
+          trace.push({
+            tick, event: "TERMINATE", tid: current.tid, task: `T${current.tid} (${current.name})`,
+            quantum: current.currentQuantum, reason: "COMPLETED", readyQueue: snapshotQ(), running: null
+          });
+          current = dispatch(tick);
+        } else if (current.yieldEvery > 0 && current.burstSinceYield >= current.yieldEvery) {
+          timeline.push({ tid: current.tid, task: `T${current.tid} (${current.name})`, start: segStart, end: tick, quantum: segQ, reason: segReason });
+          current.burstSinceYield = 0;
+          recordBurst(current, current.sliceUsed, false);
+          current.state = "READY";
+          readyQ.push(current);
+          trace.push({
+            tick, event: "YIELD", tid: current.tid, task: `T${current.tid} (${current.name})`,
+            quantum: current.currentQuantum, reason: "VOLUNTARY_YIELD", readyQueue: snapshotQ(), running: null
+          });
+          current = dispatch(tick);
+        } else if (current.sliceUsed >= current.currentQuantum) {
+          timeline.push({ tid: current.tid, task: `T${current.tid} (${current.name})`, start: segStart, end: tick, quantum: segQ, reason: segReason });
+          recordBurst(current, current.sliceUsed, true);
+          current.state = "READY";
+          readyQ.push(current);
+          trace.push({
+            tick, event: "PREEMPT", tid: current.tid, task: `T${current.tid} (${current.name})`,
+            quantum: current.currentQuantum, reason: "QUANTUM_EXPIRED", readyQueue: snapshotQ(), running: null
+          });
+          current = dispatch(tick);
+        }
+      }
+
+      let sumWait = 0, sumResp = 0, sumTat = 0, sumCpu = 0, sumCpuSq = 0;
+      const perTask = tasks.map(t => {
+        const resp = t.firstRun !== null ? t.firstRun - t.arrival : 0;
+        const tat = t.completion !== null ? t.completion - t.arrival : 0;
+        sumWait += t.waitTicks; sumResp += resp; sumTat += tat;
+        sumCpu += t.cpuTicks; sumCpuSq += t.cpuTicks * t.cpuTicks;
+        return {
+          tid: t.tid, label: `T${t.tid} (${t.name})`, cpu: t.cpuTicks, wait: t.waitTicks,
+          resp, tat, switchesIn: t.switchesIn, preempts: t.preemptions, yields: t.voluntaryYields, finalQ: t.currentQuantum
+        };
+      });
+      const n = tasks.length;
+      const fairness = sumCpuSq > 0 ? (sumCpu * sumCpu) / (n * sumCpuSq) : 1.0;
+
+      return {
+        mode, totalTicks: tick, contextSwitches, quantumAdjustments,
+        avgWait: +(sumWait / n).toFixed(2),
+        avgResp: +(sumResp / n).toFixed(2),
+        avgTat: +(sumTat / n).toFixed(2),
+        fairness: +fairness.toFixed(4),
+        timeline, trace, perTask, loadSeries
+      };
+    }
+
+    function renderTaskEditor() {
+      const tbody = document.getElementById("taskTableBody");
+      tbody.innerHTML = "";
+      currentTasks.forEach((t, i) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="text" value="${t.name}" data-i="${i}" data-k="name" /></td>
+          <td><input type="number" min="0" max="100" value="${t.arrival}" data-i="${i}" data-k="arrival" /></td>
+          <td><input type="number" min="1" max="100" value="${t.burst}" data-i="${i}" data-k="burst" /></td>
+          <td><input type="number" min="0" max="50" value="${t.yieldEvery}" data-i="${i}" data-k="yieldEvery" /></td>
+          <td><button class="danger" data-del="${i}">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      tbody.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("change", e => {
+          const i = +e.target.dataset.i;
+          const k = e.target.dataset.k;
+          currentTasks[i][k] = k === "name" ? e.target.value : Math.max(k === "burst" ? 1 : 0, parseInt(e.target.value, 10) || 0);
+        });
+      });
+      tbody.querySelectorAll("button[data-del]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          if (currentTasks.length <= 1) return;
+          currentTasks.splice(+e.target.dataset.del, 1);
+          renderTaskEditor();
+          runAll();
+        });
+      });
+    }
+
+    function renderGanttSVG(containerId, res, title) {
+      const wrap = document.getElementById(containerId);
+      const tasks = res.perTask;
+      const maxT = Math.max(1, res.totalTicks);
+      const leftPad = 145, rightPad = 24, topPad = 32, rowH = 30;
+      const plotW = Math.max(660, maxT * 11);
+      const W = leftPad + plotW + rightPad;
+      const H = topPad + tasks.length * rowH + 34;
+
+      let svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<text x="12" y="20" fill="#e2e8f0" font-size="13" font-weight="700">${title}</text>`;
+
+      // Vertical grid lines
+      const step = maxT <= 30 ? 2 : maxT <= 80 ? 5 : 10;
+      for (let t = 0; t <= maxT; t += step) {
+        const x = leftPad + (t / maxT) * plotW;
+        svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${H - 24}" stroke="#1e293b" stroke-width="1"/>`;
+        svg += `<text x="${x}" y="${H - 8}" fill="#94a3b8" font-size="10" text-anchor="middle">${t}</text>`;
+      }
+
+      tasks.forEach((tk, idx) => {
+        const y = topPad + idx * rowH;
+        svg += `<text x="${leftPad - 10}" y="${y + 18}" fill="#cbd5e1" font-size="11.5" text-anchor="end">${tk.label}</text>`;
+        svg += `<line x1="${leftPad}" y1="${y + rowH}" x2="${leftPad + plotW}" y2="${y + rowH}" stroke="#1e293b" stroke-width="1"/>`;
+      });
+
+      for (const seg of res.timeline) {
+        const row = seg.tid - 1;
+        const x = leftPad + (seg.start / maxT) * plotW;
+        const w = Math.max(2, ((seg.end - seg.start) / maxT) * plotW - 1);
+        const y = topPad + row * rowH + 4;
+        const color = COLORS[(seg.tid - 1) % COLORS.length];
+        svg += `<g><title>${seg.task} | ticks ${seg.start}..${seg.end} | Q=${seg.quantum} (${seg.reason})</title>`;
+        svg += `<rect x="${x}" y="${y}" width="${w}" height="${rowH - 8}" rx="4" fill="${color}" />`;
+        if (w >= 26) {
+          svg += `<text x="${x + w / 2}" y="${y + 14}" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">Q=${seg.quantum}</text>`;
+        }
+        svg += `</g>`;
+      }
+
+      svg += `</svg>`;
+      wrap.innerHTML = svg;
+    }
+
+    function renderQuantumCurveSVG(dynRes, staticQ) {
+      const wrap = document.getElementById("quantumCurveWrap");
+      const maxT = Math.max(1, dynRes.totalTicks);
+      const maxY = Math.max(12, ...dynRes.timeline.map(s => s.quantum), ...dynRes.loadSeries.map(l => l.load)) + 1;
+      const leftPad = 56, rightPad = 24, topPad = 30, botPad = 32;
+      const plotW = Math.max(750, maxT * 11), plotH = 155;
+      const W = leftPad + plotW + rightPad, H = topPad + plotH + botPad;
+      const xOf = t => leftPad + (t / maxT) * plotW;
+      const yOf = v => topPad + plotH - (v / maxY) * plotH;
+
+      let svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<text x="12" y="19" fill="#e2e8f0" font-size="13" font-weight="700">Live Dynamic Quantum Q(t) vs Runnable Task Load (Static Q=${staticQ} dashed)</text>`;
+
+      for (let v = 0; v <= maxY; v += 2) {
+        const y = yOf(v);
+        svg += `<line x1="${leftPad}" y1="${y}" x2="${leftPad + plotW}" y2="${y}" stroke="#1e293b" stroke-width="1"/>`;
+        svg += `<text x="${leftPad - 8}" y="${y + 4}" fill="#94a3b8" font-size="10" text-anchor="end">${v}</text>`;
+      }
+
+      // Static baseline
+      const yStat = yOf(staticQ);
+      svg += `<line x1="${leftPad}" y1="${yStat}" x2="${leftPad + plotW}" y2="${yStat}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+
+      // Runnable load step path
+      if (dynRes.loadSeries.length > 0) {
+        let dLoad = `M ${xOf(dynRes.loadSeries[0].tick)} ${yOf(dynRes.loadSeries[0].load)}`;
+        for (let i = 1; i < dynRes.loadSeries.length; i++) {
+          const prev = dynRes.loadSeries[i - 1], cur = dynRes.loadSeries[i];
+          dLoad += ` L ${xOf(cur.tick)} ${yOf(prev.load)} L ${xOf(cur.tick)} ${yOf(cur.load)}`;
+        }
+        svg += `<path d="${dLoad}" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3"/>`;
+      }
+
+      // Dynamic Q(t) step path
+      if (dynRes.timeline.length > 0) {
+        let dQ = `M ${xOf(dynRes.timeline[0].start)} ${yOf(dynRes.timeline[0].quantum)}`;
+        for (let i = 0; i < dynRes.timeline.length; i++) {
+          const s = dynRes.timeline[i];
+          dQ += ` L ${xOf(s.start)} ${yOf(s.quantum)} L ${xOf(s.end)} ${yOf(s.quantum)}`;
+        }
+        svg += `<path d="${dQ}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>`;
+        for (const s of dynRes.timeline) {
+          svg += `<circle cx="${xOf(s.start)}" cy="${yOf(s.quantum)}" r="3.2" fill="#38bdf8"><title>tick=${s.start}, Q=${s.quantum} (${s.reason})</title></circle>`;
+        }
+      }
+
+      const step = maxT <= 30 ? 2 : maxT <= 80 ? 5 : 10;
+      for (let t = 0; t <= maxT; t += step) {
+        svg += `<text x="${xOf(t)}" y="${H - 10}" fill="#94a3b8" font-size="10" text-anchor="middle">${t}</text>`;
+      }
+      svg += `</svg>`;
+      wrap.innerHTML = svg;
+    }
+
+    function reasonBadge(reason) {
+      let cls = "badge";
+      if (reason === "HIGH_LOAD_TIGHTEN") cls += " tight";
+      else if (reason === "LOW_LOAD_CPU_EXPAND") cls += " expand";
+      else if (reason === "INTERACTIVE_BURST_FIT") cls += " fit";
+      else if (reason === "STATIC_BASELINE") cls += " static";
+      return `<span class="${cls}">${reason}</span>`;
+    }
+
+    function renderStep(idx) {
+      if (!lastDynamicRes || lastDynamicRes.trace.length === 0) return;
+      const tr = lastDynamicRes.trace;
+      idx = clamp(idx, 0, tr.length - 1);
+      const slider = document.getElementById("stepSlider");
+      slider.value = idx;
+      document.getElementById("stepCounter").textContent = `Step ${idx + 1} / ${tr.length}`;
+      const ev = tr[idx];
+      document.getElementById("stepDetail").innerHTML =
+        `<strong>Tick ${ev.tick}</strong> &nbsp;|&nbsp; Event: <strong>${ev.event}</strong> &nbsp;|&nbsp; Task: <strong>${ev.task}</strong> &nbsp;|&nbsp; Quantum: <strong>${ev.quantum}</strong> &nbsp;|&nbsp; ${reasonBadge(ev.reason)}`;
+
+      const rqBox = document.getElementById("readyQueueVisual");
+      if (ev.readyQueue.length === 0) {
+        rqBox.innerHTML = `<span style="color:var(--muted);font-size:0.85rem;">(Ready Queue is empty)</span>`;
+      } else {
+        rqBox.innerHTML = ev.readyQueue.map((r, i) => {
+          const color = COLORS[(r.tid - 1) % COLORS.length];
+          const arrow = i < ev.readyQueue.length - 1 ? `<span style="color:var(--muted);">→</span>` : "";
+          return `<span class="pill" style="background:${color};">T${r.tid}: ${r.name}</span>${arrow}`;
+        }).join("");
+      }
+    }
+
+    function runAll() {
+      stopPlay();
+      const errBox = document.getElementById("errorBox");
+      errBox.style.display = "none";
+
+      const staticQ = +document.getElementById("staticQ").value;
+      const cfg = {
+        minQ: +document.getElementById("minQ").value,
+        baseQ: +document.getElementById("baseQ").value,
+        maxQ: +document.getElementById("maxQ").value,
+        lowT: +document.getElementById("lowT").value,
+        highT: +document.getElementById("highT").value
+      };
+
+      if (cfg.minQ > cfg.baseQ || cfg.baseQ > cfg.maxQ || cfg.lowT >= cfg.highT) {
+        errBox.textContent = "Invalid parameters: require Min Q <= Base Q <= Max Q and Low-Load Threshold < High-Load Threshold.";
+        errBox.style.display = "block";
+        return;
+      }
+
+      const statRes = simulate(currentTasks, "static", staticQ, cfg);
+      const dynRes = simulate(currentTasks, "dynamic", staticQ, cfg);
+      lastDynamicRes = dynRes;
+
+      // KPIs
+      const respDelta = (dynRes.avgResp - statRes.avgResp).toFixed(2);
+      const swDelta = dynRes.contextSwitches - statRes.contextSwitches;
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi"><div class="label">Dynamic Avg Response</div><div class="val" style="color:var(--green);">${dynRes.avgResp} ticks</div><div class="sub">Static: ${statRes.avgResp} (${respDelta <= 0 ? respDelta : "+" + respDelta})</div></div>
+        <div class="kpi"><div class="label">Dynamic Avg Waiting</div><div class="val">${dynRes.avgWait} ticks</div><div class="sub">Static: ${statRes.avgWait} ticks</div></div>
+        <div class="kpi"><div class="label">Dynamic Avg Turnaround</div><div class="val">${dynRes.avgTat} ticks</div><div class="sub">Static: ${statRes.avgTat} ticks</div></div>
+        <div class="kpi"><div class="label">Context Switches</div><div class="val" style="color:var(--accent);">${dynRes.contextSwitches}</div><div class="sub">Static: ${statRes.contextSwitches} (${swDelta >= 0 ? "+" + swDelta : swDelta})</div></div>
+        <div class="kpi"><div class="label">Quantum Adjustments</div><div class="val" style="color:var(--purple);">${dynRes.quantumAdjustments}</div><div class="sub">Bounds: [${cfg.minQ}..${cfg.maxQ}]</div></div>
+        <div class="kpi"><div class="label">Jain's Fairness</div><div class="val">${dynRes.fairness}</div><div class="sub">Static: ${statRes.fairness}</div></div>
+      `;
+
+      // Legend
+      document.getElementById("taskLegend").innerHTML = dynRes.perTask.map(t =>
+        `<span><span class="legend-dot" style="background:${COLORS[(t.tid - 1) % COLORS.length]};"></span>${t.label}</span>`
+      ).join("") + `<span><span class="legend-dot" style="background:#38bdf8;"></span>Dynamic Q(t)</span><span><span class="legend-dot" style="background:#f59e0b;"></span>Runnable Load</span>`;
+
+      renderGanttSVG("staticGanttWrap", statRes, `Static Round Robin (Q=${staticQ}) — Switches=${statRes.contextSwitches}, Avg Resp=${statRes.avgResp}, Avg TAT=${statRes.avgTat}`);
+      renderGanttSVG("dynamicGanttWrap", dynRes, `Dynamic Quantum RR (${cfg.minQ}..${cfg.maxQ}) — Switches=${dynRes.contextSwitches}, Q-Adj=${dynRes.quantumAdjustments}, Avg Resp=${dynRes.avgResp}, Avg TAT=${dynRes.avgTat}`);
+      renderQuantumCurveSVG(dynRes, staticQ);
+
+      // Comparison Table
+      document.getElementById("compareBody").innerHTML = [
+        { name: `Static RR (Q=${staticQ})`, r: statRes },
+        { name: `Dynamic RR (${cfg.minQ}..${cfg.maxQ})`, r: dynRes }
+      ].map(({ name, r }) => `
+        <tr>
+          <td><strong>${name}</strong></td>
+          <td>${r.totalTicks}</td>
+          <td>${r.contextSwitches}</td>
+          <td>${r.quantumAdjustments}</td>
+          <td>${r.avgWait}</td>
+          <td>${r.avgResp}</td>
+          <td>${r.avgTat}</td>
+          <td>${r.fairness}</td>
+        </tr>
+      `).join("");
+
+      // Per-task table
+      document.getElementById("perTaskBody").innerHTML = dynRes.perTask.map(t => `
+        <tr>
+          <td><span class="legend-dot" style="background:${COLORS[(t.tid - 1) % COLORS.length]};"></span>${t.label}</td>
+          <td>${t.cpu}</td><td>${t.wait}</td><td>${t.resp}</td><td>${t.tat}</td>
+          <td>${t.switchesIn}</td><td>${t.preempts}</td><td>${t.yields}</td><td><strong>${t.finalQ}</strong></td>
+        </tr>
+      `).join("");
+
+      // Full trace table
+      document.getElementById("traceBody").innerHTML = dynRes.trace.map(ev => `
+        <tr>
+          <td>${ev.tick}</td>
+          <td><strong>${ev.event}</strong></td>
+          <td>${ev.task}</td>
+          <td>${ev.quantum}</td>
+          <td>${reasonBadge(ev.reason)}</td>
+          <td>${ev.readyQueue.map(r => "T" + r.tid).join(" → ") || "(empty)"}</td>
+        </tr>
+      `).join("");
+
+      const slider = document.getElementById("stepSlider");
+      slider.max = Math.max(0, dynRes.trace.length - 1);
+      renderStep(0);
+    }
+
+    function stopPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        document.getElementById("playBtn").textContent = "▶ Play";
+      }
+    }
+
+    // Wire sliders
+    [
+      ["staticQ", "valStaticQ"], ["minQ", "valMinQ"], ["baseQ", "valBaseQ"],
+      ["maxQ", "valMaxQ"], ["lowT", "valLowT"], ["highT", "valHighT"]
+    ].forEach(([id, lbl]) => {
+      document.getElementById(id).addEventListener("input", e => {
+        document.getElementById(lbl).textContent = e.target.value;
+        runAll();
+      });
+    });
+
+    document.getElementById("presetSelect").addEventListener("change", e => {
+      currentTasks = JSON.parse(JSON.stringify(PRESETS[e.target.value]));
+      renderTaskEditor();
+      runAll();
+    });
+    document.getElementById("addTaskBtn").addEventListener("click", () => {
+      currentTasks.push({ name: `task_${currentTasks.length + 1}`, arrival: 0, burst: 10, yieldEvery: 0 });
+      renderTaskEditor();
+      runAll();
+    });
+    document.getElementById("runBtn").addEventListener("click", runAll);
+    document.getElementById("stepSlider").addEventListener("input", e => { stopPlay(); renderStep(+e.target.value); });
+    document.getElementById("prevStepBtn").addEventListener("click", () => { stopPlay(); renderStep(+document.getElementById("stepSlider").value - 1); });
+    document.getElementById("nextStepBtn").addEventListener("click", () => { stopPlay(); renderStep(+document.getElementById("stepSlider").value + 1); });
+    document.getElementById("playBtn").addEventListener("click", () => {
+      if (playTimer) { stopPlay(); return; }
+      document.getElementById("playBtn").textContent = "⏸ Pause";
+      playTimer = setInterval(() => {
+        const slider = document.getElementById("stepSlider");
+        const nxt = +slider.value + 1;
+        if (nxt > +slider.max) { stopPlay(); return; }
+        renderStep(nxt);
+      }, 650);
+    });
+
+    renderTaskEditor();
+    runAll();
+  </script>
+</body>
+</html>
