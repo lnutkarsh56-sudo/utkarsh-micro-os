@@ -29,8 +29,57 @@
     }
   };
 
-  let wifiState = { enabled: true, connected: "Utkarsh-Lab-5G", ip: "127.0.0.1 (Local Bridge)" };
+  let wifiState = {
+    enabled: true,
+    connected: "",
+    connectivity: "",
+    adapter: "",
+    linkSpeed: "",
+    ip: "Detecting...",
+    signal: "",
+    scanMode: "loading",
+    locationRequired: false,
+    networks: []
+  };
   let volumeLevel = 75;
+
+  function updateWifiPopSummary() {
+    const el = document.getElementById("wifiPopNet");
+    if (!el) return;
+    if (wifiState.connected) {
+      const extra = wifiState.ip && !wifiState.ip.includes("127.0.0.1") ? ` (${wifiState.ip})` : "";
+      el.innerHTML = `<span style="color:#10b981;">● Wi-Fi: <strong>${escHtml(wifiState.connected)}</strong>${escHtml(extra)}</span>`;
+    } else if (wifiState.scanMode === "loading") {
+      el.innerHTML = `<span style="color:var(--muted);">● Wi-Fi: Scanning...</span>`;
+    } else {
+      el.innerHTML = `<span style="color:#f59e0b;">● Wi-Fi: Disconnected</span>`;
+    }
+  }
+
+  async function refreshWifiState() {
+    try {
+      const data = await fetch("/api/wifi-scan").then(r => r.json());
+      if (data && data.ok) {
+        wifiState = {
+          enabled: Boolean(data.enabled),
+          connected: data.connected || "",
+          connectivity: data.connectivity || "",
+          adapter: data.adapter || "Wi-Fi",
+          linkSpeed: data.link_speed || "",
+          ip: data.ip || "127.0.0.1 (Local Bridge)",
+          signal: data.signal || "",
+          scanMode: data.scan_mode || "profiles_only",
+          locationRequired: Boolean(data.location_permission_required),
+          networks: Array.isArray(data.networks) ? data.networks : []
+        };
+        updateWifiPopSummary();
+      }
+      return data;
+    } catch (err) {
+      console.error("Failed to fetch /api/wifi-scan", err);
+      return null;
+    }
+  }
 
   const APPS = {
     fs:          { title: "File System — Utkarsh Micro-OS", badge: "FS",   bg: "linear-gradient(135deg,#e2e8f0,#94a3b8)", fg: "#0f172a", w: 740, h: 470, col: 1 },
@@ -40,7 +89,7 @@
     hardware:    { title: "Hardware & Dynamic Scheduler Lab", badge: "HW", bg: "linear-gradient(135deg,#ef4444,#b91c1c)", fg: "#fff",    w: 780, h: 520, col: 1 },
     boot:        { title: "Boot & Kernel Diagnostics (QEMU)", badge: "BNK",bg: "linear-gradient(135deg,#f59e0b,#d97706)", fg: "#fff",    w: 760, h: 510, col: 1 },
     browser:     { title: "Web Browser & CA-6 Docs Hub",    badge: "WEB",  bg: "linear-gradient(135deg,#f97316,#ea580c)", fg: "#fff",    w: 800, h: 520, col: 1 },
-    wifi:        { title: "Wi-Fi & System Settings",        badge: "((o))",bg: "linear-gradient(135deg,#38bdf8,#0284c7)", fg: "#fff",    w: 560, h: 430, col: 1 },
+    wifi:        { title: "Wi-Fi & System Settings",        badge: "((o))",bg: "linear-gradient(135deg,#38bdf8,#0284c7)", fg: "#fff",    w: 610, h: 550, col: 1 },
     snake:       { title: "Snake Game",                     badge: "🐍",   bg: "linear-gradient(135deg,#22c55e,#15803d)", fg: "#fff",    w: 440, h: 455, col: 1 },
     tetris:      { title: "Tetris Arcade",                  badge: "🧱",   bg: "linear-gradient(135deg,#2563eb,#1d4ed8)", fg: "#fff",    w: 440, h: 510, col: 1 },
     pong:        { title: "Pong Arcade",                    badge: "🏓",   bg: "linear-gradient(135deg,#0ea5e9,#0369a1)", fg: "#fff",    w: 530, h: 415, col: 1 },
@@ -373,16 +422,24 @@
           print(`ping: bridge error: ${err}`, "#f87171");
         }
       } else if ((cmd === "scan" && (args[0] || "").toLowerCase() === "wifi") || cmd === "wifi" || cmd === "nmcli" || cmd === "iwlist") {
-        print("Scanning nearby Wi-Fi networks via host adapter...", "#fbbf24");
+        print("Scanning real Windows Wi-Fi networks via host adapter...", "#fbbf24");
         try {
-          const resp = await fetch("/api/wifi-scan");
-          const data = await resp.json();
-          print("SSID                         SIGNAL   SECURITY", "#2dd4bf");
-          print("-------------------------------------------------------", "#475569");
+          const data = await refreshWifiState();
+          if (!data) throw new Error("Bridge returned no Wi-Fi data");
+          const modeLabel = data.scan_mode === "live"
+            ? "Live Windows WLAN Scan"
+            : "Connected Wi-Fi & Saved Windows Profiles";
+          print(`Source: ${modeLabel}`, "#94a3b8");
+          print("SSID                         SIGNAL     SECURITY / STATUS", "#2dd4bf");
+          print("---------------------------------------------------------------", "#475569");
           (data.networks || []).forEach(n => {
-            print(`${String(n.ssid).padEnd(28)} ${String(n.signal).padEnd(8)} ${n.auth}`, "#e2e8f0");
+            const tag = n.connected ? " [CONNECTED]" : "";
+            print(`${String(n.ssid + tag).padEnd(28)} ${String(n.signal || "—").padEnd(10)} ${n.auth || "Wi-Fi"}`, n.connected ? "#34d399" : "#e2e8f0");
           });
-          print(`\nActive connection: ${wifiState.enabled ? wifiState.connected : "Disabled"}`, "#34d399");
+          if (data.location_permission_required) {
+            print("\nNote: Windows 11 Location permission is off — enable Location services + desktop app access in Settings to list unsaved nearby SSIDs.", "#fbbf24");
+          }
+          print(`\nActive connection: ${wifiState.connected || "Disconnected"} | IP: ${wifiState.ip}${wifiState.linkSpeed ? " | " + wifiState.linkSpeed : ""}`, "#34d399");
         } catch (err) {
           print(`wifi scan failed: ${err}`, "#f87171");
         }
@@ -446,7 +503,7 @@
       } else if (cmd === "ifconfig" || cmd === "ip" || cmd === "ipconfig") {
         print([
           "lo0:     inet 127.0.0.1 netmask 255.0.0.0 (Local Bridge :8765 UP)",
-          `wlan0:   ${wifiState.enabled ? "UP" : "DOWN"} ssid="${wifiState.connected}" (Host Bridge Active)`,
+          `wlan0:   ${wifiState.enabled && wifiState.connected ? "UP" : "DOWN"} inet ${wifiState.ip} ssid="${wifiState.connected || "Disconnected"}"${wifiState.linkSpeed ? " (" + wifiState.linkSpeed + ")" : ""}`,
           "ttyS0:   COM1 16550A UART port 0x3F8 115200-8N1 16B-FIFO (QEMU Serial)"
         ].join("\n"), "#7dd3fc");
       } else if (cmd === "history") {
@@ -829,7 +886,7 @@
     container.innerHTML = `
       <div class="card-grid">
         <div class="stat-card"><div class="k">Local Bridge</div><div class="v" style="color:#34d399;">ONLINE</div><div class="s">http://127.0.0.1:8765</div></div>
-        <div class="stat-card"><div class="k">Wi-Fi Profile</div><div class="v" style="font-size:15px;">${wifiState.enabled ? escHtml(wifiState.connected) : "Disabled"}</div><div class="s">${escHtml(wifiState.ip)}</div></div>
+        <div class="stat-card"><div class="k">Wi-Fi Profile</div><div class="v" id="netWifiSsid" style="font-size:15px;">${wifiState.connected ? escHtml(wifiState.connected) : (wifiState.scanMode === "loading" ? "Scanning..." : "Disconnected")}</div><div class="s" id="netWifiMeta">${escHtml(wifiState.ip)}${wifiState.linkSpeed ? " • " + escHtml(wifiState.linkSpeed) : ""}</div></div>
         <div class="stat-card"><div class="k">COM1 Trace Stream</div><div class="v">115200 bps</div><div class="s">Captured from QEMU -serial stdio</div></div>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:10px;">
@@ -846,6 +903,12 @@
       box.textContent = `Pinging ${host}...\n`;
       const r = await fetch(`/api/ping?host=${encodeURIComponent(host)}`).then(x => x.json());
       box.textContent = r.output || "No response";
+    });
+    refreshWifiState().then(() => {
+      const ssidEl = container.querySelector("#netWifiSsid");
+      const metaEl = container.querySelector("#netWifiMeta");
+      if (ssidEl) ssidEl.textContent = wifiState.connected || "Disconnected";
+      if (metaEl) metaEl.textContent = `${wifiState.ip}${wifiState.linkSpeed ? " • " + wifiState.linkSpeed : ""}`;
     });
     return null;
   }
@@ -1021,16 +1084,33 @@
     container.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:14px;">
         <div class="stat-card">
-          <div class="k" style="margin-bottom:8px;">Wi-Fi Control</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span>Wireless Adapter: <strong id="setWifiLbl">${wifiState.enabled ? "Connected (" + wifiState.connected + ")" : "Off"}</strong></span>
-            <button class="app-btn" id="setWifiToggle">${wifiState.enabled ? "Turn Off" : "Turn On"}</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <div class="k" style="margin:0;">Wi-Fi Control (Real Host Adapter)</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="app-btn sec" id="setWifiRescan" style="padding:4px 10px;font-size:11.5px;">🔄 Rescan</button>
+              <button class="app-btn sec" id="setWifiWinBtn" style="padding:4px 10px;font-size:11.5px;">⚙️ Windows Wi-Fi</button>
+              <button class="app-btn" id="setWifiDiscBtn" style="padding:4px 10px;font-size:11.5px;display:none;">Disconnect</button>
+            </div>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${["Utkarsh-Lab-5G", "QEMU-VirtIO-Net", "Campus-OS-WiFi"].map(net =>
-              `<button class="app-btn sec wifi-net" data-net="${net}">📶 ${net}</button>`
-            ).join("")}
+          <div style="margin-bottom:4px;">
+            Wireless Adapter: <strong id="setWifiLbl" style="color:#10b981;">Scanning real Windows Wi-Fi...</strong>
           </div>
+          <div id="setWifiMeta" style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">Detecting adapter, IP address, and available networks...</div>
+          <div id="setWifiLocBanner" style="display:none;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);border-radius:8px;padding:9px 11px;margin-bottom:10px;font-size:12px;line-height:1.45;">
+            <div style="color:#fbbf24;font-weight:700;margin-bottom:4px;">📍 Windows 11 Location Permission Needed for Unsaved Nearby Wi-Fi</div>
+            <div style="color:#e2e8f0;margin-bottom:8px;">
+              Windows 11 blocks desktop apps from scanning unsaved nearby SSIDs until <strong>Location services</strong> and <strong>Let desktop apps access your location</strong> are enabled. Showing your real active connection &amp; saved Windows Wi-Fi profiles below.
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="app-btn" id="setWifiOpenLocBtn" style="padding:5px 10px;font-size:11.5px;">📍 Enable Location Permission</button>
+              <button class="app-btn sec" id="setWifiRetryLocBtn" style="padding:5px 10px;font-size:11.5px;">🔄 Rescan After Enabling</button>
+            </div>
+          </div>
+          <div id="setWifiListHeader" style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Available Networks:</div>
+          <div id="setWifiList" style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;padding-right:2px;">
+            <div style="font-size:12px;color:var(--muted);padding:6px 0;">Loading real Wi-Fi networks...</div>
+          </div>
+          <div id="setWifiStatus" style="font-size:11.5px;color:#38bdf8;margin-top:8px;min-height:16px;"></div>
         </div>
         <div class="stat-card">
           <div class="k" style="margin-bottom:8px;">Workstation Theme (Full Interface Skin)</div>
@@ -1054,19 +1134,148 @@
       </div>
     `;
 
-    container.querySelector("#setWifiToggle").addEventListener("click", e => {
-      wifiState.enabled = !wifiState.enabled;
-      e.target.textContent = wifiState.enabled ? "Turn Off" : "Turn On";
-      container.querySelector("#setWifiLbl").textContent = wifiState.enabled ? `Connected (${wifiState.connected})` : "Off";
-    });
-    container.querySelectorAll(".wifi-net").forEach(b => {
-      b.addEventListener("click", () => {
-        wifiState.enabled = true;
-        wifiState.connected = b.dataset.net;
-        container.querySelector("#setWifiLbl").textContent = `Connected (${wifiState.connected})`;
-        container.querySelector("#setWifiToggle").textContent = "Turn Off";
+    const lblEl = container.querySelector("#setWifiLbl");
+    const metaEl = container.querySelector("#setWifiMeta");
+    const locBannerEl = container.querySelector("#setWifiLocBanner");
+    const listHeaderEl = container.querySelector("#setWifiListHeader");
+    const listEl = container.querySelector("#setWifiList");
+    const statusEl = container.querySelector("#setWifiStatus");
+    const discBtn = container.querySelector("#setWifiDiscBtn");
+    const rescanBtn = container.querySelector("#setWifiRescan");
+
+    function openWinSettings(page) {
+      fetch("/api/wifi-open-settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ page })
+      })
+        .then(r => r.json())
+        .then(res => {
+          statusEl.textContent = page === "location"
+            ? "Opened Windows Location Settings — turn ON Location services & desktop app access, then click Rescan."
+            : (res.message || "Opened Windows Wi-Fi Settings.");
+        })
+        .catch(err => {
+          statusEl.textContent = `Could not open Windows Settings: ${err}`;
+        });
+    }
+
+    function renderWifiUi() {
+      if (wifiState.connected) {
+        lblEl.textContent = `Connected (${wifiState.connected})`;
+        lblEl.style.color = "#10b981";
+        discBtn.style.display = "inline-block";
+      } else {
+        lblEl.textContent = wifiState.enabled ? "Disconnected" : "Off / Unavailable";
+        lblEl.style.color = "#f59e0b";
+        discBtn.style.display = "none";
+      }
+
+      const metaParts = [];
+      if (wifiState.adapter) metaParts.push(wifiState.adapter);
+      if (wifiState.ip) metaParts.push(`IP: ${wifiState.ip}`);
+      if (wifiState.linkSpeed) metaParts.push(wifiState.linkSpeed);
+      if (wifiState.signal) metaParts.push(`Signal: ${wifiState.signal}`);
+      metaEl.textContent = metaParts.join(" • ") || "Windows Host Wireless Adapter";
+
+      locBannerEl.style.display = wifiState.locationRequired ? "block" : "none";
+      listHeaderEl.textContent = wifiState.scanMode === "live"
+        ? `Nearby Wi-Fi Networks (${wifiState.networks.length} found via live Windows scan):`
+        : `Connected & Saved Windows Wi-Fi Networks (${wifiState.networks.length} found):`;
+
+      if (!wifiState.networks.length) {
+        listEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:6px 0;">No Wi-Fi networks reported by Windows yet. Click Rescan or open Windows Wi-Fi Settings.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = wifiState.networks.map(net => {
+        const isConn = Boolean(net.connected);
+        const badge = isConn
+          ? `<span style="font-size:10.5px;padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.45);font-weight:600;">Connected</span>`
+          : (net.source === "live"
+              ? `<span style="font-size:10.5px;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);">${net.saved ? "Nearby • Saved" : "Nearby"}</span>`
+              : `<span style="font-size:10.5px;padding:2px 7px;border-radius:999px;background:rgba(148,163,184,0.15);color:#cbd5e1;">Saved Profile</span>`);
+        const detail = [net.signal && net.signal !== "Saved" ? `Signal ${net.signal}` : "", net.auth || ""].filter(Boolean).join(" • ");
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:${isConn ? "rgba(16,185,129,0.12)" : "rgba(15,23,42,0.55)"};border:1px solid ${isConn ? "rgba(16,185,129,0.45)" : "rgba(148,163,184,0.18)"};">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                <span style="font-weight:600;color:#f8fafc;word-break:break-word;">📶 ${escHtml(net.ssid)}</span>
+                ${badge}
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${escHtml(detail || "Windows Wi-Fi")}</div>
+            </div>
+            ${isConn
+              ? `<button class="app-btn sec" disabled style="padding:5px 10px;font-size:11.5px;opacity:0.75;cursor:default;">Active</button>`
+              : `<button class="app-btn sec wifi-connect-btn" data-ssid="${escHtml(net.ssid)}" style="padding:5px 11px;font-size:11.5px;white-space:nowrap;">Connect</button>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".wifi-connect-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const ssid = btn.dataset.ssid;
+          btn.disabled = true;
+          btn.textContent = "Connecting...";
+          statusEl.textContent = `Connecting Windows Wi-Fi to "${ssid}"...`;
+          try {
+            const res = await fetch("/api/wifi-connect", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ ssid })
+            }).then(r => r.json());
+            if (res.ok) {
+              statusEl.textContent = res.message || `Connection requested for "${ssid}". Refreshing status...`;
+              setTimeout(doScan, 1800);
+            } else {
+              statusEl.textContent = res.message || `Could not connect to "${ssid}".`;
+              if (res.needs_windows_ui) {
+                openWinSettings("wifi");
+              }
+              btn.disabled = false;
+              btn.textContent = "Connect";
+            }
+          } catch (err) {
+            statusEl.textContent = `Connect failed: ${err}`;
+            btn.disabled = false;
+            btn.textContent = "Connect";
+          }
+        });
       });
+    }
+
+    async function doScan() {
+      rescanBtn.disabled = true;
+      rescanBtn.textContent = "Scanning...";
+      statusEl.textContent = "Scanning real Windows Wi-Fi adapter...";
+      await refreshWifiState();
+      renderWifiUi();
+      rescanBtn.disabled = false;
+      rescanBtn.textContent = "🔄 Rescan";
+      statusEl.textContent = wifiState.scanMode === "live"
+        ? `Live scan complete: ${wifiState.networks.length} nearby Wi-Fi network(s) detected.`
+        : `Loaded active Wi-Fi (${wifiState.connected || "Disconnected"}) and ${wifiState.networks.length} real Windows profile(s).`;
+    }
+
+    rescanBtn.addEventListener("click", doScan);
+    container.querySelector("#setWifiWinBtn").addEventListener("click", () => openWinSettings("wifi"));
+    container.querySelector("#setWifiOpenLocBtn").addEventListener("click", () => openWinSettings("location"));
+    container.querySelector("#setWifiRetryLocBtn").addEventListener("click", doScan);
+    discBtn.addEventListener("click", async () => {
+      discBtn.disabled = true;
+      statusEl.textContent = "Disconnecting Windows Wi-Fi...";
+      try {
+        const res = await fetch("/api/wifi-disconnect", { method: "POST" }).then(r => r.json());
+        statusEl.textContent = res.message || "Disconnected.";
+        setTimeout(doScan, 1000);
+      } catch (err) {
+        statusEl.textContent = `Disconnect failed: ${err}`;
+      } finally {
+        discBtn.disabled = false;
+      }
     });
+
     container.querySelectorAll("[data-th]").forEach(b => {
       b.addEventListener("click", () => applyTheme(b.dataset.th));
     });
@@ -1075,6 +1284,8 @@
       container.querySelector("#setVolVal").textContent = volumeLevel + "%";
       playTone(660, 0.04);
     });
+
+    doScan();
     return null;
   }
 
@@ -1372,6 +1583,7 @@
     } catch (err) {
       console.error("Failed to fetch /api/overview", err);
     }
+    refreshWifiState();
 
     // Wire Topbar Dropdown, Theme Switcher & Telemetry HUD
     const optMenu = document.getElementById("optionsMenu");
