@@ -1,0 +1,45 @@
+post_onboarding: {
+  completed_steps: POST_ONBOARDING_STEP_TYPE_MANAGER_WELCOME
+  completed_steps: POST_ONBOARDING_STEP_TYPE_USAGE_MODE
+  completed_steps: POST_ONBOARDING_STEP_TYPE_AGENT_CONFIGURATION
+  completed_steps: POST_ONBOARDING_STEP_TYPE_ADD_WORKSPACE
+}
+seen_nuxs: {
+  uids: 24
+  uids: 77
+  uids: 81
+}
+agent_onboarding_completed: AGENT_ONBOARDING_STATE_COMPLETED
+last_selected_agent_model: MODEL_PLACEHOLDER_M535
+migrate_convos_into_projects: MIGRATION_STATUS_COMPLETED
+installation_uuid: "5dcf39cb-d35e-4dd5-ae3d-016e81a5b745"
+migrate_retroactive_projects: RETROACTIVE_MIGRATION_STATUS_COMPLETED_UNNECESSARY
+migrations: {
+  key: 3
+  value: MIGRATION_STATUS_COMPLETED
+}
+migrations: {
+  key: 4
+  value: MIGRATION_STATUS_COMPLETED
+}
+migrations: {
+  key: 5
+  value: MIGRATION_STATUS_COMPLETED
+}
+migrations: {
+  key: 6
+  value: MIGRATION_STATUS_COMPLETED
+}
+migrations: {
+  key: 8
+  value: MIGRATION_STATUS_COMPLETED
+}
+migrations: {
+  key: 10
+  value: MIGRATION_STATUS_COMPLETED
+}
+migrations: {
+  key: 11
+  value: MIGRATION_STATUS_COMPLETED
+}
+product_skin: PRODUCT_SKIN_DEVELOPER
